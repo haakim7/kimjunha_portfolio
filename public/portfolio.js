@@ -53,18 +53,8 @@
       ],
     ],
   };
-  panelClickSetup();
-  function panelClickSetup() {
-    document.querySelector("#detail").addEventListener("click", (event) => {
-      const link = event.target.closest("[data-id]");
-      if (link) {
-        event.preventDefault();
-        openPanel(link.dataset.id, true);
-      }
-    });
-  }
   const ids = Object.keys(cases);
-  const offline = location.protocol === "file:";
+
   const panel = document.querySelector("#detail");
   const prev = document.querySelector("#prev");
   const next = document.querySelector("#next");
@@ -74,21 +64,14 @@
     );
   }
   function show(id) {
-    const resume = id === "resume";
-    prev.hidden = next.hidden = resume;
-    if (resume) {
-      panel.innerHTML =
-        '<small>이력서 요약</small><h2 id="heading">김준하 · AX 엔지니어</h2><a href="mailto:junhak07@naver.com">junhak07@naver.com</a><h4>프로젝트</h4>' +
-        Array.from(document.querySelectorAll(".project .copy"))
-          .map((c) =>
-            article([
-              c.querySelector("h3").textContent,
-              c.querySelector("p").textContent,
-            ]),
-          )
-          .join("") +
+    if(id==="resume"){
+      prev.hidden=next.hidden=true;
+      panel.innerHTML='<small>이력서 요약</small><h2 id="heading">김준하 · AX 엔지니어</h2><a href="mailto:junhak07@naver.com">junhak07@naver.com</a><h4>프로젝트</h4>'+
+        Array.from(document.querySelectorAll(".project .copy")).map(c=>article([c.querySelector("h3").textContent,c.querySelector("p").textContent])).join("")+
         document.querySelector("#career").innerHTML;
-    } else {
+      panel.querySelectorAll("[data-id]").forEach(link=>link.onclick=e=>{e.preventDefault();openPanel(link.dataset.id,true)});
+    }else{
+      prev.hidden=next.hidden=false;
       const card = document.querySelector('.project[data-id="' + id + '"]');
       const [repo, ...parts] = cases[id];
       panel.innerHTML =
@@ -113,84 +96,135 @@
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
   }
+  const sections = [...document.querySelectorAll("main>section")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  history.scrollRestoration = "manual";
+  let origin = null;
   function openPanel(id, replace = false) {
-    const url = offline || id === "resume" ? "#" + id : "/projects/" + id + "/";
+    if (!dialog.open) origin = { y: scrollY, section: current(), focus: document.activeElement };
     history[replace ? "replaceState" : "pushState"](
       { panel: true, returnable: replace ? history.state?.returnable : true },
-      "",
-      url,
+      "", id==="resume"?"#resume":"/projects/" + id + "/"
     );
     show(id);
   }
-  function route() {
-    const id = location.pathname.split("/")[2] || "";
-    const hash = location.hash.slice(1);
-    if (ids.includes(hash) || hash === "resume") show(hash);
-    else if (!offline && ids.includes(id)) show(id);
-    else dialog.close();
+  function restore() {
+    if (!dialog.open) return;
+    dialog.close();
+    origin?.focus?.focus({preventScroll:true});
+    const y = origin?.y ?? sections[1].offsetTop;
+    scrollTo({top:y,behavior:"instant"});
+    requestAnimationFrame(()=>{if(!dialog.open) scrollTo({top:y,behavior:"instant"});});
   }
-  function closePanel() {
-    if (history.state?.returnable) history.back();
+  function route(){
+    const id=location.pathname.split("/")[2];
+    if(location.hash==="#resume") show("resume");
+    else if(ids.includes(id)) show(id);
+    else if(dialog.open) restore();
+
+  }
+  function closePanel(){
+    if(history.state?.returnable) history.back();
     else {
-      history.replaceState(null, "", offline ? "#work" : "/#work");
-      dialog.close();
-      document.querySelector("#work").scrollIntoView();
+      history.replaceState(null,"","/#work");
+      restore();
     }
   }
-  document.querySelectorAll("[data-id]").forEach((link) => {
-    if (offline) link.href = "#" + link.dataset.id;
-    link.onclick = (e) => {
-      if (e.ctrlKey || e.metaKey) return;
+  document.querySelectorAll("[data-id]").forEach(link=>{
+    link.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
       e.preventDefault();
       openPanel(link.dataset.id);
     };
   });
-  document
-    .querySelectorAll("#resume,#resumeBottom")
-    .forEach((btn) => (btn.onclick = () => openPanel("resume")));
-  document.querySelector("#close").onclick = closePanel;
-  dialog.oncancel = (e) => {
-    e.preventDefault();
-    closePanel();
-  };
-  window.addEventListener("popstate", route);
+  document.querySelector("#close").onclick=closePanel;
+  dialog.oncancel=e=>{e.preventDefault();closePanel()};
+  document.querySelectorAll('a[href="#resume"]').forEach(a=>a.onclick=e=>{e.preventDefault();openPanel("resume")});
+  window.addEventListener("popstate",route);
   route();
-  const canvas = document.querySelector("canvas");
-  const ctx = canvas.getContext("2d");
-  function draw() {
-    const w = canvas.clientWidth,
-      h = canvas.clientHeight;
-    canvas.width = w * 2;
-    canvas.height = h * 2;
-    ctx.scale(2, 2);
-    for (let row = 0; row < 90; row++) {
-      const t = row / 90;
-      for (let column = 0; column < 180; column++) {
-        const x = column / 180;
-        const amplitude = Math.sin(5.8 * x + 1.7 * t);
-        const y =
-          0.48 +
-          0.32 * amplitude +
-          0.18 * Math.cos(9 * x - 3 * t) +
-          0.42 * (t - 0.5);
-        const px = w * (0.28 + 0.8 * x);
-        const py = h * y;
-        const opacity =
-          Math.min(1, x * 1.8) * (0.45 + 0.45 * Math.sin(t * 16 + x * 3));
-        ctx.fillStyle =
-          "rgba(" +
-          (60 + 100 * t) +
-          "," +
-          (130 + 100 * t) +
-          ",255," +
-          opacity +
-          ")";
-        ctx.beginPath();
-        ctx.arc(px, py, 0.55 + 1.05 * x, 0, Math.PI * 2);
-        ctx.fill();
+
+  function current(){
+    return sections.findLastIndex(s=>s.getBoundingClientRect().top<=innerHeight*.45);
+  }
+  let locked=0,lastWheel=0;
+  window.addEventListener("wheel",e=>{
+    if(dialog.open||e.ctrlKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX)||!e.cancelable) return;
+    const now=performance.now(),gap=now-lastWheel;
+    lastWheel=now;
+    if(now<locked || (locked && gap<125)){
+      e.preventDefault();return;
+    }
+    locked=0;
+    const dir=Math.sign(e.deltaY),i=current(),r=sections[i].getBoundingClientRect();
+    if(dir>0?r.bottom>innerHeight+2:r.top < -2) return;
+    const target=sections[i+dir];
+    if(!target||Math.abs(e.deltaY)<1) return;
+    e.preventDefault();
+    locked=now+(reduced.matches?220:570);
+    target.scrollIntoView({block:dir>0?"start":"end",behavior:reduced.matches?"instant":"smooth"});
+  },{passive:false});
+  const entrance = new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const items=entry.target.querySelectorAll(".hero .wrap>*,section>small,section>h2,.project,#about>div:first-child,article,.skillbar,#skills dl>div,.pitch,.bio,.contactTop img,.channels,footer");
+      items.forEach((item,i)=>{
+        item.style.setProperty("--delay",Math.min(i,7)*48+"ms");
+        item.classList.toggle("arrive",entry.isIntersecting);
+      });
+    }
+  },{rootMargin:"-10% 0px -10% 0px"});
+  sections.forEach(s=>entrance.observe(s));
+
+  // A signal branches through a network of processing nodes.
+  const canvas=document.querySelector("canvas"),ctx=canvas.getContext("2d");
+  let width,height,frame,active=false,background;
+  const nodes=[[0,.5],[.21,.5],[.39,.22],[.39,.5],[.39,.78],[.61,.22],[.61,.5],[.61,.78],[.8,.5],[1,.5]];
+  const edges=[[0,1],[1,2],[1,3],[1,4],[2,5],[3,6],[4,7],[5,8],[6,8],[7,8],[8,9]];
+  function dot(x,y,r,color){
+    ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();
+  }
+  function prepare(){
+    width=canvas.clientWidth;height=canvas.clientHeight;
+    const d=Math.min(devicePixelRatio,2);
+    canvas.width=width*d;canvas.height=height*d;ctx.scale(d,d);
+    background=document.createElement("canvas");
+    background.width=canvas.width;background.height=canvas.height;
+    for(let x=0;x<width;x+=24)for(let y=0;y<height;y+=24)dot(x,y,.85,"#87cfff35");
+    const left=width*(width<760?.25:.44),span=width-left;
+    const scale=Math.min(height,span*1.1);
+    for(const n of nodes){n[2]=left+n[0]*span;n[3]=height*(width<760?.29:.48)+(n[1]-.5)*scale}
+    for(const [i,j] of edges){
+      const [,,x,y]=nodes[i],[,,u,v]=nodes[j],m=(x+u)/2;
+      for(let k=-6;k<=6;k++){
+        ctx.beginPath();ctx.moveTo(x,y+k*1.6);
+        ctx.bezierCurveTo(m,y+k*6,m,v+k*6,u,v+k*1.6);
+        ctx.lineWidth=k===0?1.5:.7;ctx.strokeStyle=k===0?"#87ceff99":"#539fff44";ctx.stroke();
       }
     }
+    nodes.forEach(([,,x,y],i)=>{
+      const radius=(i===6?1.5:1)*Math.min(23,span*.035);
+      const glow=ctx.createRadialGradient(x,y,0,x,y,radius*3);
+      glow.addColorStop(0,"#3296ff99");glow.addColorStop(1,"#2375ff00");
+      dot(x,y,radius*3,glow);
+      for(const r of [radius,radius*.65]){
+        ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.strokeStyle="#76baff99";ctx.stroke();
+      }
+      dot(x,y,4,"#bcf2ff");
+    });
+    background.getContext("2d").drawImage(canvas,0,0);
+    draw(0);
   }
-  draw();
-  window.addEventListener("resize", draw);
+  function draw(time){
+    cancelAnimationFrame(frame);
+    ctx.clearRect(0,0,width,height);ctx.drawImage(background,0,0,width,height);
+    edges.forEach(([i,j],index)=>{
+      const t=(time/3600+index*.287)%1,a=1-t,[,,x,y]=nodes[i],[,,u,v]=nodes[j];
+      const px=x+(u-x)*(1.5*a*t+t*t*t),py=y+(v-y)*t*t*(3-2*t);
+      dot(px,py,6,"#4ccaff30");dot(px,py,2,"#aeefff");
+    });
+    if(active&&!reduced.matches)frame=requestAnimationFrame(draw);
+  }
+  prepare();
+  new IntersectionObserver(([e])=>{active=e.isIntersecting;draw(performance.now())}).observe(canvas);
+  window.addEventListener("resize",prepare);
+  reduced.addEventListener("change",prepare);
 })();
