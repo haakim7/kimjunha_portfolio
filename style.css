@@ -508,3 +508,26 @@ dialog{overscroll-behavior:contain}
  .journey{gap:0}
 }
 #detail .journey{grid-template-columns:1fr} #detail .journey>div{grid-row:auto;display:block}
+/* Keep the dash together with the following phrase. */
+.hero .intro{font-size:clamp(16px,1.30vw,22px);max-width:48em}
+.intro-phrase{color:inherit;white-space:nowrap}
+@media(max-width:1000px){.intro-break{display:none}.hero .intro{max-width:42em}}
+@media(max-width:760px){.hero .intro{font-size:15px}}
+.resume-dialog #detail{padding:22px clamp(10px,3vw,36px) 36px}
+.resume-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 20px}
+.resume-head h2{font-size:clamp(20px,3vw,32px);margin:0}
+.resume-head a{color:#83bfff;white-space:nowrap;font-size:14px}
+.resume-pages{display:grid;gap:16px}
+.resume-pages img{display:block;width:100%;height:auto;background:white}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]{animation:drawer .68s cubic-bezier(.16,1,.3,1) both}
+ dialog[open]::backdrop{animation:shade-in .68s ease both}
+ dialog[open].leaving{animation:drawer-out .54s cubic-bezier(.55,.05,.74,.35) both;pointer-events:none}
+ dialog[open].leaving::backdrop{animation:shade-out .54s ease both}
+ @keyframes drawer{from{transform:translateX(104%);opacity:.65}to{transform:translateX(0);opacity:1}}
+ @keyframes drawer-out{from{transform:translateX(0);opacity:1}to{transform:translateX(104%);opacity:.6}}
+ @keyframes shade-in{from{opacity:0}to{opacity:1}}
+ @keyframes shade-out{from{opacity:1}to{opacity:0}}
+ .arrive{animation:reveal .95s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--delay,0s)}
+ @keyframes reveal{from{opacity:0;transform:translateY(64px) scale(.965);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+}

@@ -63,13 +63,13 @@
       "<article><strong>" + title + "</strong><p>" + body + "</p></article>"
     );
   }
+  let closing = false, closeTimer;
   function show(id) {
+    clearTimeout(closeTimer); closing=false; dialog.classList.remove("leaving");
+    dialog.classList.toggle("resume-dialog",id==="resume");
     if(id==="resume"){
       prev.hidden=next.hidden=true;
-      panel.innerHTML='<small>이력서 요약</small><h2 id="heading">김준하 · AX 엔지니어</h2><a href="mailto:junhak07@naver.com">junhak07@naver.com</a><h4>프로젝트</h4>'+
-        Array.from(document.querySelectorAll(".project .copy")).map(c=>article([c.querySelector("h3").textContent,c.querySelector("p").textContent])).join("")+
-        document.querySelector("#career").innerHTML;
-      panel.querySelectorAll("[data-id]").forEach(link=>link.onclick=e=>{e.preventDefault();openPanel(link.dataset.id,true)});
+      panel.innerHTML='<div class="resume-head"><h2 id="heading">김준하 · 이력서</h2><a href="/resume.pdf" target="_blank" rel="noopener">PDF 원본 열기 ↗</a></div><div class="resume-pages">'+Array.from({length:6},(_,i)=>'<img src="/resume-page-'+(i+1)+'.webp" alt="공개용 이력서 '+(i+1)+'페이지" width="1190" height="1684" '+(i?'loading="lazy"':'')+'>').join("")+'</div>';
     }else{
       prev.hidden=next.hidden=false;
       const card = document.querySelector('.project[data-id="' + id + '"]');
@@ -93,7 +93,7 @@
       prev.onclick = () => openPanel(ids[(index + 2) % 3], true);
       next.onclick = () => openPanel(ids[(index + 1) % 3], true);
     }
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {dialog.showModal(); document.querySelector("#close").focus({preventScroll:true});}
     dialog.scrollTop = 0;
   }
   const sections = [...document.querySelectorAll("main>section")];
@@ -101,6 +101,7 @@
   history.scrollRestoration = "manual";
   let origin = null;
   function openPanel(id, replace = false) {
+    if(closing)return;
     if (!dialog.open) origin = { y: scrollY, section: current(), focus: document.activeElement };
     history[replace ? "replaceState" : "pushState"](
       { panel: true, returnable: replace ? history.state?.returnable : true },
@@ -109,12 +110,20 @@
     show(id);
   }
   function restore() {
-    if (!dialog.open) return;
-    dialog.close();
-    origin?.focus?.focus({preventScroll:true});
-    const y = origin?.y ?? sections[1].offsetTop;
-    scrollTo({top:y,behavior:"instant"});
-    requestAnimationFrame(()=>{if(!dialog.open) scrollTo({top:y,behavior:"instant"});});
+    if (!dialog.open || closing) return;
+    closing = true;
+    const finish = () => {
+      dialog.close();
+      dialog.classList.remove("leaving");
+      closing=false;
+      origin?.focus?.focus({preventScroll:true});
+      const y=origin?.y ?? (location.hash==="#home"?0:sections[1].offsetTop);
+      scrollTo({top:y,behavior:"instant"});
+      requestAnimationFrame(()=>{if(!dialog.open)scrollTo({top:y,behavior:"instant"});});
+    };
+    if(reduced.matches){finish();return;}
+    dialog.classList.add("leaving");
+    closeTimer=setTimeout(finish,540);
   }
   function route(){
     const id=location.pathname.split("/")[2];
@@ -124,6 +133,7 @@
 
   }
   function closePanel(){
+    if(closing)return;
     if(history.state?.returnable) history.back();
     else {
       history.replaceState(null,"","/#work");
@@ -167,11 +177,11 @@
     for(const entry of entries){
       const items=entry.target.querySelectorAll(".hero .wrap>*,section>small,section>h2,.project,#about>div:first-child,article,.skillbar,#skills dl>div,.pitch,.bio,.contactTop img,.channels,footer");
       items.forEach((item,i)=>{
-        item.style.setProperty("--delay",Math.min(i,7)*48+"ms");
+        item.style.setProperty("--delay",Math.min(i,6)*85+"ms");
         item.classList.toggle("arrive",entry.isIntersecting);
       });
     }
-  },{rootMargin:"-10% 0px -10% 0px"});
+  },{rootMargin:"-24% 0px -24% 0px"});
   sections.forEach(s=>entrance.observe(s));
 
   // A signal branches through a network of processing nodes.
