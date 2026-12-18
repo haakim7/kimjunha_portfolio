@@ -1,31 +1,56 @@
-<header><nav><a class="brand" href="#home"><b>J<span>.</span>K</b> 김준하</a><div><a href="#work">프로젝트</a><a href="#about">소개</a><a href="#career">경력·자격</a><a href="#contact">연락하기 ↗</a></div></nav></header>
+<header><nav><div><a href="#work">Projects</a><a href="#about">How I Work</a><a href="#career">Journey</a><a href="#contact">연락하기 ↗</a></div></nav></header>
 <main id="home">
 <section class="hero"><canvas aria-hidden="true"></canvas><div class="wrap">
-<small><i></i> KIM JUNHA &nbsp; / &nbsp; AX ENGINEER</small>
+<small><i></i> THE PORTFOLIO &nbsp; / &nbsp; AX ENGINEER</small>
 <h1>LLM과 RAG로<br>업무 흐름을<br><span>자동화합니다.</span></h1>
-<p>AX 엔지니어 김준하입니다. 고객 의뢰를 부서별 AI에 전달하고,<br class="wide"> 위험한 작업은 사람이 승인한 뒤 실행하도록 설계했습니다.</p>
+<p class="byline"><b>김준하</b> — LLM · RAG 파이프라인부터 멀티 에이전트 · 백엔드까지, AI 업무 자동화를 구현하는 개발자</p>
+<p class="intro">LLM·RAG 기반 AI 에이전트 설계부터 멀티 에이전트 오케스트레이션, 백엔드 개발까지 — AI 기술을 실질적인 업무 자동화 서비스로 구현하는 AX 엔지니어 김준하입니다.</p>
 <div class="actions"><a class="primary" href="#work">프로젝트 보기　↓</a><button id="resume">이력서 보기　↗</button></div>
 </div></section>
-<section class="wrap" id="work"><small>SELECTED WORK</small><h2>프로젝트<span>.</span></h2>
+<section class="wrap" id="work"><small>SELECTED WORK</small><h2>Projects<span>.</span></h2>
 <div class="projects">
 <a class="project" href="/projects/axcellent/" data-id="axcellent">
-<div class="art ax"><div class="window"><strong>AX<span>cellent</span></strong><em>의뢰 처리 현황</em><hr><strong>고객지원 · 환불 접수</strong><div class="steps"><b>✓　의뢰 분류</b><b>✓　부서 AI 전달</b><b>◷　승인 대기</b></div></div></div>
-<div class="copy"><small>2026.10 — 12　·　6인 팀</small><h3>AXcellent</h3><strong>부서별 AI가 협업하는 사내 업무 자동화</strong><p>총괄·아카이브·인사 AI를 개발하고, 의뢰 전달부터 사람 승인 후 작업 재개까지 연결했습니다.</p><em>Python　 FastAPI　 A2A　 RAG</em><footer>상세 보기　↗</footer></div></a>
+<em>01</em>
+<div class="copy"><h3>AXcellent</h3><strong>부서별 AI가 협업하는 사내 업무 자동화</strong>
+<div hidden><p>총괄·아카이브·인사 AI를 개발하고, 의뢰 전달부터 사람 승인 후 작업 재개까지 연결했습니다.</p><em>Python　 FastAPI　 A2A　 RAG</em><div class="art ax"><div class="window"><strong>AX<span>cellent</span></strong><em>의뢰 처리 현황</em><hr><strong>고객지원 · 환불 접수</strong><div class="steps"><b>✓　의뢰 분류</b><b>✓　부서 AI 전달</b><b>◷　승인 대기</b></div></div></div></div></div>
+<div class="focus"><b>Multi-Agent + RAG</b><div>Python · FastAPI · A2A · RAG</div></div>
+<small>2026.10 — 12　·　6인 팀</small><span aria-hidden="true">→</span></a>
 <a class="project" href="/projects/basisi/" data-id="basisi">
-<div class="art ba"><div class="window"><strong>BASISI</strong><em>맞춤 시터 추천</em><hr><strong>김○○ 시터　 ·　경력 5년</strong><p>선택한 지역과 희망 경력 조건에 맞아요.</p><span>지역 일치　 경력 일치</span></div></div>
-<div class="copy"><small>2026.03 — 06　·　5인 팀</small><h3>BASISI</h3><strong>베이비시터 검색·매칭 플랫폼</strong><p>검색·추천 API를 설계하고, DB가 확정한 후보 안에서 AI가 순위와 추천 이유를 작성하도록 구현했습니다.</p><em>Java　 Spring Boot　 QueryDSL　 OpenAI</em><footer>상세 보기　↗</footer></div></a>
+<em>02</em>
+<div class="copy"><h3>BASISI</h3><strong>베이비시터 검색·매칭 플랫폼</strong>
+<div hidden><p>검색·추천 API를 설계하고, DB가 확정한 후보 안에서 AI가 순위와 추천 이유를 작성하도록 구현했습니다.</p><em>Java　 Spring Boot　 QueryDSL　 OpenAI</em><div class="art ba"><div class="window"><strong>BASISI</strong><em>맞춤 시터 추천</em><hr><strong>김○○ 시터　 ·　경력 5년</strong><p>선택한 지역과 희망 경력 조건에 맞아요.</p><span>지역 일치　 경력 일치</span></div></div></div></div>
+<div class="focus"><b>DB Filtering + LLM Reranking</b><div>Java · Spring Boot · QueryDSL · OpenAI</div></div>
+<small>2026.03 — 06　·　5인 팀</small><span aria-hidden="true">→</span></a>
 <a class="project" href="/projects/runbuddy/" data-id="runbuddy">
-<div class="art run"><div class="phone"><strong>RunBuddy</strong><svg viewBox="0 0 180 94" aria-label="러닝 경로 예시"><path d="M-10 76L80 44L190 52M10 0L40 110M95 0L145 110M0 10L150 44L170 0" stroke="#34435a" stroke-width="8" fill="none"/><path d="M43 71L28 20L124 40L154 74L86 66L62 76" fill="none" stroke="#90fbd4" stroke-width="4" stroke-linejoin="round"/><circle cx="43" cy="71" r="5" fill="white"/></svg><strong>5.02 km　 6′12″</strong></div></div>
-<div class="copy"><small>2025.09 — 12　·　3인 팀</small><h3>RunBuddy</h3><strong>AI 코스 추천과 실시간 러닝 기록</strong><p>코스 추천 챗봇과 GPS 기반 거리·속도 측정을 구현했습니다. 2025 스마트콘텐츠 학술제 대상을 받았습니다.</p><em>Kotlin　 Android　 Google Maps　 OpenAI</em><footer>상세 보기　↗</footer></div></a>
+<em>03</em>
+<div class="copy"><h3>RunBuddy</h3><strong>AI 코스 추천과 실시간 러닝 기록</strong>
+<div hidden><p>코스 추천 챗봇과 GPS 기반 거리·속도 측정을 구현했습니다. 2025 스마트콘텐츠 학술제 대상을 받았습니다.</p><em>Kotlin　 Android　 Google Maps　 OpenAI</em><div class="art run"><div class="phone"><strong>RunBuddy</strong><svg viewBox="0 0 180 94" aria-label="러닝 경로 예시"><path d="M-10 76L80 44L190 52M10 0L40 110M95 0L145 110M0 10L150 44L170 0" stroke="#34435a" stroke-width="8" fill="none"/><path d="M43 71L28 20L124 40L154 74L86 66L62 76" fill="none" stroke="#90fbd4" stroke-width="4" stroke-linejoin="round"/><circle cx="43" cy="71" r="5" fill="white"/></svg><strong>5.02 km　 6′12″</strong></div></div></div></div>
+<div class="focus"><b>GPS Tracking + AI Chatbot</b><div>Kotlin · Android · Google Maps · OpenAI</div></div>
+<small>2025.09 — 12　·　3인 팀</small><span aria-hidden="true">→</span></a>
 </div></section>
-<section class="wrap split" id="about"><div><small>ABOUT ME</small><h2>일하는 방식<span>.</span></h2><p>코딩 강사로 일하며 상대가 어디서 막혔는지 먼저 듣는 습관을 익혔습니다. 팀 개발에서도 각 기능이 주고받을 데이터와 예외 처리 기준부터 함께 정합니다.</p></div>
-<div><article><strong>멀티 에이전트 설계</strong><p>업무를 나눠 에이전트에 전달하고, 승인 기록을 다시 확인한 뒤 대기 중인 요청을 재개합니다.</p><a data-id="axcellent" href="/projects/axcellent/">AXcellent ↗</a></article>
-<article><strong>RAG와 검색 평가</strong><p>검색 방식 네 가지를 비교해 Dense 검색을 선택했습니다. 같은 뜻의 결정이 잘 병합되는지도 별도로 평가했습니다.</p><a data-id="axcellent" href="/projects/axcellent/">AXcellent ↗</a></article>
-<article><strong>백엔드와 서비스 연동</strong><p>LLM 응답을 검증하는 추천 API를 만들고 Android 앱에 AI 서버를 연결했습니다.</p><a data-id="basisi" href="/projects/basisi/">BASISI ↗</a>　<a data-id="runbuddy" href="/projects/runbuddy/">RunBuddy ↗</a></article></div></section>
-<section class="wrap" id="career"><small>JOURNEY</small><h2>경력과 자격<span>.</span></h2><div class="split">
-<div><article><em>2021.03 – 2022.06　/　2024.01 – 2026.09</em><h4>세영코딩학원 · 시간제 강사</h4><p>초·중·고 코딩 교육과 월 1회 바이브코딩 수업을 진행했습니다. 2026 정보올림피아드 대비반 학생 8명이 본선에서 수상했습니다. 삼성전자 임직원 자녀 30명에게 AI 윤리와 웹 앱 제작을 가르쳤습니다.</p></article>
-<article><em>2026.10 – 2026.12</em><h4>심화 생성형 AI활용 인재양성과정</h4><p>조별 멘토링 · AXcellent 멀티 에이전트 개발</p></article>
-<article><em>2021.03 – 현재</em><h4>평택대학교 스마트콘텐츠학과</h4><p>전체 학점 4.10 / 4.50</p></article></div>
-<div><article><small>CERTIFICATION</small><h4>정보처리기사</h4><p>2026.12 취득</p></article><article><small>AWARD</small><h4>2025 스마트콘텐츠 학술제 대상</h4><p>2025.11.26 · 평택대학교 주최</p><a data-id="runbuddy" href="/projects/runbuddy/">RunBuddy ↗</a></article></div></div></section>
+<section class="wrap split" id="about"><div><small>ABOUT ME</small><h2>How I Work<span>.</span></h2><p>코딩 강사로 일하며 상대가 어디서 막혔는지 먼저 듣는 습관을 익혔습니다. 팀 개발에서도 각 기능이 주고받을 데이터와 예외 처리 기준부터 함께 정합니다.</p></div>
+<div><article><strong><span class="num">01</span>멀티 에이전트 설계</strong><p>업무를 나눠 에이전트에 전달하고, 승인 기록을 다시 확인한 뒤 대기 중인 요청을 재개합니다.</p><a data-id="axcellent" href="/projects/axcellent/">AXcellent ↗</a></article>
+<article><strong><span class="num">02</span>RAG와 검색 평가</strong><p>검색 방식 네 가지를 비교해 Dense 검색을 선택했습니다. 같은 뜻의 결정이 잘 병합되는지도 별도로 평가했습니다.</p><a data-id="axcellent" href="/projects/axcellent/">AXcellent ↗</a></article>
+<article><strong><span class="num">03</span>백엔드와 서비스 연동</strong><p>LLM 응답을 검증하는 추천 API를 만들고 Android 앱에 AI 서버를 연결했습니다.</p><a data-id="basisi" href="/projects/basisi/">BASISI ↗</a>　<a data-id="runbuddy" href="/projects/runbuddy/">RunBuddy ↗</a></article></div></section>
+<section class="wrap" id="skills"><div class="skillbar"><small>SKILLS</small><em>7 GROUPS</em></div><dl>
+<div><dt>LLM / AGENT</dt><dd><span>OpenAI API (gpt-4o-mini)</span><span>Claude</span><span>Structured Output</span><span>LLM 판정</span></dd></div>
+<div><dt>RAG</dt><dd><span>Gemini 임베딩</span><span>Dense 검색</span><span>BM25 검색</span><span>Hybrid 검색</span><span>코사인 유사도</span></dd></div>
+<div><dt>MULTI-AGENT</dt><dd><span>Python</span><span>FastAPI</span><span>A2A (Agent Card)</span><span>Pydantic</span><span>pytest</span></dd></div>
+<div><dt>BACKEND</dt><dd><span>Java 17</span><span>Spring Boot 3.3</span><span>JPA</span><span>QueryDSL</span><span>WebClient</span></dd></div>
+<div><dt>DATABASE</dt><dd><span>PostgreSQL</span><span>H2</span><span>SQLite</span></dd></div>
+<div><dt>INFRA</dt><dd><span>Docker</span><span>Render 배포 (웹·AI 서버)</span><span>Gradle</span><span>Git/GitHub</span></dd></div>
+<div><dt>MOBILE</dt><dd><span>Kotlin</span><span>Android</span><span>MVVM (ViewModel, LiveData, Repository)</span><span>Coroutines/Flow</span><span>Google Maps SDK</span><span>FusedLocationProviderClient</span></dd></div>
+</dl></section>
+<section class="wrap" id="career"><small>JOURNEY</small><h2>My Background<span>.</span></h2>
+<div class="split journey">
+<div class="timeline">
+<article><em>2026.10 – 2026.12</em><div><small>EDUCATION</small><h4>심화 생성형 AI활용 인재양성과정</h4><p>조별 멘토링 과정 · LLM, RAG, A2A 기반 멀티 에이전트 서비스 AXcellent 개발</p></div></article>
+<article><em>2021.03 – 현재</em><div><small>EDUCATION</small><h4>평택대학교 스마트콘텐츠학과</h4><p>전체 학점 4.10 / 4.50</p></div></article>
+<article><em>2021.03 – 2022.06<br>2024.01 – 2026.09</em><div><small>WORK</small><h4>세영코딩학원 · 시간제 강사</h4><p>초·중·고 대상 Python, C++ 등 프로그래밍 교육<br>정보올림피아드 대비반 지도 및 학생 8명 본선 수상<br>생성형 AI 활용 수업 및 삼성전자 임직원 자녀 대상 AI 특강 진행</p></div></article>
+</div>
+<div class="credentials">
+<article><small>CERTIFICATIONS</small><h4>정보처리기사</h4><p>2026.12 · 한국산업인력공단</p></article>
+<article><small>AWARDS</small><h4>2025 스마트콘텐츠 학술제 대상</h4><p>2025.11.26 · 평택대학교 주최</p><a data-id="runbuddy" href="/projects/runbuddy/">출품작　RunBuddy ↗</a></article>
+</div></div></section>
 <section id="contact" class="wrap"><small>CONTACT</small><h2>김준하 <span>· AX Engineer</span></h2><div class="actions"><a href="mailto:junhak07@naver.com">junhak07@naver.com ↗</a><a href="https://github.com/haakim7">GitHub ↗</a><button id="resumeBottom">이력서 보기 ↗</button><a href="#home">맨 위로 ↑</a></div></section></main>
 <dialog aria-labelledby="heading"><div class="bar"><button id="prev">← 이전</button><button id="next">다음 →</button><button id="close">닫기 ×</button></div><div id="detail"></div></dialog>
