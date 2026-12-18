@@ -4,13 +4,13 @@
   dialog.dataset.ready = "yes";
   const cases = {
     axcellent: {
-      name:"AXcellent", category:"MULTI-AGENT · RAG", tagline:"부서별 AI가 협업하는 사내 업무 자동화 솔루션. 판단은 AI가, 검증은 코드가, 위험한 조치는 사람이 맡습니다.",
+      name:"AXcellent", category:"MULTI-AGENT · RAG", tagline:"에이전트가 협업하는 사내 업무 자동화 솔루션. 판단은 AI가, 검증은 코드가, 위험한 조치는 사람이 맡습니다.",
       period:"2026.10 – 2026.12", team:"6명 · 팀 프로젝트", role:"총괄·아카이브·인사 AI 개발", repo:"Axcellent-bs",
       stack:["Python","FastAPI","asyncio","Pydantic","httpx","pytest","A2A (Agent Card)","Gemini Embedding","SQLite","TOML","LLM Structured Output"],
-      overview:"총괄 에이전트가 고객 의뢰를 분류하고 각 부서 AI에 A2A로 전달하는 업무 자동화 서비스입니다. 위험한 쓰기 작업은 안전 관문의 승인을 거치고, 해결한 사건과 결정을 카드로 기록하여 다음 의뢰에 활용합니다.",
+      overview:"총괄 에이전트가 고객 의뢰를 분류하고 각 에이전트에 A2A로 전달하는 업무 자동화 서비스입니다. 위험한 쓰기 작업은 안전 관문의 승인을 거치고, 해결한 사건과 결정을 카드로 기록하여 다음 의뢰에 활용합니다.",
       flow:[
         ["의뢰 접수·분류","LLM 구조화 출력으로 닫힌 24개 업무 중 선택. 확신도 0.6 미만은 되묻고 입력값은 코드로 검증합니다."],
-        ["부서별 협업","총괄 AI가 기획·재무·아카이브 등 부서 AI의 A2A skill을 정해진 순서로 호출합니다."],
+        ["에이전트 간 협업","총괄 AI가 기획·재무·아카이브 등 에이전트의 A2A skill을 정해진 순서로 호출합니다."],
         ["실행·안전 검증","쓰기 단계는 안전 관문에서 승인 기록을 재조회하고 승인된 요청만 재개합니다."],
         ["기억·재사용","아카이브 AI가 장애 및 결정 카드를 기록하고 RAG 검색으로 과거 사례·기각된 안을 추천·경고합니다."],
         ["평가·개선","인사 AI가 작업 시간과 재시도를 기준값에 비교하고 반복 지연을 총괄 AI에 전달합니다."]
@@ -32,7 +32,7 @@
         ["승인 이후 대기하던 작업 재개","승인 결과 수신 경로가 없어 요청이 자동 거절될 수 있었습니다.","승인 이벤트 review_id와 대기 요청을 대조하고 안전 관문 승인 기록을 재조회. 동일한 멱등성 키로 재요청합니다.","모의 안전 관문에서 재개 확인, 승인 연동 테스트 13개 추가."],
         ["표현만 다른 중복 결정 병합","Dice 글자 겹침 방식은 같은 뜻이어도 표현이 다르면 누락했습니다.","Gemini 임베딩·코사인 유사도(하한 0.8184, 자동 0.9101)로 후보를 좁힌 뒤 LLM 3분류. 애매하면 사람 승인, 자동 병합은 되돌리기 가능.","합성 32쌍에서 정확도 43.8% → 96.9%, 재현율 95%, 오병합 0건."]
       ],
-      result:"의뢰 판단부터 부서 협업·승인·기억까지 연결되는 구조를 구현했습니다. 평가 수치는 합성 테스트 기준이며 실제 운영 성능을 의미하지 않습니다."
+      result:"의뢰 판단부터 에이전트 협업·승인·기억까지 연결되는 구조를 구현했습니다. 평가 수치는 합성 테스트 기준이며 실제 운영 성능을 의미하지 않습니다."
     },
     basisi: {
       name:"BASISI", category:"DB FILTERING · LLM RERANKING", tagline:"검증 가능한 시터 데이터를 바탕으로 부모의 조건에 맞는 후보를 찾고, AI가 추천 순위와 이유를 제공합니다.",
@@ -77,7 +77,7 @@
     const arch=c.architecture || '<ol class="arch-flow">'+c.archFlow.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
     const issues='<div class="case-issues">'+c.issues.map(([title,problem,solution,result],i)=>'<article><h4><span>'+String(i+1).padStart(2,'0')+'</span> '+title+'</h4><dl>'+[['문제·원인',problem],['해결',solution],['결과',result]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></article>').join('')+'</div>';
     return '<div class="case-hero"><small>'+c.category+' / TEAM PROJECT</small><h2 id="heading">'+c.name+'</h2><p class="case-tagline">'+c.tagline+'</p>'+chips+meta+'</div>'+
-      section('OVERVIEW','프로젝트 소개','<p>'+c.overview+'</p>'+card.querySelector('.art').outerHTML)+
+      section('OVERVIEW','프로젝트 소개','<p>'+c.overview+'</p>'+(card.dataset.id === 'axcellent' ? '<figure class="case-video"><video controls playsinline preload="metadata" width="1920" height="1080" aria-label="AXcellent 캣북스 서비스 시연 영상"><source src="/axcellent-demo.mp4" type="video/mp4">브라우저에서 동영상을 재생할 수 없습니다. <a href="/axcellent-demo.mp4">영상 열기</a></video><figcaption>AXcellent 캣북스 시연</figcaption></figure>' : card.querySelector('.art').outerHTML))+
       section('DESIGN','어떻게 설계했는가.',flow(c.flow))+
       section('ARCHITECTURE / DEPLOYMENT','시스템 아키텍처 · 배포',arch+'<p>'+c.deployment+'</p>'+(c.live?'<a class="case-link" href="'+c.live+'" target="_blank" rel="noopener">배포 사이트 보기 ↗</a>':''))+
       section('CONTRIBUTION','담당 업무',cards(c.duties))+
@@ -126,6 +126,7 @@
   function restore() {
     if (!dialog.open || closing) return;
     closing = true;
+    panel.querySelectorAll("video").forEach(video=>video.pause());
     const finish = () => {
       const root=document.documentElement;
       const y=origin?.y ?? sections[1].offsetTop;

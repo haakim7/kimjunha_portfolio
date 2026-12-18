@@ -598,3 +598,8 @@ dialog:not(.resume-dialog) .bar{padding:13px clamp(20px,4vw,60px)}
  .case-issues dl>div{grid-template-columns:1fr;gap:3px}
  .case-cards{grid-template-columns:1fr}
 }
+
+/* Original AXcellent demo: keep the source's 1920 × 1080 ratio at every viewport. */
+.case-video{margin:22px 0 0}
+.case-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#050b14;border:1px solid #35516f}
+.case-video figcaption{margin-top:8px;color:#9db7d7;font-size:13px}
