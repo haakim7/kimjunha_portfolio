@@ -3,65 +3,88 @@
   if (dialog.dataset.ready) return;
   dialog.dataset.ready = "yes";
   const cases = {
-    axcellent: [
-      "Axcellent-bs",
-      [
-        "의뢰 분류와 전달",
-        "총괄 AI가 24개 업무 안에서 의뢰를 분류합니다. 확신도가 낮으면 다시 질문하고, 코드가 입력값을 확인한 뒤 정해진 순서로 각 부서 AI를 호출합니다.",
+    axcellent: {
+      name:"AXcellent", category:"MULTI-AGENT · RAG", tagline:"부서별 AI가 협업하는 사내 업무 자동화 솔루션. 판단은 AI가, 검증은 코드가, 위험한 조치는 사람이 맡습니다.",
+      period:"2026.10 – 2026.12", team:"6명 · 팀 프로젝트", role:"총괄·아카이브·인사 AI 개발", repo:"Axcellent-bs",
+      stack:["Python","FastAPI","asyncio","Pydantic","httpx","pytest","A2A (Agent Card)","Gemini Embedding","SQLite","TOML","LLM Structured Output"],
+      overview:"총괄 에이전트가 고객 의뢰를 분류하고 각 부서 AI에 A2A로 전달하는 업무 자동화 서비스입니다. 위험한 쓰기 작업은 안전 관문의 승인을 거치고, 해결한 사건과 결정을 카드로 기록하여 다음 의뢰에 활용합니다.",
+      flow:[
+        ["의뢰 접수·분류","LLM 구조화 출력으로 닫힌 24개 업무 중 선택. 확신도 0.6 미만은 되묻고 입력값은 코드로 검증합니다."],
+        ["부서별 협업","총괄 AI가 기획·재무·아카이브 등 부서 AI의 A2A skill을 정해진 순서로 호출합니다."],
+        ["실행·안전 검증","쓰기 단계는 안전 관문에서 승인 기록을 재조회하고 승인된 요청만 재개합니다."],
+        ["기억·재사용","아카이브 AI가 장애 및 결정 카드를 기록하고 RAG 검색으로 과거 사례·기각된 안을 추천·경고합니다."],
+        ["평가·개선","인사 AI가 작업 시간과 재시도를 기준값에 비교하고 반복 지연을 총괄 AI에 전달합니다."]
       ],
-      [
-        "승인 뒤에도 멈추던 요청",
-        "승인 결과를 받는 경로가 없어 요청이 600초 뒤 자동 거절될 수 있었습니다. 승인 이벤트의 review_id와 대기 건을 대조하고 안전 관문에 승인 기록을 재조회했습니다. 같은 멱등성 키로 재요청해 모의 안전 관문에서 재개를 확인하고 테스트 13개를 추가했습니다.",
+      architecture:"<figure class='arch-figure'><a href='/axcellent-architecture.webp' target='_blank' rel='noopener'><img src='/axcellent-architecture.webp' alt='AXcellent 접속 계층, FastAPI 백엔드, 13개 AI 에이전트, 저장소 및 외부 서비스 시스템 구조도' width='2048' height='1418' loading='lazy'></a><figcaption>시스템 구조도 · 2026.12.01 dev 코드 기준 (클릭하여 확대)</figcaption></figure>",
+      deployment:"React/Vite 프론트엔드 → Cloudflare·nginx → FastAPI 백엔드. 13개 에이전트는 A2A로 연결되며 안전 관문·메모리 서비스를 분리했습니다. 이벤트는 Redis Streams, 서비스별 저장은 SQLite, 설정 시 PostgreSQL + pgvector를 활용합니다. GitHub dev 브랜치 CI 통과 후 운영 서버 자동 배포 구조입니다.",
+      duties:[
+        ["총괄 AI","고객 의뢰를 구조화 출력으로 분류·전달하고 승인 후 작업 재개, 반복 지연 진단 및 장애 영향 분석을 구현."],
+        ["아카이브 AI","과거 장애·기각된 안을 Gemini 임베딩으로 검색하고, 중복 결정을 유사도와 LLM 판정으로 병합. 장애 카드는 병합에서 제외."],
+        ["인사 AI","작업 시간과 재시도를 TOML 기준값으로 평가하고, 조직 변동 입력은 LLM 구조화 출력 및 날짜 검증으로 처리."]
       ],
-      [
-        "중복 결정 판정 정확도 43.8% → 96.9%",
-        "아카이브 AI에서 글자 겹침을 비교하는 Dice 방식 대신 임베딩 유사도로 후보를 좁히고 LLM이 같은 뜻인지 판정하게 했습니다. 합성 평가 32쌍에서 재현율 95%, 잘못된 병합 0건을 기록했습니다. 애매한 쌍은 사람이 확인하고 자동 병합은 되돌릴 수 있습니다.",
+      research:[
+        ["검색 방식 비교","검색 방식 4개를 비교 평가하여 Dense 검색을 채택했습니다. Dense·BM25·Hybrid 등 검색 전략을 비교하고 과거 장애와 기각된 결정 검색에 적용했습니다."],
+        ["중복 결정 평가","합성 데이터 32쌍에서 Dice 기준 정확도 43.8% → 임베딩·LLM 방식 96.9%. 재현율 95%, 잘못된 병합 0건, LLM 판정 19/19 일치."]
       ],
-      [
-        "장애 검색과 인사 AI",
-        "과거 장애와 기각된 안을 Dense 검색으로 조회합니다. 인사 AI는 작업 시간과 재시도를 기준값과 비교하고 반복 지연을 총괄 AI에 전달합니다.",
+      metrics:[["96.9%","중복 결정 판정 정확도 (합성 32쌍)"],["95%","중복 결정 재현율"],["0건","잘못된 병합"],["25/30","의뢰 분류 정답 (합성 30문장)"]],
+      issues:[
+        ["의뢰 분류 오류와 위험한 쓰기 요청","LLM이 목록에 없는 업무를 생성하거나 모호한 요청에도 확신할 수 있었습니다.","닫힌 목록 24개만 선택하게 하고 코드로 검증. 0.6 미만 확신도는 되묻고 쓰기 작업은 승인 상태를 재조회합니다.","합성 평가 30문장 중 정답 25개, 되묻기 4개."],
+        ["승인 이후 대기하던 작업 재개","승인 결과 수신 경로가 없어 요청이 자동 거절될 수 있었습니다.","승인 이벤트 review_id와 대기 요청을 대조하고 안전 관문 승인 기록을 재조회. 동일한 멱등성 키로 재요청합니다.","모의 안전 관문에서 재개 확인, 승인 연동 테스트 13개 추가."],
+        ["표현만 다른 중복 결정 병합","Dice 글자 겹침 방식은 같은 뜻이어도 표현이 다르면 누락했습니다.","Gemini 임베딩·코사인 유사도(하한 0.8184, 자동 0.9101)로 후보를 좁힌 뒤 LLM 3분류. 애매하면 사람 승인, 자동 병합은 되돌리기 가능.","합성 32쌍에서 정확도 43.8% → 96.9%, 재현율 95%, 오병합 0건."]
       ],
-    ],
-    basisi: [
-      "haakim7/Basisi",
-      [
-        "조건 설정 → 후보 비교 → 예약 신청",
-        "부모는 시터 이력과 자격, 활동을 확인합니다. 회원·프로필·예약·리뷰·활동 점수를 JPA로 모델링하고 QueryDSL로 검색 조건과 정렬을 처리했습니다.",
-      ],
-      [
-        "DB가 후보를 먼저 확정합니다",
-        "나이대·성별·경력·국적·지역을 점수화하고 완전 일치, 조건 한 개 완화, 인기 시터 순으로 후보를 찾습니다. LLM에는 후보 재순위와 추천 사유 작성을 맡겼습니다.",
-      ],
-      [
-        "응답이 잘못돼도 추천이 이어지도록",
-        "시터 ID와 순위를 검증해 후보와 어긋나면 기본 추천을 제공합니다. 같은 입력은 30분간 캐싱하고, 사용자당 분당 2회 호출 제한과 15초 타임아웃을 적용했습니다.",
-      ],
-    ],
-    runbuddy: [
-      "haakim7/RunBuddy",
-      [
-        "코스 추천 → 실시간 측정 → 기록 확인",
-        "대화에서 출발지와 도착지, 러닝 스타일을 파악해 경로 설명과 지도를 제공합니다. OpenAI API를 호출하는 서버를 Render에 배포하고 앱에 연결했습니다.",
-      ],
-      [
-        "정지 중에도 늘어나는 거리",
-        "Haversine 공식으로 위치 사이의 거리를 구하고 1m 이하의 흔들림과 30m 이상의 급격한 이동을 제외했습니다. 최근 위치 10개를 바탕으로 10초마다 페이스를 계산했습니다.",
-      ],
-      [
-        "실제 러닝으로 확인",
-        "달리면서 거리·평균 페이스·시간이 실시간으로 표시되는 것을 확인했습니다. 2025년 11월 26일 평택대학교 스마트콘텐츠 학술제에서 대상을 받았습니다.",
-      ],
-    ],
+      result:"의뢰 판단부터 부서 협업·승인·기억까지 연결되는 구조를 구현했습니다. 평가 수치는 합성 테스트 기준이며 실제 운영 성능을 의미하지 않습니다."
+    },
+    basisi: {
+      name:"BASISI", category:"DB FILTERING · LLM RERANKING", tagline:"검증 가능한 시터 데이터를 바탕으로 부모의 조건에 맞는 후보를 찾고, AI가 추천 순위와 이유를 제공합니다.",
+      period:"2026.03 – 2026.06", team:"5명 · 팀 프로젝트", role:"도메인 설계 · 검색/추천 API · LLM 추천", repo:"haakim7/Basisi",
+      stack:["Java 17","Spring Boot 3.3","JPA","QueryDSL","PostgreSQL","H2","OpenAI API (gpt-4o-mini)","WebClient","Swagger","Docker","Render"],
+      overview:"부모가 시터의 이력·자격·활동 데이터를 직접 검토하고 AI 추천으로 탐색 시간을 줄이는 베이비시터 검증·매칭 플랫폼입니다. DB가 후보를 먼저 정하고 LLM은 후보의 순서와 추천 이유만 작성하도록 책임을 나눴습니다.",
+      flow:[["조건 입력","나이대·성별·경력·국적·지역 조건을 입력합니다."],["후보 검색","QueryDSL 및 CASE WHEN으로 일치 개수를 점수화합니다. 완전 일치 → 1개 완화 → 인기 시터 순으로 탐색합니다."],["LLM 재순위","요청 인원의 3배, 최소 20명 기준으로 후보를 확보하고 WebClient로 OpenAI API를 호출합니다."],["검증 및 폴백","strict JSON 스키마, 시터 ID와 순위를 검증합니다. 오류 발생 시 알고리즘 추천을 반환합니다."]],
+      architecture:"", archFlow:["부모 · 웹 화면","Spring Boot REST API","JPA / QueryDSL · PostgreSQL","후보 확정 → OpenAI API 재순위","검증 / 캐싱 / 폴백 → 추천 결과"],
+      deployment:"Docker 기반으로 웹 서비스를 Render에 배포하고 Swagger로 API를 제공했습니다. H2·PostgreSQL을 사용했습니다.", live:"https://basisi-frontend.onrender.com/",
+      duties:[["도메인 모델링","회원·시터 프로필·예약·리뷰·활동 점수 도메인을 JPA로 모델링하고 CRUD API 구현."],["검색 및 추천","지역·성별·최소 경력, 페이징과 정렬을 QueryDSL로 구현. 5조건 점수 기반 3단계 완화 추천."],["LLM 연동","WebClient를 통한 재순위 및 추천 사유 생성, 응답 검증과 폴백·호출 제어 구현."]],
+      metrics:[["5개","추천 조건"],["3단계","후보 탐색 완화"],["30분","동일 입력 캐시"],["15초","LLM 타임아웃"]],
+      issues:[["LLM 단독 추천의 신뢰성","DB에 없는 시터가 추천되거나 응답 형식이 깨지고 호출 비용과 지연이 증가할 위험이 있었습니다.","DB가 후보를 확정한 다음 LLM에 재순위와 이유 생성만 담당시킵니다. strict JSON 스키마 적용, ID·순위 검증 실패 시 폴백.","LLM 장애나 API 키 미설정 때도 기본 알고리즘 추천이 동작합니다."],["호출 비용 및 응답 지연","반복 요청마다 외부 API 호출이 필요했습니다.","동일 입력 30분 캐싱, 사용자당 분당 2회 호출 제한, 타임아웃 15초 적용.","추천 과정에서 LLM 장애에 대비한 기본 결과 제공 경로를 확보했습니다."]],
+      result:"DB 후보 확정과 LLM 재순위를 분리해 모델의 잘못된 결과가 서비스의 추천 후보로 이어지지 않도록 설계했습니다."
+    },
+    runbuddy: {
+      name:"RunBuddy", category:"MOBILE · AI CHATBOT · GPS", tagline:"AI 코스 추천과 실시간 거리·페이스·시간 측정을 하나로 연결한 러닝 기록 앱.",
+      period:"2025.09 – 2025.12", team:"3명 · 팀 프로젝트", role:"AI 챗봇 · 속도/이동거리 측정", repo:"haakim7/RunBuddy",
+      stack:["Kotlin","Android","MVVM","ViewModel","LiveData","Repository","Coroutines / Flow","Google Maps SDK","FusedLocationProviderClient","OpenAI API","Render"],
+      overview:"달린 경로와 거리·페이스·시간을 실시간으로 확인하고, 출발지와 도착지를 입력하면 AI가 러닝 코스를 추천합니다. 사용자 경험을 고려해 위치 오차를 보정하고 AI 서버를 앱과 연동했습니다.",
+      flow:[["코스 요청","대화에서 출발지·도착지·러닝 스타일을 파악합니다."],["AI 코스 추천","OpenAI API를 호출하는 AI 서버가 단계별 경로 설명을 제공하고 앱에서 지도를 표시합니다."],["실시간 트래킹","FusedLocationProviderClient로 위치를 받아 Haversine 공식으로 이동거리를 계산합니다."],["기록 표시","1m 이하 및 30m 이상 이동 제외, 최근 위치 10개를 기반으로 10초마다 페이스를 표시합니다."]],
+      architecture:"",archFlow:["Android UI · ViewModel","Repository · Coroutines / Flow","AI 서버 (Render) → OpenAI API","위치 제공자 → 거리/페이스 계산","Google Maps SDK · Polyline"],
+      deployment:"AI 서버를 Render에 배포해 Android 앱과 연결했습니다. OpenAI API 키는 서버 환경 변수로 관리하며 앱에는 키를 직접 저장하지 않습니다.",
+      duties:[["AI 챗봇","출발·도착지와 러닝 스타일을 파악해 코스 추천, 단계별 설명과 지도 표시 연동."],["GPS 거리·속도 측정","위치 수신, Haversine 거리 계산, 이상 이동 제거 및 최근 위치 기반 페이스 산출."],["서비스 연동","MVVM 구조에서 화면 상태와 데이터 계층을 분리하고 Render AI 서버를 앱과 연결."]],
+      metrics:[["1–30m","유효 이동 거리 필터"],["10개","최근 위치 기반 페이스"],["10초","페이스 계산 주기"],["대상","2025 스마트콘텐츠 학술제"]],
+      issues:[["GPS 흔들림으로 거리·페이스 왜곡","정지해도 GPS 추정 좌표가 변하고 간헐적으로 튀어서 단순 누적 방식이 거리와 페이스를 왜곡했습니다.","Haversine으로 좌표 간 거리를 계산하고 1m 이하 및 30m 이상의 이동은 누적에서 제외. 최근 위치 10개 기준으로 10초마다 min/km 페이스 산출, 비정상 값 필터링.","실제 러닝 테스트에서 거리·평균 페이스·시간이 실시간으로 안정적으로 표시되었습니다."]],
+      result:"2025.11.26 평택대학교 주최 스마트콘텐츠 학술제 대상 수상. 실제 러닝 테스트에서 기록 표시를 확인했습니다."
+    }
   };
   const ids = Object.keys(cases);
 
   const panel = document.querySelector("#detail");
   const prev = document.querySelector("#prev");
   const next = document.querySelector("#next");
-  function article([title, body]) {
-    return (
-      "<article><strong>" + title + "</strong><p>" + body + "</p></article>"
-    );
+  const section = (label,title,html) => '<section class="case-section"><small>'+label+'</small><h3>'+title+'</h3>'+html+'</section>';
+  const cards = items => '<div class="case-cards">'+items.map(([title,body])=>'<article><h4>'+title+'</h4><p>'+body+'</p></article>').join('')+'</div>';
+  const flow = items => '<ol class="case-flow">'+items.map(([title,body])=>'<li><h4>'+title+'</h4><p>'+body+'</p></li>').join('')+'</ol>';
+  function renderCase(c, card) {
+    const index=ids.indexOf(card.dataset.id)+1;
+    const chips='<div class="case-chips">'+c.stack.map(s=>'<span>'+s+'</span>').join('')+'</div>';
+    const meta='<dl class="case-meta">'+[['PERIOD',c.period],['TEAM',c.team],['ROLE',c.role],['GITHUB','<a target="_blank" rel="noopener" href="https://github.com/'+c.repo+'">'+c.repo+' ↗</a>']].map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>';
+    const metrics='<div class="case-metrics">'+c.metrics.map(([value,label])=>'<div><strong>'+value+'</strong><p>'+label+'</p></div>').join('')+'</div>';
+    const arch=c.architecture || '<ol class="arch-flow">'+c.archFlow.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+    const issues='<div class="case-issues">'+c.issues.map(([title,problem,solution,result],i)=>'<article><h4><span>'+String(i+1).padStart(2,'0')+'</span> '+title+'</h4><dl>'+[['문제·원인',problem],['해결',solution],['결과',result]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></article>').join('')+'</div>';
+    return '<div class="case-hero"><small>'+c.category+' / TEAM PROJECT</small><h2 id="heading">'+c.name+'</h2><p class="case-tagline">'+c.tagline+'</p>'+chips+meta+'</div>'+
+      section('OVERVIEW','프로젝트 소개','<p>'+c.overview+'</p>'+card.querySelector('.art').outerHTML)+
+      section('DESIGN','어떻게 설계했는가.',flow(c.flow))+
+      section('ARCHITECTURE / DEPLOYMENT','시스템 아키텍처 · 배포',arch+'<p>'+c.deployment+'</p>'+(c.live?'<a class="case-link" href="'+c.live+'" target="_blank" rel="noopener">배포 사이트 보기 ↗</a>':''))+
+      section('CONTRIBUTION','담당 업무',cards(c.duties))+
+      (c.research?section('EVALUATION','검색 및 임베딩 평가',cards(c.research)):'')+
+      section('TECH STACK','기술 스택',chips)+
+      section('TROUBLESHOOTING','트러블슈팅',issues)+
+      section('RESULT','성과 및 검증',metrics+'<p>'+c.result+'</p>');
   }
   let closing = false, closeTimer;
   function show(id) {
@@ -73,36 +96,27 @@
     }else{
       prev.hidden=next.hidden=false;
       const card = document.querySelector('.project[data-id="' + id + '"]');
-      const [repo, ...parts] = cases[id];
-      panel.innerHTML =
-        "<small>" +
-        card.querySelector("small").textContent +
-        '</small><h2 id="heading">' +
-        card.querySelector("h3").textContent +
-        "</h2>" +
-        card.querySelector(".copy strong").outerHTML +
-        card.querySelector(".copy p").outerHTML;
-      panel.innerHTML +=
-        card.querySelector(".copy em").outerHTML +
-        card.querySelector(".art").outerHTML +
-        parts.map(article).join("") +
-        '<div class="actions"><a href="https://github.com/' +
-        repo +
-        '">GitHub ↗</a></div>';
+      panel.innerHTML=renderCase(cases[id],card);
       const index = ids.indexOf(id);
       prev.onclick = () => openPanel(ids[(index + 2) % 3], true);
       next.onclick = () => openPanel(ids[(index + 1) % 3], true);
     }
-    if (!dialog.open) {dialog.showModal(); document.querySelector("#close").focus({preventScroll:true});}
+    if (!dialog.open) {
+      if(!origin) origin={y:sections[1].offsetTop,section:1,focus:null};
+      document.documentElement.style.setProperty("--locked-scroll", -origin.y+"px");
+      document.documentElement.classList.add("drawer-locked");
+      dialog.showModal();
+      document.querySelector("#close").focus({preventScroll:true});
+    }
     dialog.scrollTop = 0;
   }
   const sections = [...document.querySelectorAll("main>section")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   history.scrollRestoration = "manual";
   let origin = null;
-  function openPanel(id, replace = false) {
+  function openPanel(id, replace = false, trigger = null) {
     if(closing)return;
-    if (!dialog.open) origin = { y: scrollY, section: current(), focus: document.activeElement };
+    if (!dialog.open) origin = { y: scrollY, section: current(), focus: trigger || document.activeElement };
     history[replace ? "replaceState" : "pushState"](
       { panel: true, returnable: replace ? history.state?.returnable : true },
       "", id==="resume"?"#resume":"/projects/" + id + "/"
@@ -113,13 +127,21 @@
     if (!dialog.open || closing) return;
     closing = true;
     const finish = () => {
+      const root=document.documentElement;
+      const y=origin?.y ?? sections[1].offsetTop;
+      // Keep the background fixed through native focus restoration and URL changes.
+      root.classList.add("drawer-restoring");
       dialog.close();
       dialog.classList.remove("leaving");
-      closing=false;
-      origin?.focus?.focus({preventScroll:true});
-      const y=origin?.y ?? (location.hash==="#home"?0:sections[1].offsetTop);
+      root.classList.remove("drawer-locked");
       scrollTo({top:y,behavior:"instant"});
-      requestAnimationFrame(()=>{if(!dialog.open)scrollTo({top:y,behavior:"instant"});});
+      origin?.focus?.focus({preventScroll:true});
+      requestAnimationFrame(()=>{
+        scrollTo({top:y,behavior:"instant"});
+        root.classList.remove("drawer-restoring");
+        closing=false;
+        origin=null;
+      });
     };
     if(reduced.matches){finish();return;}
     dialog.classList.add("leaving");
@@ -144,12 +166,12 @@
     link.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
       e.preventDefault();
-      openPanel(link.dataset.id);
+      openPanel(link.dataset.id,false,link);
     };
   });
   document.querySelector("#close").onclick=closePanel;
   dialog.oncancel=e=>{e.preventDefault();closePanel()};
-  document.querySelectorAll('a[href="#resume"]').forEach(a=>a.onclick=e=>{e.preventDefault();openPanel("resume")});
+  document.querySelectorAll('a[href="#resume"]').forEach(a=>a.onclick=e=>{e.preventDefault();openPanel("resume",false,a)});
   window.addEventListener("popstate",route);
   route();
 
