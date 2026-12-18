@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="sphere" cx="36%" cy="29%" r="76%" fx="31%" fy="22%">
+      <stop offset="0" stop-color="#B8ECFF"/>
+      <stop offset=".23" stop-color="#74C7FF"/>
+      <stop offset=".49" stop-color="#3C8DE7"/>
+      <stop offset=".76" stop-color="#2057B3"/>
+      <stop offset="1" stop-color="#10295D"/>
+    </radialGradient>
+    <radialGradient id="light">
+      <stop offset="0" stop-color="#E6FAFF" stop-opacity=".85"/>
+      <stop offset=".33" stop-color="#A1E5FF" stop-opacity=".58"/>
+      <stop offset=".65" stop-color="#76C9FF" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#76C9FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx="35%" cy="27%" r="78%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".55" stop-color="#E5F7FF"/>
+      <stop offset="1" stop-color="#A7D8FF"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".88" y2="1">
+      <stop stop-color="#D7F5FF" stop-opacity=".82"/>
+      <stop offset=".45" stop-color="#83BDFB" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#4586E3" stop-opacity=".63"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="36%" cy="12%" r="70%">
+      <stop stop-color="#E9F8FF" stop-opacity=".34"/>
+      <stop offset=".55" stop-color="#B6E5FF" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#B6E5FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="256" cy="256" r="240" fill="url(#sphere)"/>
+  <circle cx="256" cy="256" r="234" fill="url(#shine)"/>
+  <circle cx="256" cy="256" r="154" fill="url(#light)"/>
+  <circle cx="256" cy="256" r="67" fill="url(#core)" stroke="#D9F5FF" stroke-opacity=".75" stroke-width="2"/>
+  <circle cx="256" cy="256" r="237" fill="none" stroke="url(#rim)" stroke-width="5"/>
+</svg>

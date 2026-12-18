@@ -40,6 +40,9 @@ export default function Portfolio({
     <>
       <Head>
         <title>김준하 · AX Engineer | kimjunha_portfolio</title>
+        <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64" />
+        <link rel="icon" type="image/svg+xml" href="/soft-glow.svg?v=2" sizes="any" />
+        <link rel="apple-touch-icon" href="/soft-glow.png?v=2" />
       </Head>
       <style dangerouslySetInnerHTML={{ __html: styles }} />
       <div dangerouslySetInnerHTML={{ __html: markup }} />
