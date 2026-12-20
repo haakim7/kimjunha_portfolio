@@ -40,11 +40,11 @@
       stack:["Java 17","Spring Boot 3.3","JPA","QueryDSL","PostgreSQL","H2","OpenAI API (gpt-4o-mini)","WebClient","Swagger","Docker","Render"],
       overview:"부모가 시터의 이력·자격·활동 데이터를 직접 검토하고 AI 추천으로 탐색 시간을 줄이는 베이비시터 검증·매칭 플랫폼입니다. 부모는 돌봄 조건을 등록하고 지역·정렬 조건으로 시터를 검색하거나 AI 추천의 매칭 점수와 추천 이유를 확인한 뒤 예약을 신청합니다. 시터는 활동 범위·희망 시급·지역·선호 연령 등의 프로필을 관리하고 예약 요청을 수락하거나 거절합니다. DB가 후보를 먼저 정하고 LLM은 후보의 순서와 추천 이유만 작성하도록 책임을 나눴습니다.",
       flow:[["조건 입력","나이대·성별·경력·국적·지역 조건을 입력합니다."],["후보 검색","QueryDSL 및 CASE WHEN으로 일치 개수를 점수화합니다. 완전 일치 → 1개 완화 → 인기 시터 순으로 탐색합니다."],["LLM 재순위","요청 인원의 3배, 최소 20명 기준으로 후보를 확보하고 WebClient로 OpenAI API를 호출합니다."],["검증 및 폴백","strict JSON 스키마, 시터 ID와 순위를 검증합니다. 오류 발생 시 알고리즘 추천을 반환합니다."]],
-      architecture:"", archFlow:["부모 · 웹 화면","Spring Boot REST API","JPA / QueryDSL · PostgreSQL","후보 확정 → OpenAI API 재순위","검증 / 캐싱 / 폴백 → 추천 결과"],
-      deployment:"Docker 기반으로 웹 서비스를 Render에 배포하고 Swagger로 API를 제공했습니다. H2·PostgreSQL을 사용했습니다.", live:"https://basisi-frontend.onrender.com/",
+      architecture:"<figure class='arch-figure'><a href='/basisi-architecture.png' target='_blank' rel='noopener'><img src='/basisi-architecture.png' alt='BASISI React 프론트엔드, Spring Boot, DB 기반 후보 탐색 및 OpenAI 재순위, 예약 SSE 알림, 선택형 Redis와 Kafka 시스템 구조도' width='2600' height='1750' loading='lazy'></a><figcaption>BASISI 시스템 구조도 · GitHub main a222fc8 코드 기준 (클릭하여 확대)</figcaption></figure>", archFlow:["부모 · 시터 웹 화면","Spring Boot REST API · JWT","JPA / QueryDSL · H2 / PostgreSQL","후보 확정 → OpenAI API 재순위","검증 / 캐싱 / 폴백 → 추천 결과"],
+      deployment:"Render에서 React/Vite 프론트엔드를 서비스하고, 백엔드는 Java 17 Docker 이미지로 실행할 수 있도록 구성했습니다. Swagger로 API를 제공하며, 저장소 기본 설정은 H2 파일 DB, local 프로필은 PostgreSQL입니다. Redis 잠금과 Kafka 이벤트 처리 기능은 선택적으로 활성화하는 구조입니다.", live:"https://basisi-frontend.onrender.com/",
       duties:[["도메인 모델링","회원·시터 프로필·예약·리뷰·활동 점수 도메인을 JPA로 모델링하고 CRUD API 구현."],["검색 및 추천","지역·성별·최소 경력, 페이징과 정렬을 QueryDSL로 구현. 5조건 점수 기반 3단계 완화 추천."],["LLM 연동","WebClient를 통한 재순위 및 추천 사유 생성, 응답 검증과 폴백·호출 제어 구현."]],
       metrics:[["5개","추천 조건"],["3단계","후보 탐색 완화"],["30분","동일 입력 캐시"],["15초","LLM 타임아웃"]],
-      issues:[["LLM 단독 추천의 신뢰성","DB에 없는 시터가 추천되거나 응답 형식이 깨지고 호출 비용과 지연이 증가할 위험이 있었습니다.","DB가 후보를 확정한 다음 LLM에 재순위와 이유 생성만 담당시킵니다. strict JSON 스키마 적용, ID·순위 검증 실패 시 폴백.","LLM 장애나 API 키 미설정 때도 기본 알고리즘 추천이 동작합니다."],["호출 비용 및 응답 지연","반복 요청마다 외부 API 호출이 필요했습니다.","동일 입력 30분 캐싱, 사용자당 분당 2회 호출 제한, 타임아웃 15초 적용.","추천 과정에서 LLM 장애에 대비한 기본 결과 제공 경로를 확보했습니다."]],
+      issues:[["LLM 단독 추천의 신뢰성","DB에 없는 시터가 추천되거나 응답 형식이 깨지고 호출 비용과 지연이 증가할 위험이 있었습니다.","DB가 후보를 확정한 다음 LLM에 재순위와 이유 생성만 담당시킵니다. strict JSON 스키마 적용, ID·순위 검증 실패 시 폴백.","LLM 장애나 API 키 미설정 때도 기본 알고리즘 추천이 동작합니다."],["호출 비용 및 응답 지연","반복 요청마다 외부 API 호출이 필요했습니다.","동일 입력 30분 캐싱, 사용자별 호출 제한(기본 H2 프로필 분당 10회, local 프로필 분당 2회), 타임아웃 15초 적용.","추천 과정에서 LLM 장애에 대비한 기본 결과 제공 경로를 확보했습니다."]],
       result:"DB 후보 확정과 LLM 재순위를 분리해 모델의 잘못된 결과가 서비스의 추천 후보로 이어지지 않도록 설계했습니다."
     },
     runbuddy: {
