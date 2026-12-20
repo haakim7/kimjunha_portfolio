@@ -51,14 +51,14 @@
       name:"RunBuddy", category:"MOBILE · AI CHATBOT · GPS", tagline:"AI 챗봇과의 대화로 맞춤형 러닝 코스를 추천하고, GPS로 실시간 러닝을 기록하는 Android 앱.",
       period:"2025.09 – 2025.12", team:"3명 · 팀 프로젝트", role:"AI 챗봇 · 속도/이동거리 측정", repo:"haakim7/RunBuddy",
       stack:["Kotlin","Android","MVVM","ViewModel","LiveData","Repository","Coroutines / Flow","Google Maps SDK","FusedLocationProviderClient","OpenAI API","Render","Foreground Service","SharedPreferences"],
-      overview:"출발지·도착지와 러닝 스타일을 AI 챗봇에 입력하면 OpenAI API를 통해 러닝 코스를 추천받을 수 있는 Android 앱입니다. 챗봇의 응답을 단계별 경로 설명과 지도 표시로 연결하고, 실제 러닝 중에는 GPS 기반으로 거리·페이스·시간과 이동 경로를 확인할 수 있습니다. 저는 AI 챗봇 개발과 실시간 속도·이동거리 측정을 담당했습니다.",
-      flow:[["AI 챗봇 대화 입력","사용자가 입력한 출발지·도착지·러닝 스타일 등 코스 추천에 필요한 조건을 대화에서 파악합니다."],["AI 서버와 OpenAI 연동","Android 앱이 Render에 배포된 AI 서버에 추천을 요청하고, 서버가 OpenAI API를 호출해 코스 추천 응답을 생성합니다. API 키는 서버 환경 변수로 관리합니다."],["추천 코스 안내","챗봇의 응답을 단계별 경로 설명으로 제공하고 지도 화면에 연결해 사용자가 추천 코스를 확인할 수 있도록 구성합니다."],["실시간 러닝 트래킹","Foreground Service에서 FusedLocationProviderClient를 통해 위치를 수집하고 Haversine 공식으로 이동거리를 산출합니다. 이상 이동은 제외하고 최근 위치 10개 기준으로 페이스를 계산합니다."],["러닝 기록 저장 및 조회","Google Maps SDK의 Polyline으로 실제 이동 경로를 시각화하고 거리·시간·페이스 등 기록을 SharedPreferences에 저장해 조회합니다."]],
+      overview:"출발지·도착지와 러닝 스타일을 AI 챗봇에 입력하면 OpenAI API를 통해 러닝 코스를 추천받을 수 있는 Android 앱입니다. 챗봇의 응답을 단계별 경로 설명과 지도 표시로 연결하고, 실제 러닝 중에는 GPS 기반으로 거리·페이스·시간과 이동 경로를 확인할 수 있습니다. 러닝을 종료하면 이동 경로와 거리·평균 페이스·운동 시간 등 기록을 확인하고, 갤러리 이미지에 러닝 기록을 합성한 카드도 만들 수 있습니다. 저는 AI 챗봇 개발과 실시간 속도·이동거리 측정을 담당했습니다.",
+      flow:[["AI 챗봇 대화 입력","사용자가 입력한 출발지·도착지·러닝 스타일 등 코스 추천에 필요한 조건을 대화에서 파악합니다."],["AI 서버와 OpenAI 연동","Android 앱이 Render에 배포된 AI 서버에 추천을 요청하고, 서버가 OpenAI API를 호출해 코스 추천 응답을 생성합니다. API 키는 서버 환경 변수로 관리합니다."],["추천 코스 안내","챗봇의 응답을 단계별 경로 설명으로 제공하고 지도 화면에 연결해 사용자가 추천 코스를 지도에서 확인한 후 러닝을 시작할 수 있도록 구성합니다."],["실시간 러닝 트래킹","Foreground Service에서 FusedLocationProviderClient를 통해 위치를 수집하고 Haversine 공식으로 이동거리를 산출합니다. 이상 이동은 제외하고 최근 위치 10개 기준으로 페이스를 계산합니다."],["러닝 기록 저장 및 조회","Google Maps SDK의 Polyline으로 실제 이동 경로를 시각화하고 거리·시간·페이스 등 기록을 SharedPreferences에 저장해 조회합니다. 종료 후 상세 화면에서 실제 이동 경로와 거리·평균 페이스·시간을 확인할 수 있습니다."],["러닝 카드 생성","갤러리에서 선택한 사진에 러닝 기록을 합성해 이미지로 남기는 기능을 제공하며, Canvas / Bitmap 기반 이미지 처리를 활용합니다."]],
       architecture:"<figure class='arch-figure'><a href='/runbuddy-architecture.png' target='_blank' rel='noopener'><img src='/runbuddy-architecture.png' alt='RunBuddy Android 앱, Render AI 챗봇 서버, OpenAI API, GPS 측정, 지도와 기록 저장 시스템 구조도' width='2400' height='1550' loading='lazy'></a><figcaption>RunBuddy 시스템 구조도 · README 및 이력서 기반 논리 구성 (클릭하여 확대)</figcaption></figure>",
       deployment:"Android 앱은 MVVM과 Repository 패턴으로 화면 상태와 데이터 계층을 분리했습니다. AI 챗봇 요청은 Render에 배포한 AI 서버를 통해 OpenAI API로 전달하며, API 키는 서버 환경 변수로 관리합니다. GPS 위치 수집은 Foreground Service와 FusedLocationProviderClient를 이용하고, 지도는 Google Maps SDK, 기록 저장은 SharedPreferences를 사용합니다.",
-      duties:[["AI 챗봇 개발 · 코스 추천","OpenAI API 기반 코스 추천 챗봇 개발. 대화에서 출발지·도착지·러닝 스타일을 파악하고 추천 결과를 단계별 경로 설명 및 지도 표시와 연동했습니다."],["GPS 거리·속도 측정","위치 수신, Haversine 거리 계산, 이상 이동 제거 및 최근 위치 기반 페이스 산출."],["AI 서버 배포 · 앱 연동","AI 서버를 Render에 배포하고 Android 앱과 연동했습니다. OpenAI API 키를 서버 환경 변수로 관리하고 MVVM 기반으로 화면 상태와 데이터 계층을 분리했습니다."]],
+      duties:[["AI 챗봇 개발 · 코스 추천","OpenAI API 기반 코스 추천 챗봇 개발. 대화에서 출발지·도착지·러닝 스타일을 파악하고 추천 결과를 단계별 경로 설명 및 지도 표시와 연동하고, 추천 코스 확인에서 러닝 시작까지 이어지는 사용자 흐름을 구현했습니다."],["GPS 거리·속도 측정","위치 수신, Haversine 거리 계산, 이상 이동 제거 및 최근 위치 기반 페이스 산출."],["AI 서버 배포 · 앱 연동","AI 서버를 Render에 배포하고 Android 앱과 연동했습니다. OpenAI API 키를 서버 환경 변수로 관리하고 MVVM 기반으로 화면 상태와 데이터 계층을 분리했습니다."]],
       metrics:[["1–30m","유효 이동 거리 필터"],["10개","최근 위치 기반 페이스"],["10초","페이스 계산 주기"],["대상","2025 스마트콘텐츠 학술제"]],
       issues:[["GPS 흔들림으로 거리·페이스 왜곡","정지해도 GPS 추정 좌표가 변하고 간헐적으로 튀어서 단순 누적 방식이 거리와 페이스를 왜곡했습니다.","Haversine으로 좌표 간 거리를 계산하고 1m 이하 및 30m 이상의 이동은 누적에서 제외. 최근 위치 10개 기준으로 10초마다 min/km 페이스 산출, 비정상 값 필터링.","실제 러닝 테스트에서 거리·평균 페이스·시간이 실시간으로 안정적으로 표시되었습니다."]],
-      result:"AI 챗봇의 대화형 코스 추천과 GPS 기반 러닝 측정을 하나의 앱에 연결했습니다. 2025.11.26 평택대학교 주최 스마트콘텐츠 학술제 대상을 수상했으며, 실제 러닝 테스트에서 기록 표시를 확인했습니다."
+      result:"AI 챗봇의 대화형 코스 추천과 GPS 기반 러닝 측정을 하나의 앱에 연결했습니다. 2025.11.26 평택대학교 주최 스마트콘텐츠 학술제 대상을 수상했으며, 실제 시연에서는 추천 코스 조회, 러닝 도중 GPS 경로 표시, 종료 후 기록 확인 및 사진과 러닝 기록 합성을 확인할 수 있습니다."
     }
   };
   const ids = Object.keys(cases);
@@ -69,6 +69,19 @@
   const section = (label,title,html) => '<section class="case-section"><small>'+label+'</small><h3>'+title+'</h3>'+html+'</section>';
   const cards = items => '<div class="case-cards">'+items.map(([title,body])=>'<article><h4>'+title+'</h4><p>'+body+'</p></article>').join('')+'</div>';
   const flow = items => '<ol class="case-flow">'+items.map(([title,body])=>'<li><h4>'+title+'</h4><p>'+body+'</p></li>').join('')+'</ol>';
+  function runbuddyMedia() {
+    const demos=[
+      {file:"chatbot-demo.mp4",poster:"chat.webp",title:"AI 챗봇 코스 추천",description:"홈 화면에서 AI 챗봇에 출발지와 목적지를 입력하고, 추천 경로를 지도에서 확인한 뒤 러닝을 시작하는 과정입니다."},
+      {file:"tracking-demo.mp4",poster:"record.webp",title:"실시간 러닝 트래킹 및 기록",description:"러닝 중 거리·페이스·시간과 실제 이동 경로를 확인하고, 종료 후 러닝 기록을 조회하는 과정입니다."}
+    ];
+    const screens=[
+      {file:"chat.webp",w:945,h:2048,title:"AI 챗봇 대화",description:"출발지와 도착지를 자연어로 입력하면 AI가 단계별 러닝 코스를 추천합니다."},
+      {file:"route.webp",w:945,h:2048,title:"추천 코스 지도",description:"챗봇의 추천 경로를 지도에 표시해 러닝 전 확인할 수 있습니다."},
+      {file:"record.webp",w:945,h:2048,title:"러닝 종료 및 기록 확인",description:"이동 경로와 거리·평균 페이스·운동 시간을 확인합니다."},
+      {file:"share.webp",w:810,h:1037,title:"러닝 카드 이미지",description:"갤러리 사진에 러닝 기록을 합성해 이미지로 남깁니다."}
+    ];
+    return '<div class="runbuddy-media"><h4 class="runbuddy-media-heading">실제 앱 시연 영상</h4><div class="runbuddy-demos">'+demos.map((d,i)=>'<figure class="runbuddy-demo"><div class="runbuddy-player"><video controls playsinline preload="metadata" poster="/runbuddy/'+d.poster+'" width="720" height="1560" aria-label="'+d.title+'"><source src="/runbuddy/'+d.file+'" type="video/mp4">동영상 재생을 지원하지 않는 브라우저입니다. <a href="/runbuddy/'+d.file+'">영상 열기</a></video></div><figcaption><h5><span>0'+(i+1)+'</span> '+d.title+'</h5><p>'+d.description+'</p></figcaption></figure>').join('')+'</div><h4 class="runbuddy-media-heading">주요 기능 화면</h4><div class="runbuddy-screens">'+screens.map((d,i)=>'<figure><a class="runbuddy-screen-image" href="/runbuddy/'+d.file+'" target="_blank" rel="noopener" aria-label="'+d.title+' 원본 확대"><img src="/runbuddy/'+d.file+'" width="'+d.w+'" height="'+d.h+'" loading="lazy" alt="'+d.title+' 실제 앱 화면"></a><figcaption><h5><span>0'+(i+1)+'</span> '+d.title+'</h5><p>'+d.description+'</p></figcaption></figure>').join('')+'</div></div>';
+  }
   function renderCase(c, card) {
     const index=ids.indexOf(card.dataset.id)+1;
     const chips='<div class="case-chips">'+c.stack.map(s=>'<span>'+s+'</span>').join('')+'</div>';
@@ -77,7 +90,7 @@
     const arch=c.architecture || '<ol class="arch-flow">'+c.archFlow.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
     const issues='<div class="case-issues">'+c.issues.map(([title,problem,solution,result],i)=>'<article><h4><span>'+String(i+1).padStart(2,'0')+'</span> '+title+'</h4><dl>'+[['문제·원인',problem],['해결',solution],['결과',result]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></article>').join('')+'</div>';
     return '<div class="case-hero"><small>'+c.category+' / TEAM PROJECT</small><h2 id="heading">'+c.name+'</h2><p class="case-tagline">'+c.tagline+'</p>'+chips+meta+'</div>'+
-      section('OVERVIEW','프로젝트 소개','<p>'+c.overview+'</p>'+(card.dataset.id === 'axcellent' ? '<figure class="case-video"><video controls playsinline preload="metadata" width="1920" height="1080" aria-label="AXcellent 캣북스 서비스 시연 영상"><source src="/axcellent-demo.mp4" type="video/mp4">브라우저에서 동영상을 재생할 수 없습니다. <a href="/axcellent-demo.mp4">영상 열기</a></video><figcaption>AXcellent 캣북스 시연</figcaption></figure>' : card.querySelector('.art').outerHTML))+
+      section('OVERVIEW','프로젝트 소개','<p>'+c.overview+'</p>'+(card.dataset.id === 'axcellent' ? '<figure class="case-video"><video controls playsinline preload="metadata" width="1920" height="1080" aria-label="AXcellent 캣북스 서비스 시연 영상"><source src="/axcellent-demo.mp4" type="video/mp4">브라우저에서 동영상을 재생할 수 없습니다. <a href="/axcellent-demo.mp4">영상 열기</a></video><figcaption>AXcellent 캣북스 시연</figcaption></figure>' : card.dataset.id === 'runbuddy' ? runbuddyMedia() : card.querySelector('.art').outerHTML))+
       section('DESIGN','어떻게 설계했는가.',flow(c.flow))+
       section('ARCHITECTURE / DEPLOYMENT','시스템 아키텍처 · 배포',arch+'<p>'+c.deployment+'</p>'+(c.live?'<a class="case-link" href="'+c.live+'" target="_blank" rel="noopener">배포 사이트 보기 ↗</a>':''))+
       section('CONTRIBUTION','담당 업무',cards(c.duties))+

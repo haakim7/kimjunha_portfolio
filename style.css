@@ -603,3 +603,21 @@ dialog:not(.resume-dialog) .bar{padding:13px clamp(20px,4vw,60px)}
 .case-video{margin:22px 0 0}
 .case-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#050b14;border:1px solid #35516f}
 .case-video figcaption{margin-top:8px;color:#9db7d7;font-size:13px}
+
+/* RunBuddy actual demo recordings and app screenshots. */
+.runbuddy-media{margin-top:36px}
+.runbuddy-media-heading{font-size:clamp(19px,2vw,25px);font-weight:700;color:#ecf4ff;margin:36px 0 18px}
+.runbuddy-demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:900px;margin:0 auto}
+.runbuddy-demos figure,.runbuddy-screens figure{margin:0;min-width:0}
+.runbuddy-player{display:flex;align-items:center;justify-content:center;background:#080f1d;border:1px solid #35516f;padding:18px}
+.runbuddy-player video{display:block;width:min(100%,310px);height:auto;aspect-ratio:6/13;object-fit:contain;background:#050b14}
+.runbuddy-media figcaption{padding:14px 0 6px}
+.runbuddy-media figcaption h5{font-size:clamp(15px,1.6vw,19px);font-weight:650;line-height:1.5;margin:0 0 6px;color:#e9f1fd;word-break:keep-all}
+.runbuddy-media figcaption h5 span{color:#7eb8f1;font-variant-numeric:tabular-nums;margin-right:4px}
+.runbuddy-media figcaption p{font-size:14px;line-height:1.65;color:#a6bbd3;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.runbuddy-screens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.runbuddy-screen-image{display:flex;align-items:center;justify-content:center;aspect-ratio:945/2048;background:#080f1d;border:1px solid #35516f;overflow:hidden}
+.runbuddy-screen-image img{width:100%;height:100%;display:block;object-fit:contain}
+.runbuddy-screen-image:hover,.runbuddy-screen-image:focus-visible{border-color:#7eb8f1}
+@media(max-width:900px){.runbuddy-screens{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}}
+@media(max-width:600px){.runbuddy-demos{grid-template-columns:1fr;gap:30px}.runbuddy-player{padding:12px}.runbuddy-player video{width:min(100%,290px)}.runbuddy-screens{gap:14px}.runbuddy-media figcaption p{font-size:13px}.runbuddy-media-heading{margin-top:28px}}
