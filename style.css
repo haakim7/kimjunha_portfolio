@@ -631,3 +631,14 @@ dialog:not(.resume-dialog) .bar{padding:13px clamp(20px,4vw,60px)}
 .basisi-screen-image img{display:block;width:100%;height:100%;object-fit:contain}
 .basisi-screen-image:hover,.basisi-screen-image:focus-visible{border-color:#7eb8f1}
 @media(max-width:600px){.basisi-screens{grid-template-columns:1fr;gap:22px}.basisi-screen-image{aspect-ratio:4/3}}
+
+/* Evaluation and architecture evidence */
+.eval-table-wrap{overflow-x:auto;margin:1rem 0;border:1px solid var(--line,#31445e);-webkit-overflow-scrolling:touch}
+.eval-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:clamp(.78rem,1.2vw,1rem);text-align:left}
+.eval-table th,.eval-table td{padding:.85rem 1rem;border-bottom:1px solid rgba(142,175,222,.2)}
+.eval-table thead{background:rgba(120,174,239,.09);color:#9ec7fb}
+.eval-table tbody tr:last-child>*{border-bottom:0}
+.eval-table strong{color:#a3d0ff}
+.case-section .eval-note{font-size:.94rem;color:#aabbd2;margin-bottom:1.8rem}
+.case-section .rationale-heading{margin:2rem 0 1rem;font-size:1.3rem}
+.case-section .eval-table-wrap+h4,.case-section .eval-note+h4{margin-top:1.8rem}
