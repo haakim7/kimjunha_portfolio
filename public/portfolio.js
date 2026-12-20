@@ -38,7 +38,7 @@
       name:"BASISI", category:"DB FILTERING · LLM RERANKING", tagline:"검증 가능한 시터 데이터를 바탕으로 부모의 조건에 맞는 후보를 찾고, AI가 추천 순위와 이유를 제공합니다.",
       period:"2026.03 – 2026.06", team:"5명 · 팀 프로젝트", role:"도메인 설계 · 검색/추천 API · LLM 추천", repo:"haakim7/Basisi",
       stack:["Java 17","Spring Boot 3.3","JPA","QueryDSL","PostgreSQL","H2","OpenAI API (gpt-4o-mini)","WebClient","Swagger","Docker","Render"],
-      overview:"부모가 시터의 이력·자격·활동 데이터를 직접 검토하고 AI 추천으로 탐색 시간을 줄이는 베이비시터 검증·매칭 플랫폼입니다. DB가 후보를 먼저 정하고 LLM은 후보의 순서와 추천 이유만 작성하도록 책임을 나눴습니다.",
+      overview:"부모가 시터의 이력·자격·활동 데이터를 직접 검토하고 AI 추천으로 탐색 시간을 줄이는 베이비시터 검증·매칭 플랫폼입니다. 부모는 돌봄 조건을 등록하고 지역·정렬 조건으로 시터를 검색하거나 AI 추천의 매칭 점수와 추천 이유를 확인한 뒤 예약을 신청합니다. 시터는 활동 범위·희망 시급·지역·선호 연령 등의 프로필을 관리하고 예약 요청을 수락하거나 거절합니다. DB가 후보를 먼저 정하고 LLM은 후보의 순서와 추천 이유만 작성하도록 책임을 나눴습니다.",
       flow:[["조건 입력","나이대·성별·경력·국적·지역 조건을 입력합니다."],["후보 검색","QueryDSL 및 CASE WHEN으로 일치 개수를 점수화합니다. 완전 일치 → 1개 완화 → 인기 시터 순으로 탐색합니다."],["LLM 재순위","요청 인원의 3배, 최소 20명 기준으로 후보를 확보하고 WebClient로 OpenAI API를 호출합니다."],["검증 및 폴백","strict JSON 스키마, 시터 ID와 순위를 검증합니다. 오류 발생 시 알고리즘 추천을 반환합니다."]],
       architecture:"", archFlow:["부모 · 웹 화면","Spring Boot REST API","JPA / QueryDSL · PostgreSQL","후보 확정 → OpenAI API 재순위","검증 / 캐싱 / 폴백 → 추천 결과"],
       deployment:"Docker 기반으로 웹 서비스를 Render에 배포하고 Swagger로 API를 제공했습니다. H2·PostgreSQL을 사용했습니다.", live:"https://basisi-frontend.onrender.com/",
@@ -82,6 +82,15 @@
     ];
     return '<div class="runbuddy-media"><h4 class="runbuddy-media-heading">실제 앱 시연 영상</h4><div class="runbuddy-demos">'+demos.map((d,i)=>'<figure class="runbuddy-demo"><div class="runbuddy-player"><video controls playsinline preload="metadata" poster="/runbuddy/'+d.poster+'" width="720" height="1560" aria-label="'+d.title+'"><source src="/runbuddy/'+d.file+'" type="video/mp4">동영상 재생을 지원하지 않는 브라우저입니다. <a href="/runbuddy/'+d.file+'">영상 열기</a></video></div><figcaption><h5><span>0'+(i+1)+'</span> '+d.title+'</h5><p>'+d.description+'</p></figcaption></figure>').join('')+'</div><h4 class="runbuddy-media-heading">주요 기능 화면</h4><div class="runbuddy-screens">'+screens.map((d,i)=>'<figure><a class="runbuddy-screen-image" href="/runbuddy/'+d.file+'" target="_blank" rel="noopener" aria-label="'+d.title+' 원본 확대"><img src="/runbuddy/'+d.file+'" width="'+d.w+'" height="'+d.h+'" loading="lazy" alt="'+d.title+' 실제 앱 화면"></a><figcaption><h5><span>0'+(i+1)+'</span> '+d.title+'</h5><p>'+d.description+'</p></figcaption></figure>').join('')+'</div></div>';
   }
+  function basisiMedia() {
+    const screens=[
+      {file:"parent-profile.webp",title:"부모 프로필 · 돌봄 정보",description:"아이 정보, 가구 형태 및 돌봄 요청 조건을 역할별 프로필에 등록합니다."},
+      {file:"ai-recommend.webp",title:"AI 추천 시터",description:"프로필에 맞는 추천 후보의 매칭 점수와 추천 이유를 확인하고 상세 정보를 살펴볼 수 있습니다."},
+      {file:"reservation.webp",title:"예약 신청",description:"선택한 시터에게 시작·종료 시각과 요청 메모를 지정하여 돌봄 예약을 신청합니다."},
+      {file:"sitter-activities.webp",title:"시터 프로필 · 가능 활동",description:"시터가 가능한 돌봄 활동을 선택하고 저장합니다. 희망 시급, 활동 지역 등도 관리할 수 있습니다."}
+    ];
+    return '<div class="runbuddy-media basisi-media"><h4 class="runbuddy-media-heading">서비스 기능 안내 영상</h4><figure class="basisi-demo"><video controls playsinline preload="metadata" poster="/basisi/poster.webp" width="1920" height="1080" aria-label="BASISI 실제 화면 캡처 기반 기능 안내 영상"><source src="/basisi/demo.mp4" type="video/mp4">동영상 재생을 지원하지 않는 브라우저입니다. <a href="/basisi/demo.mp4">영상 열기</a></video><figcaption><h5>부모 · 시터 이용 흐름</h5><p>기존 실제 서비스 화면 캡처를 기반으로 편집한 기능 안내 영상입니다. 부모 프로필과 시터 검색·AI 추천·예약 신청, 시터 프로필 및 역할별 예약 관리 기능을 소개합니다.</p></figcaption></figure><h4 class="runbuddy-media-heading">주요 기능 화면</h4><div class="basisi-screens">'+screens.map((d,i)=>'<figure><a class="basisi-screen-image" href="/basisi/'+d.file+'" target="_blank" rel="noopener" aria-label="'+d.title+' 화면 확대"><img src="/basisi/'+d.file+'" loading="lazy" alt="'+d.title+' 서비스 화면"></a><figcaption><h5><span>0'+(i+1)+'</span> '+d.title+'</h5><p>'+d.description+'</p></figcaption></figure>').join('')+'</div></div>';
+  }
   function renderCase(c, card) {
     const index=ids.indexOf(card.dataset.id)+1;
     const chips='<div class="case-chips">'+c.stack.map(s=>'<span>'+s+'</span>').join('')+'</div>';
@@ -90,7 +99,7 @@
     const arch=c.architecture || '<ol class="arch-flow">'+c.archFlow.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
     const issues='<div class="case-issues">'+c.issues.map(([title,problem,solution,result],i)=>'<article><h4><span>'+String(i+1).padStart(2,'0')+'</span> '+title+'</h4><dl>'+[['문제·원인',problem],['해결',solution],['결과',result]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></article>').join('')+'</div>';
     return '<div class="case-hero"><small>'+c.category+' / TEAM PROJECT</small><h2 id="heading">'+c.name+'</h2><p class="case-tagline">'+c.tagline+'</p>'+chips+meta+'</div>'+
-      section('OVERVIEW','프로젝트 소개','<p>'+c.overview+'</p>'+(card.dataset.id === 'axcellent' ? '<figure class="case-video"><video controls playsinline preload="metadata" width="1920" height="1080" aria-label="AXcellent 캣북스 서비스 시연 영상"><source src="/axcellent-demo.mp4" type="video/mp4">브라우저에서 동영상을 재생할 수 없습니다. <a href="/axcellent-demo.mp4">영상 열기</a></video><figcaption>AXcellent 캣북스 시연</figcaption></figure>' : card.dataset.id === 'runbuddy' ? runbuddyMedia() : card.querySelector('.art').outerHTML))+
+      section('OVERVIEW','프로젝트 소개','<p>'+c.overview+'</p>'+(card.dataset.id === 'axcellent' ? '<figure class="case-video"><video controls playsinline preload="metadata" width="1920" height="1080" aria-label="AXcellent 캣북스 서비스 시연 영상"><source src="/axcellent-demo.mp4" type="video/mp4">브라우저에서 동영상을 재생할 수 없습니다. <a href="/axcellent-demo.mp4">영상 열기</a></video><figcaption>AXcellent 캣북스 시연</figcaption></figure>' : card.dataset.id === 'runbuddy' ? runbuddyMedia() : card.dataset.id === 'basisi' ? basisiMedia() : card.querySelector('.art').outerHTML))+
       section('DESIGN','어떻게 설계했는가.',flow(c.flow))+
       section('ARCHITECTURE / DEPLOYMENT','시스템 아키텍처 · 배포',arch+'<p>'+c.deployment+'</p>'+(c.live?'<a class="case-link" href="'+c.live+'" target="_blank" rel="noopener">배포 사이트 보기 ↗</a>':''))+
       section('CONTRIBUTION','담당 업무',cards(c.duties))+
