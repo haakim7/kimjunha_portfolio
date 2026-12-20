@@ -48,17 +48,17 @@
       result:"DB 후보 확정과 LLM 재순위를 분리해 모델의 잘못된 결과가 서비스의 추천 후보로 이어지지 않도록 설계했습니다."
     },
     runbuddy: {
-      name:"RunBuddy", category:"MOBILE · AI CHATBOT · GPS", tagline:"AI 코스 추천과 실시간 거리·페이스·시간 측정을 하나로 연결한 러닝 기록 앱.",
+      name:"RunBuddy", category:"MOBILE · AI CHATBOT · GPS", tagline:"AI 챗봇과의 대화로 맞춤형 러닝 코스를 추천하고, GPS로 실시간 러닝을 기록하는 Android 앱.",
       period:"2025.09 – 2025.12", team:"3명 · 팀 프로젝트", role:"AI 챗봇 · 속도/이동거리 측정", repo:"haakim7/RunBuddy",
-      stack:["Kotlin","Android","MVVM","ViewModel","LiveData","Repository","Coroutines / Flow","Google Maps SDK","FusedLocationProviderClient","OpenAI API","Render"],
-      overview:"달린 경로와 거리·페이스·시간을 실시간으로 확인하고, 출발지와 도착지를 입력하면 AI가 러닝 코스를 추천합니다. 사용자 경험을 고려해 위치 오차를 보정하고 AI 서버를 앱과 연동했습니다.",
-      flow:[["코스 요청","대화에서 출발지·도착지·러닝 스타일을 파악합니다."],["AI 코스 추천","OpenAI API를 호출하는 AI 서버가 단계별 경로 설명을 제공하고 앱에서 지도를 표시합니다."],["실시간 트래킹","FusedLocationProviderClient로 위치를 받아 Haversine 공식으로 이동거리를 계산합니다."],["기록 표시","1m 이하 및 30m 이상 이동 제외, 최근 위치 10개를 기반으로 10초마다 페이스를 표시합니다."]],
-      architecture:"",archFlow:["Android UI · ViewModel","Repository · Coroutines / Flow","AI 서버 (Render) → OpenAI API","위치 제공자 → 거리/페이스 계산","Google Maps SDK · Polyline"],
-      deployment:"AI 서버를 Render에 배포해 Android 앱과 연결했습니다. OpenAI API 키는 서버 환경 변수로 관리하며 앱에는 키를 직접 저장하지 않습니다.",
-      duties:[["AI 챗봇","출발·도착지와 러닝 스타일을 파악해 코스 추천, 단계별 설명과 지도 표시 연동."],["GPS 거리·속도 측정","위치 수신, Haversine 거리 계산, 이상 이동 제거 및 최근 위치 기반 페이스 산출."],["서비스 연동","MVVM 구조에서 화면 상태와 데이터 계층을 분리하고 Render AI 서버를 앱과 연결."]],
+      stack:["Kotlin","Android","MVVM","ViewModel","LiveData","Repository","Coroutines / Flow","Google Maps SDK","FusedLocationProviderClient","OpenAI API","Render","Foreground Service","SharedPreferences"],
+      overview:"출발지·도착지와 러닝 스타일을 AI 챗봇에 입력하면 OpenAI API를 통해 러닝 코스를 추천받을 수 있는 Android 앱입니다. 챗봇의 응답을 단계별 경로 설명과 지도 표시로 연결하고, 실제 러닝 중에는 GPS 기반으로 거리·페이스·시간과 이동 경로를 확인할 수 있습니다. 저는 AI 챗봇 개발과 실시간 속도·이동거리 측정을 담당했습니다.",
+      flow:[["AI 챗봇 대화 입력","사용자가 입력한 출발지·도착지·러닝 스타일 등 코스 추천에 필요한 조건을 대화에서 파악합니다."],["AI 서버와 OpenAI 연동","Android 앱이 Render에 배포된 AI 서버에 추천을 요청하고, 서버가 OpenAI API를 호출해 코스 추천 응답을 생성합니다. API 키는 서버 환경 변수로 관리합니다."],["추천 코스 안내","챗봇의 응답을 단계별 경로 설명으로 제공하고 지도 화면에 연결해 사용자가 추천 코스를 확인할 수 있도록 구성합니다."],["실시간 러닝 트래킹","Foreground Service에서 FusedLocationProviderClient를 통해 위치를 수집하고 Haversine 공식으로 이동거리를 산출합니다. 이상 이동은 제외하고 최근 위치 10개 기준으로 페이스를 계산합니다."],["러닝 기록 저장 및 조회","Google Maps SDK의 Polyline으로 실제 이동 경로를 시각화하고 거리·시간·페이스 등 기록을 SharedPreferences에 저장해 조회합니다."]],
+      architecture:"<figure class='arch-figure'><a href='/runbuddy-architecture.png' target='_blank' rel='noopener'><img src='/runbuddy-architecture.png' alt='RunBuddy Android 앱, Render AI 챗봇 서버, OpenAI API, GPS 측정, 지도와 기록 저장 시스템 구조도' width='2400' height='1550' loading='lazy'></a><figcaption>RunBuddy 시스템 구조도 · README 및 이력서 기반 논리 구성 (클릭하여 확대)</figcaption></figure>",
+      deployment:"Android 앱은 MVVM과 Repository 패턴으로 화면 상태와 데이터 계층을 분리했습니다. AI 챗봇 요청은 Render에 배포한 AI 서버를 통해 OpenAI API로 전달하며, API 키는 서버 환경 변수로 관리합니다. GPS 위치 수집은 Foreground Service와 FusedLocationProviderClient를 이용하고, 지도는 Google Maps SDK, 기록 저장은 SharedPreferences를 사용합니다.",
+      duties:[["AI 챗봇 개발 · 코스 추천","OpenAI API 기반 코스 추천 챗봇 개발. 대화에서 출발지·도착지·러닝 스타일을 파악하고 추천 결과를 단계별 경로 설명 및 지도 표시와 연동했습니다."],["GPS 거리·속도 측정","위치 수신, Haversine 거리 계산, 이상 이동 제거 및 최근 위치 기반 페이스 산출."],["AI 서버 배포 · 앱 연동","AI 서버를 Render에 배포하고 Android 앱과 연동했습니다. OpenAI API 키를 서버 환경 변수로 관리하고 MVVM 기반으로 화면 상태와 데이터 계층을 분리했습니다."]],
       metrics:[["1–30m","유효 이동 거리 필터"],["10개","최근 위치 기반 페이스"],["10초","페이스 계산 주기"],["대상","2025 스마트콘텐츠 학술제"]],
       issues:[["GPS 흔들림으로 거리·페이스 왜곡","정지해도 GPS 추정 좌표가 변하고 간헐적으로 튀어서 단순 누적 방식이 거리와 페이스를 왜곡했습니다.","Haversine으로 좌표 간 거리를 계산하고 1m 이하 및 30m 이상의 이동은 누적에서 제외. 최근 위치 10개 기준으로 10초마다 min/km 페이스 산출, 비정상 값 필터링.","실제 러닝 테스트에서 거리·평균 페이스·시간이 실시간으로 안정적으로 표시되었습니다."]],
-      result:"2025.11.26 평택대학교 주최 스마트콘텐츠 학술제 대상 수상. 실제 러닝 테스트에서 기록 표시를 확인했습니다."
+      result:"AI 챗봇의 대화형 코스 추천과 GPS 기반 러닝 측정을 하나의 앱에 연결했습니다. 2025.11.26 평택대학교 주최 스마트콘텐츠 학술제 대상을 수상했으며, 실제 러닝 테스트에서 기록 표시를 확인했습니다."
     }
   };
   const ids = Object.keys(cases);
