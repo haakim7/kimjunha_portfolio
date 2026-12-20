@@ -15,7 +15,7 @@
         ["기억·재사용","아카이브 AI가 장애 및 결정 카드를 기록하고 RAG 검색으로 과거 사례·기각된 안을 추천·경고합니다."],
         ["평가·개선","인사 AI가 작업 시간과 재시도를 기준값에 비교하고 반복 지연을 총괄 AI에 전달합니다."]
       ],
-      architecture:"<figure class='arch-figure'><a href='/axcellent-architecture.webp' target='_blank' rel='noopener'><img src='/axcellent-architecture.webp' alt='AXcellent 접속 계층, FastAPI 백엔드, 13개 AI 에이전트, 저장소 및 외부 서비스 시스템 구조도' width='2048' height='1418' loading='lazy'></a><figcaption>시스템 구조도 · 2026.12.01 dev 코드 기준 (클릭하여 확대)</figcaption></figure>",
+      architecture:"<figure class='arch-figure'><a href='/axcellent-architecture.webp' target='_blank' rel='noopener'><img src='/axcellent-architecture.webp' alt='AXcellent 접속 계층, FastAPI 백엔드, 13개 AI 에이전트, 저장소 및 외부 서비스 시스템 구조도' width='2048' height='1418' loading='lazy'></a><figcaption>시스템 구조도 · 2026.12.01 dev 코드 기준 (클릭하여 확대)</figcaption></figure><figure class='arch-figure'><a href='/axcellent-orchestration.png' target='_blank' rel='noopener'><img src='/axcellent-orchestration.png' alt='AXcellent 총괄 AI, A2A 에이전트 직접 협업, 안전 규칙, 회사 기억 RAG 및 LLM 오케스트레이션 구조도' width='2600' height='1600' loading='lazy'></a><figcaption>에이전트 오케스트레이션 구조도 · 총괄 분류·배분, A2A 협업과 안전 관문 (클릭하여 확대)</figcaption></figure>",
       deployment:"React/Vite 프론트엔드 → Cloudflare·nginx → FastAPI 백엔드. 13개 에이전트는 A2A로 연결되며 안전 관문·메모리 서비스를 분리했습니다. 이벤트는 Redis Streams, 서비스별 저장은 SQLite, 설정 시 PostgreSQL + pgvector를 활용합니다. GitHub dev 브랜치 CI 통과 후 운영 서버 자동 배포 구조입니다.",
       duties:[
         ["총괄 AI","고객 의뢰를 구조화 출력으로 분류·전달하고 승인 후 작업 재개, 반복 지연 진단 및 장애 영향 분석을 구현."],
@@ -121,10 +121,10 @@
     const arch=c.architecture || '<ol class="arch-flow">'+c.archFlow.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
     const issues='<div class="case-issues">'+c.issues.map(([title,problem,solution,result],i)=>'<article><h4><span>'+String(i+1).padStart(2,'0')+'</span> '+title+'</h4><dl>'+[['문제·원인',problem],['해결',solution],['결과',result]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></article>').join('')+'</div>';
     return '<div class="case-hero"><small>'+c.category+' / TEAM PROJECT</small><h2 id="heading">'+c.name+'</h2><p class="case-tagline">'+c.tagline+'</p>'+chips+meta+'</div>'+
-      section('EVALUATION',card.dataset.id==='axcellent'?'데이터 성능 평가':'검증 기준 · 확인 결과',metrics+c.evaluation)+
-      section('ARCHITECTURE / DEPLOYMENT','시스템 아키텍처 · 배포',arch+'<p>'+c.deployment+'</p><h4 class="rationale-heading">왜 이 구조를 선택했는가</h4>'+cards(c.rationale)+(c.live?'<a class="case-link" href="'+c.live+'" target="_blank" rel="noopener">배포 사이트 보기 ↗</a>':''))+
       section('OVERVIEW','프로젝트 소개','<p>'+c.overview+'</p>'+(card.dataset.id === 'axcellent' ? '<figure class="case-video"><video controls playsinline preload="metadata" width="1920" height="1080" aria-label="AXcellent 캣북스 서비스 시연 영상"><source src="/axcellent-demo.mp4" type="video/mp4">브라우저에서 동영상을 재생할 수 없습니다. <a href="/axcellent-demo.mp4">영상 열기</a></video><figcaption>AXcellent 캣북스 시연</figcaption></figure>' : card.dataset.id === 'runbuddy' ? runbuddyMedia() : card.dataset.id === 'basisi' ? basisiMedia() : card.querySelector('.art').outerHTML))+
       section('DESIGN','어떻게 설계했는가.',flow(c.flow))+
+      section('EVALUATION',card.dataset.id==='axcellent'?'데이터 성능 평가':'검증 기준 · 확인 결과',metrics+c.evaluation)+
+      section('ARCHITECTURE / DEPLOYMENT','시스템 아키텍처 · 배포',arch+'<p>'+c.deployment+'</p><h4 class="rationale-heading">왜 이 구조를 선택했는가</h4>'+cards(c.rationale)+(c.live?'<a class="case-link" href="'+c.live+'" target="_blank" rel="noopener">배포 사이트 보기 ↗</a>':''))+
       section('CONTRIBUTION','담당 업무',cards(c.duties))+
       section('TECH STACK','기술 스택',chips)+
       section('TROUBLESHOOTING','트러블슈팅',issues)+
