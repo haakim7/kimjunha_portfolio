@@ -7,7 +7,7 @@
       name:"AXcellent", category:"MULTI-AGENT · RAG", tagline:"에이전트가 협업하는 사내 업무 자동화 솔루션. 판단은 AI가, 검증은 코드가, 위험한 조치는 사람이 맡습니다.",
       period:"2026.10 – 2026.12", team:"6명 · 팀 프로젝트", role:"총괄·아카이브·인사 AI 개발", repo:"Axcellent-bs",
       stack:["Python","FastAPI","asyncio","Pydantic","httpx","pytest","A2A (Agent Card)","Gemini Embedding","SQLite","TOML","LLM Structured Output"],
-      overview:"총괄 에이전트가 고객 의뢰를 분류하고 각 에이전트에 A2A로 전달하는 업무 자동화 서비스입니다. 위험한 쓰기 작업은 안전 관문의 승인을 거치고, 해결한 사건과 결정을 카드로 기록하여 다음 의뢰에 활용합니다.",
+      overview:"총괄 AI가 고객 의뢰를 분류하고 각 에이전트에 A2A로 전달하는 업무 자동화 서비스입니다. 위험한 쓰기 작업은 안전 관문의 승인을 거치고, 해결한 사건과 결정을 카드로 기록하여 다음 의뢰에 활용합니다.",
       flow:[
         ["의뢰 접수·분류","LLM 구조화 출력으로 닫힌 24개 업무 중 선택. 확신도 0.6 미만은 되묻고 입력값은 코드로 검증합니다."],
         ["에이전트 간 협업","총괄 AI가 기획·재무·아카이브 등 에이전트의 A2A skill을 정해진 순서로 호출합니다."],
