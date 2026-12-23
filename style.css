@@ -642,3 +642,18 @@ dialog:not(.resume-dialog) .bar{padding:13px clamp(20px,4vw,60px)}
 .case-section .eval-note{font-size:.94rem;color:#aabbd2;margin-bottom:1.8rem}
 .case-section .rationale-heading{margin:2rem 0 1rem;font-size:1.3rem}
 .case-section .eval-table-wrap+h4,.case-section .eval-note+h4{margin-top:1.8rem}
+
+/* Journey: group awards under one shared label with individually aligned dates. */
+.journey article.awards{grid-row:2/4;align-content:start;row-gap:0}
+.awards .awards-label{grid-column:2}
+.awards em{padding-top:7px;align-self:start}
+.awards .award-entry{min-width:0}
+.awards .award-entry h4{margin-bottom:0}
+.awards .award-entry a{margin-top:6px}
+.awards .award-next{margin-top:clamp(16px,2.2svh,26px)}
+@media(max-width:1100px){
+ .awards .awards-label{grid-column:1}
+ .awards em{padding-top:8px}
+ .awards .award-entry h4{margin-top:3px}
+ .awards .award-entry.award-next{margin-top:0}
+}
