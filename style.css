@@ -671,3 +671,10 @@ dialog:not(.resume-dialog) .bar{padding:13px clamp(20px,4vw,60px)}
  .journey article:not(.awards) h4{grid-column:1;grid-row:3;margin-top:3px}
  .journey article:not(.awards) p{grid-column:1;grid-row:4}
 }
+
+/* Keep item descriptions as close to their headings as the award project links. */
+.journey article:not(.awards) h4{margin-bottom:0}
+.journey article:not(.awards) p{margin-top:4px}
+@media(min-width:1101px){
+ .journey .timeline article:nth-child(2)>em{line-height:1.55;padding-top:10px}
+}
