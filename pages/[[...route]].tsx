@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Script from "next/script";
 import { useEffect } from "react";
 import { readFileSync } from "node:fs";
 
@@ -39,12 +40,13 @@ export default function Portfolio({
   return (
     <>
       <Head>
-        <title>김준하 · AX Engineer | kimjunha_portfolio</title>
+        <title>김준하 · AX Engineer</title>
         <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64" />
         <link rel="icon" type="image/svg+xml" href="/soft-glow.svg?v=2" sizes="any" />
         <link rel="apple-touch-icon" href="/soft-glow.png?v=2" />
       </Head>
       <style dangerouslySetInnerHTML={{ __html: styles }} />
+      <Script src="/hero-signals.js" strategy="afterInteractive" />
       <div dangerouslySetInnerHTML={{ __html: markup }} />
     </>
   );
