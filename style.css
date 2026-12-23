@@ -678,3 +678,46 @@ dialog:not(.resume-dialog) .bar{padding:13px clamp(20px,4vw,60px)}
 @media(min-width:1101px){
  .journey .timeline article:nth-child(2)>em{line-height:1.55;padding-top:10px}
 }
+
+/* Main landing: orchestration artwork and personal wordmark. */
+nav{justify-content:space-between}
+nav .site-brand{
+ display:inline-flex;align-items:center;flex:none;
+ color:#f1f6ff;font-family:Arial,sans-serif;font-size:25px;
+ font-weight:900;line-height:1;letter-spacing:-.045em;
+ padding:5px 0;white-space:nowrap;
+}
+nav .site-brand span{
+ color:#83bfff;letter-spacing:.035em;
+ -webkit-text-stroke:1.1px #f1f6ff;
+ paint-order:stroke fill;
+}
+nav .site-brand:focus-visible{outline:2px solid #83bfff;outline-offset:6px}
+.hero{
+ background:#09111e url("/hero-orchestration.webp") right center / cover no-repeat;
+}
+.hero:after{
+ background:linear-gradient(90deg,rgba(6,14,28,.45) 0%,rgba(6,14,28,.29) 38%,rgba(6,14,28,.10) 68%,rgba(6,14,28,.08) 100%),
+ linear-gradient(0deg,rgba(6,14,28,.36),transparent 30%);
+}
+.hero .hero-roles{
+ display:flex;align-items:center;flex-wrap:wrap;column-gap:22px;row-gap:6px;
+ color:#83bfff;
+}
+.hero .hero-roles span{color:#83bfff}
+.hero .hero-roles .portfolio-label{color:#8998ad}
+@media(max-width:760px){
+ nav{gap:12px}
+ nav .site-brand{font-size:21px}
+ nav .site-brand span{-webkit-text-stroke:.9px #f1f6ff}
+ nav div{width:auto;gap:12px;justify-content:flex-end}
+ .hero{background-position:68% center}
+ .hero:after{background:linear-gradient(90deg,rgba(6,14,28,.88),rgba(6,14,28,.68) 60%,rgba(6,14,28,.48)),linear-gradient(0deg,rgba(6,14,28,.42),transparent 40%)}
+ .hero .hero-roles{column-gap:14px;font-size:11px;letter-spacing:1px}
+}
+@media(max-width:520px){
+ :root{--head:86px}
+ nav{height:var(--head);flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
+ nav div{width:100%;justify-content:space-between;gap:6px}
+ nav div a:last-child{padding:3px 8px}
+}
