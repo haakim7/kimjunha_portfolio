@@ -22,6 +22,9 @@
     { node: 3, d: "M 1208 573 C 1253 537 1280 522 1337 511 S 1402 479 1440 453", phase: 2.5, period: 9.5 },
     { node: 4, d: "M 1561 623 C 1546 584 1511 570 1473 554 S 1421 515 1433 485 S 1463 458 1491 448", phase: 6.5, period: 10.9 },
     { node: 5, d: "M 1523 115 C 1557 130 1577 150 1580 169", phase: 4.3, period: 8.9 },
+    // Two right edge cables continue beyond the image; no visible outer core.
+    { node: null, d: "M 1920 170 C 1880 187 1835 203 1800 218 L 1762 231", phase: 1.7, period: 6.8 },
+    { node: null, d: "M 1920 542 C 1888 533 1872 511 1860 483 S 1828 444 1804 435 L 1754 419", phase: 4.2, period: 7.4 },
   ].map(route => {
     const path = document.createElementNS(NS, "path");
     path.setAttribute("d", route.d);
@@ -130,7 +133,7 @@
         if(q>=0 && q<travel)packet(route,q/travel,1,strength);
         if(q>=back && q<back+travel)packet(route,(q-back)/travel,-1,strength);
         central=Math.max(central,pulse(q-travel)*strength*.96);
-        levels[route.node]=Math.max(levels[route.node],pulse(q-back-travel)*strength);
+        if(route.node!==null)levels[route.node]=Math.max(levels[route.node],pulse(q-back-travel)*strength);
       });
     });
     levels[6]=Math.max(levels[6],central);
