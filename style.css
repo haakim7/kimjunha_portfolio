@@ -364,7 +364,7 @@ html:has(dialog[open]) {
 .focus b {font-size:clamp(19px,1.72vw,36px);letter-spacing:-.04em;color:#83bfff;line-height:1.25}
 .focus div {font-size:clamp(13px,.9vw,17px);margin-top:5px}
 .project small {white-space:pre-line;color:#a9bbd3;letter-spacing:0;font-size:13px}
-.project>span {border:1px solid #37506e;display:grid;place-items:center;height:44px;font-size:21px}
+.project>span {border:1px solid #37506e;display:grid;place-items:center;height:44px;font-size:23px;font-weight:700;line-height:1}
 .project:hover>span {background:#83bfff;color:#06142b}
 .num {font:normal 16px monospace;margin-right:18px;vertical-align:middle}
 #about>div:first-child p {max-width:35em;font-size:clamp(16px,1.3vw,22px)}
@@ -716,5 +716,5 @@ nav .site-brand:focus-visible{outline:2px solid #83bfff;outline-offset:6px}
 @media(prefers-reduced-motion:reduce){.hero .hero-signals{display:none}}
 
 /* Equal, centered hero actions; same visual treatment for all nav links. */
-.hero .actions>a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-width:156px}
-@media(max-width:760px){.hero .actions>a{min-width:122px}}
+.hero .actions>a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-width:142px;font-size:15.333px;padding-inline:18px}
+@media(max-width:760px){.hero .actions>a{min-width:114px;font-size:14.333px;padding-inline:10px}}
