@@ -133,18 +133,12 @@
   let closing = false, closeTimer;
   function show(id) {
     clearTimeout(closeTimer); closing=false; dialog.classList.remove("leaving");
-    dialog.classList.toggle("resume-dialog",id==="resume");
-    if(id==="resume"){
-      prev.hidden=next.hidden=true;
-      panel.innerHTML='<div class="resume-head"><h2 id="heading">김준하 · 이력서</h2><a href="/resume.pdf" target="_blank" rel="noopener">PDF 원본 열기 ↗</a></div><div class="resume-pages">'+Array.from({length:6},(_,i)=>'<img src="/resume-page-'+(i+1)+'.webp" alt="공개용 이력서 '+(i+1)+'페이지" width="1190" height="1684" '+(i?'loading="lazy"':'')+'>').join("")+'</div>';
-    }else{
-      prev.hidden=next.hidden=false;
-      const card = document.querySelector('.project[data-id="' + id + '"]');
-      panel.innerHTML=renderCase(cases[id],card);
-      const index = ids.indexOf(id);
-      prev.onclick = () => openPanel(ids[(index + 2) % 3], true);
-      next.onclick = () => openPanel(ids[(index + 1) % 3], true);
-    }
+    prev.hidden=next.hidden=false;
+    const card = document.querySelector('.project[data-id="' + id + '"]');
+    panel.innerHTML=renderCase(cases[id],card);
+    const index = ids.indexOf(id);
+    prev.onclick = () => openPanel(ids[(index + 2) % 3], true);
+    next.onclick = () => openPanel(ids[(index + 1) % 3], true);
     if (!dialog.open) {
       if(!origin) origin={y:sections[1].offsetTop,section:1,focus:null};
       document.documentElement.style.setProperty("--locked-scroll", -origin.y+"px");
@@ -163,7 +157,7 @@
     if (!dialog.open) origin = { y: scrollY, section: current(), focus: trigger || document.activeElement };
     history[replace ? "replaceState" : "pushState"](
       { panel: true, returnable: replace ? history.state?.returnable : true },
-      "", id==="resume"?"#resume":"/projects/" + id + "/"
+      "", "/projects/" + id + "/"
     );
     show(id);
   }
@@ -194,8 +188,7 @@
   }
   function route(){
     const id=location.pathname.split("/")[2];
-    if(location.hash==="#resume") show("resume");
-    else if(ids.includes(id)) show(id);
+    if(ids.includes(id)) show(id);
     else if(dialog.open) restore();
 
   }
@@ -216,7 +209,6 @@
   });
   document.querySelector("#close").onclick=closePanel;
   dialog.oncancel=e=>{e.preventDefault();closePanel()};
-  document.querySelectorAll('a[href="#resume"]').forEach(a=>a.onclick=e=>{e.preventDefault();openPanel("resume",false,a)});
   window.addEventListener("popstate",route);
   route();
 

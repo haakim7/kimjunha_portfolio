@@ -31,7 +31,7 @@
       const p = path.getPointAtLength(Math.min(i*2,length));
       points.push([p.x,p.y]);
     }
-    return { ...route, length, points, travel: Math.max(1.9, length / 125) };
+    return { ...route, length, points, travel: Math.max(1.65, length / 150), period: route.period * .88, echo: length > 235 ? .78 : 0 };
   });
   // Outline the actual luminous prism faces rather than placing a round
   // blinking light over them. Each reception highlights the glass edges.
@@ -69,7 +69,7 @@
     const f=i%1;
     return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
   }
-  function packet(route, progress, direction){
+  function packet(route, progress, direction, intensity=1){
     const d=route.length*(direction>0?progress:1-progress);
     const envelope=smooth(progress/.10)*smooth((1-progress)/.10);
     if(envelope<.005) return;
@@ -80,15 +80,15 @@
       const at=d-direction*i*3.5;
       if(at<0 || at>route.length) continue;
       const [x,y]=point(route,at), [x2,y2]=point(route,Math.min(route.length,Math.max(0,at-direction*5)));
-      const power=envelope*(1-i/10)**1.4;
+      const power=envelope*(1-i/10)**1.4*intensity;
       ctx.shadowColor="#48aaff";
       ctx.shadowBlur=15*scale*ratio;
-      ctx.strokeStyle="rgba(65,163,255,"+(power*.6)+")";
-      ctx.lineWidth=7;
+      ctx.strokeStyle="rgba(65,163,255,"+(power*.72)+")";
+      ctx.lineWidth=8;
       ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x,y);ctx.stroke();
       ctx.shadowBlur=4*scale*ratio;
-      ctx.lineWidth=2.7;
-      ctx.strokeStyle="rgba(183,231,255,"+(power*.88)+")";
+      ctx.lineWidth=3;
+      ctx.strokeStyle="rgba(183,231,255,"+(power*.98)+")";
       ctx.stroke();
     }
     ctx.restore();
@@ -100,15 +100,15 @@
     const radius=Math.max(...poly.map(p=>Math.hypot(p[0]-cx,p[1]-cy)));
     ctx.save();
     const halo=ctx.createRadialGradient(cx,cy,0,cx,cy,radius*1.65);
-    halo.addColorStop(0,"rgba(80,174,255,"+(amount*.26)+")");
-    halo.addColorStop(.55,"rgba(60,151,255,"+(amount*.13)+")");
+    halo.addColorStop(0,"rgba(80,174,255,"+(amount*.32)+")");
+    halo.addColorStop(.55,"rgba(60,151,255,"+(amount*.16)+")");
     halo.addColorStop(1,"rgba(45,132,255,0)");
     ctx.fillStyle=halo;
     ctx.fillRect(cx-radius*1.65,cy-radius*1.65,radius*3.3,radius*3.3);
     ctx.beginPath();poly.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
-    ctx.fillStyle="rgba(111,197,255,"+(amount*.28)+")";ctx.fill();
+    ctx.fillStyle="rgba(111,197,255,"+(amount*.35)+")";ctx.fill();
     ctx.lineWidth=2.2;ctx.shadowColor="#74c7ff";ctx.shadowBlur=16*scale*ratio;
-    ctx.strokeStyle="rgba(174,226,255,"+(amount*.68)+")";ctx.stroke();
+    ctx.strokeStyle="rgba(174,226,255,"+(amount*.82)+")";ctx.stroke();
     ctx.restore();
   }
   function render(t){
@@ -120,11 +120,18 @@
     cables.forEach(route=>{
       const s=(t+route.phase)%route.period;
       const travel=route.travel;
-      const back=travel+1.05;
-      if(s<travel)packet(route,s/travel,1);
-      if(s>=back && s<back+travel)packet(route,(s-back)/travel,-1);
-      central=Math.max(central,pulse(s-travel)*.87);
-      levels[route.node]=Math.max(levels[route.node],pulse(s-back-travel)*.96);
+      const back=travel+.86;
+      // Longer cables carry a second, slightly dimmer signal to make the
+      // network busier without turning the entire line into a light strip.
+      const offsets=route.echo?[0,route.echo]:[0];
+      offsets.forEach((offset,i)=>{
+        const q=s-offset;
+        const strength=i?.72:1;
+        if(q>=0 && q<travel)packet(route,q/travel,1,strength);
+        if(q>=back && q<back+travel)packet(route,(q-back)/travel,-1,strength);
+        central=Math.max(central,pulse(q-travel)*strength*.96);
+        levels[route.node]=Math.max(levels[route.node],pulse(q-back-travel)*strength);
+      });
     });
     levels[6]=Math.max(levels[6],central);
     for(let i=7;i<cores.length;i++)levels[i]=Math.max(levels[i],central*.52);

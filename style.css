@@ -56,10 +56,7 @@ button {
   font: inherit;
   padding: 0;
 }
-nav div a:last-child {
-  border: 1px solid #41536b;
-  padding: 7px 18px;
-}
+
 span,
 small,
 footer,
@@ -312,9 +309,7 @@ html:has(dialog[open]) {
   nav div {
     gap: 13px;
   }
-  nav div a:last-child {
-    padding: 5px 9px;
-  }
+
   .hero {
     min-height: 88svh;
     padding: 130px 0 86px;
@@ -444,7 +439,7 @@ main h2{font-size:clamp(38px,min(4.6vw,7.3svh),88px);margin:1.6svh 0 5svh}
 .pitch p{margin:0;font-size:clamp(16px,1.18vw,24px)}
 .bio{display:grid;grid-template-columns:1fr 1fr;gap:2.4vh 3vw;width:min(100%,800px)}
 .bio dd{font-weight:600;margin-top:5px;font-size:clamp(15px,1.07vw,22px)}
-.channels{display:grid;grid-template-columns:repeat(3,1fr);border-block:var(--line);margin-top:4svh}
+.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:var(--line);margin-top:4svh}
 .channels a{padding:3.4svh 2vw;font-size:clamp(18px,1.7vw,38px);font-weight:700;letter-spacing:-.035em;overflow-wrap:anywhere}
 .channels a:first-child{padding-left:0}
 .channels a+a{border-left:var(--line)}
@@ -513,12 +508,6 @@ dialog{overscroll-behavior:contain}
 .intro-phrase{color:inherit;white-space:nowrap}
 @media(max-width:1000px){.intro-break{display:none}.hero .intro{max-width:42em}}
 @media(max-width:760px){.hero .intro{font-size:15px}}
-.resume-dialog #detail{padding:22px clamp(10px,3vw,36px) 36px}
-.resume-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 20px}
-.resume-head h2{font-size:clamp(20px,3vw,32px);margin:0}
-.resume-head a{color:#83bfff;white-space:nowrap;font-size:14px}
-.resume-pages{display:grid;gap:16px}
-.resume-pages img{display:block;width:100%;height:auto;background:white}
 @media(prefers-reduced-motion:no-preference){
  dialog[open]{animation:drawer .68s cubic-bezier(.16,1,.3,1) both}
  dialog[open]::backdrop{animation:shade-in .68s ease both}
@@ -540,9 +529,9 @@ html.drawer-locked body{position:fixed;top:var(--locked-scroll);left:0;right:0;w
 @media(max-width:1000px){.hero .intro{max-width:48em}}
 @media(max-width:760px){.hero .intro{font-size:14px}.hero .byline{font-size:13px}}
 /* Project case studies: spacious blue editorial layout, independent of the main page. */
-dialog:not(.resume-dialog){width:min(96%,1260px);background:#091426}
-dialog:not(.resume-dialog) #detail{padding:0 clamp(20px,4vw,60px) 64px}
-dialog:not(.resume-dialog) .bar{padding:13px clamp(20px,4vw,60px)}
+dialog{width:min(96%,1260px);background:#091426}
+dialog #detail{padding:0 clamp(20px,4vw,60px) 64px}
+dialog .bar{padding:13px clamp(20px,4vw,60px)}
 .case-hero{padding:clamp(35px,7vh,90px) 0 40px}
 .case-hero h2{font-size:clamp(52px,8vw,110px);margin:16px 0 20px!important;line-height:1.02;letter-spacing:-.065em}
 .case-tagline{font-size:clamp(18px,2vw,25px);max-width:35em;margin:0 0 25px}
@@ -583,7 +572,7 @@ dialog:not(.resume-dialog) .bar{padding:13px clamp(20px,4vw,60px)}
 .case-metrics p{font-size:13px;margin:8px 0 0}
 .case-link{color:#83bfff;border:1px solid #42688c;padding:8px 14px;display:inline-block}
 @media(max-width:760px){
- dialog:not(.resume-dialog){width:100%}
+ dialog{width:100%}
  .case-hero{padding:30px 0}
  .case-hero h2{font-size:clamp(46px,12vw,70px)}
  .case-meta{grid-template-columns:1fr 1fr;margin-top:24px}
@@ -684,12 +673,11 @@ nav{justify-content:space-between}
 nav .site-brand{
  display:inline-flex;align-items:center;flex:none;
  color:#f1f6ff;font-family:Arial,sans-serif;font-size:22.33px;
- font-weight:800;line-height:1;letter-spacing:-.045em;
+ font-weight:700;line-height:1;letter-spacing:-.045em;
  padding:5px 0;white-space:nowrap;
 }
-nav .site-brand span{
- color:#83bfff;letter-spacing:inherit;
-}
+nav .site-brand .brand-dot{color:inherit;letter-spacing:0;margin:0 .65px}
+nav .site-brand .brand-ax{color:#83bfff;letter-spacing:inherit}
 nav .site-brand:focus-visible{outline:2px solid #83bfff;outline-offset:6px}
 .hero{
  background:#09111e url("/hero-orchestration.webp") right center / cover no-repeat;
@@ -716,7 +704,7 @@ nav .site-brand:focus-visible{outline:2px solid #83bfff;outline-offset:6px}
  :root{--head:86px}
  nav{height:var(--head);flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
  nav div{width:100%;justify-content:space-between;gap:6px}
- nav div a:last-child{padding:3px 8px}
+
 }
 
 /* The signal layer shares the exact cover crop of the original artwork. */
@@ -726,3 +714,7 @@ nav .site-brand:focus-visible{outline:2px solid #83bfff;outline-offset:6px}
 }
 @media(max-width:760px){.hero .hero-signals{opacity:.66}}
 @media(prefers-reduced-motion:reduce){.hero .hero-signals{display:none}}
+
+/* Equal, centered hero actions; same visual treatment for all nav links. */
+.hero .actions>a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-width:156px}
+@media(max-width:760px){.hero .actions>a{min-width:122px}}
