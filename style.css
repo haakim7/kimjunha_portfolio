@@ -364,7 +364,7 @@ html:has(dialog[open]) {
 .focus b {font-size:clamp(19px,1.72vw,36px);letter-spacing:-.04em;color:#83bfff;line-height:1.25}
 .focus div {font-size:clamp(13px,.9vw,17px);margin-top:5px}
 .project small {white-space:pre-line;color:#a9bbd3;letter-spacing:0;font-size:13px}
-.project>span {border:1px solid #37506e;display:grid;place-items:center;height:44px;font-size:23px;font-weight:700;line-height:1}
+.project>span {border:1px solid #37506e;display:grid;place-items:center;height:44px;font-size:23px;font-weight:900;line-height:1;-webkit-text-stroke:.45px currentColor}
 .project:hover>span {background:#83bfff;color:#06142b}
 .num {font:normal 16px monospace;margin-right:18px;vertical-align:middle}
 #about>div:first-child p {max-width:35em;font-size:clamp(16px,1.3vw,22px)}
