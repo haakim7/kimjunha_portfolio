@@ -23,23 +23,23 @@
         ["인사 AI","작업 시간과 재시도를 TOML 기준값으로 평가하고, 조직 변동 입력은 LLM 구조화 출력 및 날짜 검증으로 처리."]
       ],
       metrics:[["94.44%","Gemini Recall@1 · 검색"],["98.15%","Gemini Recall@5 · 검색"],["96.88%","카드 연결 정확도 · 32건"],["0건","오병합 · 중복 10건"]],
-      evaluation:`<p>검색 방식 4종과 임베딩 모델 3종을 비교하고, 연결·병합·의뢰 분류를 별도의 하네스로 검증했습니다. 아래 수치는 평가 데이터 기준 1회 실측입니다.</p>
-      <h4>01. 임베딩 검색 비교 · 카드 620장 / 질의 100건</h4>
-      <div class="eval-table-wrap"><table class="eval-table"><thead><tr><th>모델</th><th>Recall@1</th><th>Recall@5</th><th>MRR</th><th>오연결률</th><th>소요 시간</th></tr></thead><tbody>
+      evalSummary:"검색 재현율을 우선해 Gemini 임베딩을 선정하고, 연결·병합 판단을 별도로 검증했습니다. 카드 연결은 정확도 96.88%·정밀도 100%·재현율 95%, 중복 10건 평가에서 오병합 0건이었습니다. 의뢰 분류는 24개 업무 목록과 확신도 기준을 적용했습니다.",
+      evalLimit:"검색 방식 4종·임베딩 모델 3종 비교 및 연결·병합·의뢰 분류 하네스별 1회 실측입니다. 평가 데이터 및 합성 테스트 기준이며 운영 성능과 구분합니다. CPU 모델과 API 모델의 실행 시간은 직접 비교하지 않습니다. 인사 AI는 기준값 기반 평가를 구현했으며 별도 정량 성능 실측은 제시하지 않습니다.",
+      evaluation:`
+      <details class="evidence-fold"><summary>01. 임베딩 검색 비교 · 카드 620장 / 질의 100건</summary><div class="fold-body"><div class="eval-table-wrap"><table class="eval-table"><thead><tr><th>모델</th><th>Recall@1</th><th>Recall@5</th><th>MRR</th><th>오연결률</th><th>소요 시간</th></tr></thead><tbody>
       <tr><th>Gemini</th><td><strong>94.44%</strong></td><td><strong>98.15%</strong></td><td>0.9519</td><td>23.08%</td><td>약 48초</td></tr>
       <tr><th>OpenAI</th><td>79.63%</td><td>87.04%</td><td>0.8256</td><td><strong>7.69%</strong></td><td>약 22초</td></tr>
       <tr><th>EmbeddingGemma (CPU)</th><td>79.63%</td><td>83.33%</td><td>0.8093</td><td>46.15%</td><td>약 10분</td></tr></tbody></table></div>
-      <p class="eval-note">Gemini는 검색 재현율이 높았지만 OpenAI보다 오연결 위험과 소요 시간이 컸습니다. 검색 후보를 넓게 찾는 것과 안전하게 연결하는 것을 분리해야 하는 이유입니다. 로컬 CPU 실행 시간은 API 모델과 직접 비교하지 않습니다.</p>
-      <h4>02. 카드 연결·자동 병합 · 연결 32건 / 중복 10건</h4>
-      <div class="eval-table-wrap"><table class="eval-table"><thead><tr><th>모델</th><th>연결 정확도</th><th>정밀도</th><th>재현율</th><th>오병합</th><th>자동 병합</th></tr></thead><tbody>
+      <p class="eval-note">Gemini는 검색 재현율이 높았지만 OpenAI보다 오연결 위험과 소요 시간이 컸습니다. 검색 후보를 넓게 찾는 것과 안전하게 연결하는 것을 분리해야 하는 이유입니다.</p></div></details>
+      <details class="evidence-fold"><summary>02. 카드 연결·자동 병합 · 연결 32건 / 중복 10건</summary><div class="fold-body"><div class="eval-table-wrap"><table class="eval-table"><thead><tr><th>모델</th><th>연결 정확도</th><th>정밀도</th><th>재현율</th><th>오병합</th><th>자동 병합</th></tr></thead><tbody>
       <tr><th>Gemini</th><td>96.88% (31/32)</td><td>100%</td><td>95%</td><td>0/10</td><td>6/10</td></tr>
       <tr><th>OpenAI</th><td>96.88% (31/32)</td><td>100%</td><td>95%</td><td>0/10</td><td>3/10</td></tr>
       <tr><th>EmbeddingGemma</th><td>93.75% (30/32)</td><td>100%</td><td>90%</td><td>0/10</td><td>1/10</td></tr></tbody></table></div>
-      <p class="eval-note">팀과 함께 정밀도·재현율·오병합 건수를 평가 기준으로 설계했습니다. 잘못 병합하면 기록이 훼손되므로 자동 처리율을 일부 포기하고 애매한 사례는 사람 검토로 전환했습니다. 기존 Dice 방식의 별도 합성 평가에서는 정확도 43.8% → 96.9%를 확인했습니다.</p>
-      <h4>03. 총괄 의뢰 분류 · 합성 30건</h4>
-      <div class="eval-table-wrap"><table class="eval-table"><thead><tr><th>모델</th><th>전체 정답</th><th>업무 유형 정답</th><th>오라우팅</th></tr></thead><tbody><tr><th>Haiku</th><td>25/30 (83.3%)</td><td>17/19</td><td>1건</td></tr><tr><th>Gemma</th><td>26/30 (86.7%)</td><td>19/19</td><td>1건</td></tr></tbody></table></div>
-      <p class="eval-note">Haiku 확신도 임계값 0.5~0.8에서는 25건 정답, 0.9에서는 16건 정답과 10건 되묻기가 발생했습니다. 임계값을 높이면 자동 처리량이 감소하는 상충 관계를 확인했습니다. 인사 AI의 작업 시간·재시도 평가는 기준값 기반이며 별도 정량 성능 실측은 제시하지 않습니다.</p>
-      <a class="case-link" href="https://drive.google.com/drive/folders/1XLRKTZMNKaVimqGYKAh95p2BMa7ae7wk" target="_blank" rel="noopener">모델·규칙 비교 및 하네스 참고자료 ↗</a>`,
+      <p class="eval-note">팀과 함께 정밀도·재현율·오병합 건수를 평가 기준으로 설계했습니다. 잘못 병합하면 기록이 훼손되므로 자동 처리율을 일부 포기하고 애매한 사례는 사람 검토로 전환했습니다. 기존 Dice 방식의 별도 합성 평가에서는 정확도 43.8% → 96.9%를 확인했습니다.</p></div></details>
+      <details class="evidence-fold"><summary>03. 총괄 의뢰 분류 · 합성 30건</summary><div class="fold-body"><div class="eval-table-wrap"><table class="eval-table"><thead><tr><th>모델</th><th>전체 정답</th><th>업무 유형 정답</th><th>오라우팅</th></tr></thead><tbody><tr><th>Haiku</th><td>25/30 (83.3%)</td><td>17/19</td><td>1건</td></tr><tr><th>Gemma</th><td>26/30 (86.7%)</td><td>19/19</td><td>1건</td></tr></tbody></table></div>
+      <p class="eval-note">Haiku 확신도 임계값 0.5~0.8에서는 25건 정답, 0.9에서는 16건 정답과 10건 되묻기가 발생했습니다. 임계값을 높이면 자동 처리량이 감소하는 상충 관계를 확인했습니다.</p></div></details>
+      `,
+      evaluationSource:"https://drive.google.com/drive/folders/1XLRKTZMNKaVimqGYKAh95p2BMa7ae7wk",
       rationale:[
         ["A2A와 역할별 서비스 분리","한 LLM이 모든 업무를 처리하는 대신 총괄이 닫힌 업무 목록을 분류하고 각 에이전트가 독립적으로 실행합니다. 호출 비용과 네트워크 지연이 발생할 수 있지만 책임 경계와 검증 지점을 명확하게 유지합니다."],
         ["검색과 상태 변경의 분리","Dense 임베딩으로 과거 사례를 넓게 검색하고 코사인 기준과 LLM 3분류로 연결을 판단합니다. 자동 병합·쓰기 작업은 별도 안전 제어를 거치므로 속도보다 오병합과 위험한 실행 방지를 우선합니다."],
@@ -50,7 +50,7 @@
         ["승인 이후 대기하던 작업 재개","승인 결과 수신 경로가 없어 요청이 자동 거절될 수 있었습니다.","승인 이벤트 review_id와 대기 요청을 대조하고 안전 관문 승인 기록을 재조회. 동일한 멱등성 키로 재요청합니다.","모의 안전 관문에서 재개 확인, 승인 연동 테스트 13개 추가."],
         ["표현만 다른 중복 결정 병합","Dice 글자 겹침 방식은 같은 뜻이어도 표현이 다르면 누락했습니다.","Gemini 임베딩·코사인 유사도(하한 0.8184, 자동 0.9101)로 후보를 좁힌 뒤 LLM 3분류. 애매하면 사람 승인, 자동 병합은 되돌리기 가능.","합성 32쌍에서 정확도 43.8% → 96.9%, 재현율 95%. 별도 중복 10건 평가에서 오병합 0건."]
       ],
-      result:"의뢰 판단부터 에이전트 협업·승인·기억까지 연결되는 구조를 구현했습니다. 평가 수치는 합성 테스트 기준이며 실제 운영 성능을 의미하지 않습니다."
+      result:"의뢰 판단부터 에이전트 협업·승인·기억까지 연결되는 구조를 구현했습니다."
     },
     basisi: {
       name:"BASISI", category:"DB FILTERING · LLM RERANKING", tagline:"검증 가능한 시터 데이터를 바탕으로 부모의 조건에 맞는 후보를 찾고, AI가 추천 순위와 이유를 제공합니다.",
@@ -62,7 +62,9 @@
       deployment:"Render에서 React/Vite 프론트엔드를 서비스하고, 백엔드는 Java 17 Docker 이미지로 실행할 수 있도록 구성했습니다. Swagger로 API를 제공하며, 저장소 기본 설정은 H2 파일 DB, local 프로필은 PostgreSQL입니다. Redis 잠금과 Kafka 이벤트 처리 기능은 선택적으로 활성화하는 구조입니다.", live:"https://basisi-frontend.onrender.com/",
       duties:[["도메인 모델링","회원·시터 프로필·예약·리뷰·활동 점수 도메인을 JPA로 모델링하고 CRUD API 구현."],["검색 및 추천","지역·성별·최소 경력, 페이징과 정렬을 QueryDSL로 구현. 5조건 점수 기반 3단계 완화 추천."],["LLM 연동","WebClient를 통한 재순위 및 추천 사유 생성, 응답 검증과 폴백·호출 제어 구현."]],
       metrics:[["5개","추천 조건"],["3단계","후보 탐색 완화"],["30분","동일 입력 캐시"],["15초","LLM 타임아웃"]],
-      evaluation:`<p>위 값은 구현된 설계 설정이며 성능 측정 결과는 아닙니다. 추천 정확도·응답 시간의 정량 벤치마크는 확보되지 않았습니다.</p><h4>검증 기준</h4><div class="case-cards"><article><h4>후보 유효성</h4><p>DB에서 확보한 후보의 ID와 LLM 순위·응답 스키마를 검증합니다. 후보 규모는 요청 수의 3배 또는 최소 20명입니다.</p></article><article><h4>장애 대응</h4><p>API 실패·형식 오류·키 미설정 시 알고리즘 추천으로 복구하도록 구현했습니다. 캐시와 호출 제한은 비용·지연 제어를 위한 설정입니다.</p></article></div><p class="eval-note">향후 비교 지표: 조건 충족률·유효 ID 비율·추천 응답 지연·폴백 발생률. 실제 측정값으로 표기하지 않습니다.</p>`,
+      evalSummary:"DB 후보 확정과 LLM 재순위를 분리하고, 응답 검증 실패 또는 외부 API 장애 시 알고리즘 추천으로 복구하도록 구현했습니다.",
+      evalLimit:"아래 값은 구현된 설계 설정이며 성능 측정 결과는 아닙니다. 추천 정확도·응답 시간의 정량 벤치마크는 확보되지 않았습니다.",
+      evaluation:`<details class="evidence-fold"><summary>후보 유효성·장애 대응 검증 기준</summary><div class="fold-body"><div class="case-cards"><article><h4>후보 유효성</h4><p>DB에서 확보한 후보의 ID와 LLM 순위·응답 스키마를 검증합니다. 후보 규모는 요청 수의 3배 또는 최소 20명입니다.</p></article><article><h4>장애 대응</h4><p>API 실패·형식 오류·키 미설정 시 알고리즘 추천으로 복구하도록 구현했습니다. 캐시와 호출 제한은 비용·지연 제어를 위한 설정입니다.</p></article></div><p class="eval-note">향후 비교 지표: 조건 충족률·유효 ID 비율·추천 응답 지연·폴백 발생률. 실제 측정값으로 표기하지 않습니다.</p></div></details>`,
       rationale:[["DB 후보 확정 → LLM 재순위","LLM 단독 추천은 존재하지 않는 시터를 생성할 위험이 있습니다. DB 후보를 확정한 뒤 LLM에 순위와 이유 생성만 허용해 자유로운 생성 범위를 제한했습니다."],["조건 완화와 폴백","완전 일치 후보가 부족할 경우 조건을 단계적으로 완화합니다. LLM 장애에도 기본 추천을 제공하는 대신 개인화 추천 품질이 떨어질 수 있습니다."],["캐시와 타임아웃","반복 입력의 외부 호출을 줄이고 장시간 대기를 제한합니다. 최신 데이터가 캐시에 즉시 반영되지 않을 수 있다는 상충 관계를 고려했습니다."]],
       issues:[["LLM 단독 추천의 신뢰성","DB에 없는 시터가 추천되거나 응답 형식이 깨지고 호출 비용과 지연이 증가할 위험이 있었습니다.","DB가 후보를 확정한 다음 LLM에 재순위와 이유 생성만 담당시킵니다. strict JSON 스키마 적용, ID·순위 검증 실패 시 폴백.","LLM 장애나 API 키 미설정 때도 기본 알고리즘 추천이 동작합니다."],["호출 비용 및 응답 지연","반복 요청마다 외부 API 호출이 필요했습니다.","동일 입력 30분 캐싱, 사용자별 호출 제한(기본 H2 프로필 분당 10회, local 프로필 분당 2회), 타임아웃 15초 적용.","추천 과정에서 LLM 장애에 대비한 기본 결과 제공 경로를 확보했습니다."]],
       result:"DB 후보 확정과 LLM 재순위를 분리해 모델의 잘못된 결과가 서비스의 추천 후보로 이어지지 않도록 설계했습니다."
@@ -77,7 +79,9 @@
       deployment:"Android 앱은 MVVM과 Repository 패턴으로 화면 상태와 데이터 계층을 분리했습니다. AI 챗봇 요청은 Render에 배포한 AI 서버를 통해 OpenAI API로 전달하며, API 키는 서버 환경 변수로 관리합니다. GPS 위치 수집은 Foreground Service와 FusedLocationProviderClient를 이용하고, 지도는 Google Maps SDK, 기록 저장은 SharedPreferences를 사용합니다.",
       duties:[["AI 챗봇 개발 · 코스 추천","OpenAI API 기반 코스 추천 챗봇 개발. 대화에서 출발지·도착지·러닝 스타일을 파악하고 추천 결과를 단계별 경로 설명 및 지도 표시와 연동하고, 추천 코스 확인에서 러닝 시작까지 이어지는 사용자 흐름을 구현했습니다."],["GPS 거리·속도 측정","위치 수신, Haversine 거리 계산, 이상 이동 제거 및 최근 위치 기반 페이스 산출."],["AI 서버 배포 · 앱 연동","AI 서버를 Render에 배포하고 Android 앱과 연동했습니다. OpenAI API 키를 서버 환경 변수로 관리하고 MVVM 기반으로 화면 상태와 데이터 계층을 분리했습니다."]],
       metrics:[["1m 초과","유효 이동 하한"],["30m 미만","유효 이동 상한"],["10개","최근 위치 기반 페이스"],["10초","페이스 계산 주기"]],
-      evaluation:`<p>위 값은 GPS 거리·페이스 계산의 구현 기준입니다. 실제 주행으로 거리·페이스·시간 표시를 확인했지만 GPS 오차율과 챗봇 추천 정확도의 정량 비교 수치는 기록되어 있지 않습니다.</p><div class="case-cards"><article><h4>GPS 이상값 제어</h4><p>정지 중 위치 흔들림과 비정상 좌표 이동을 제외해 거리의 과대 누적을 방지합니다. 실제 러닝 중 기록 표시 및 종료 결과를 확인했습니다.</p></article><article><h4>챗봇 기능 검증</h4><p>대화 입력 → 코스 추천 → 지도 확인 → 러닝 시작을 실제 앱 시연으로 확인했습니다. 이는 기능 검증이며 추천 정확도 실측은 아닙니다.</p></article></div><p class="eval-note">향후 비교 지표: 기준 거리 대비 오차율, 페이스 변동량, 코스 추천 성공률 및 응답 지연.</p>`,
+      evalSummary:"GPS 이상 이동을 제외하고 최근 위치 기반 페이스를 계산하도록 구현했습니다. 실제 앱 시연에서 대화형 코스 추천과 지도 확인, 러닝 중 거리·페이스·시간 표시 및 종료 기록을 검증했습니다.",
+      evalLimit:"아래 값은 GPS 거리·페이스 계산의 구현 기준이며, GPS 오차율과 챗봇 추천 정확도의 정량 비교 수치는 기록되어 있지 않습니다.",
+      evaluation:`<details class="evidence-fold"><summary>GPS 이상값 제어·챗봇 기능 검증 기준</summary><div class="fold-body"><div class="case-cards"><article><h4>GPS 이상값 제어</h4><p>정지 중 위치 흔들림과 비정상 좌표 이동을 제외해 거리의 과대 누적을 방지합니다. 실제 러닝 중 기록 표시 및 종료 결과를 확인했습니다.</p></article><article><h4>챗봇 기능 검증</h4><p>대화 입력 → 코스 추천 → 지도 확인 → 러닝 시작을 실제 앱 시연으로 확인했습니다. 이는 기능 검증이며 추천 정확도 실측은 아닙니다.</p></article></div><p class="eval-note">향후 비교 지표: 기준 거리 대비 오차율, 페이스 변동량, 코스 추천 성공률 및 응답 지연.</p></div></details>`,
       rationale:[["MVVM과 AI 요청 경로 분리","화면 상태와 데이터 처리 책임을 분리하고 OpenAI 요청은 Render 서버로 위임합니다. 외부 요청 지연이 추가되지만 API 키를 앱에 노출하지 않고 관리합니다."],["GPS 수집과 거리 계산 분리","백그라운드에서도 위치를 받는 Foreground Service와 Haversine 계산을 분리합니다. 1m 이하·30m 이상 필터는 GPS 잡음을 줄이는 대신 일부 실제 이동이 누락될 수 있습니다."],["최근 위치 기반 페이스","단일 좌표 간 속도 대신 최근 위치 10개를 이용해 10초마다 계산합니다. 순간 변화에 대한 반응을 일부 포기하고 표시 안정성을 우선했습니다."]],
       issues:[["GPS 흔들림으로 거리·페이스 왜곡","정지해도 GPS 추정 좌표가 변하고 간헐적으로 튀어서 단순 누적 방식이 거리와 페이스를 왜곡했습니다.","Haversine으로 좌표 간 거리를 계산하고 1m 이하 및 30m 이상의 이동은 누적에서 제외. 최근 위치 10개 기준으로 10초마다 min/km 페이스 산출, 비정상 값 필터링.","실제 러닝 테스트에서 거리·평균 페이스·시간이 실시간으로 안정적으로 표시되었습니다."]],
       result:"AI 챗봇의 대화형 코스 추천과 GPS 기반 러닝 측정을 하나의 앱에 연결했습니다. 2025.11.26 평택대학교 주최 스마트콘텐츠 학술제 대상을 수상했으며, 실제 시연에서는 추천 코스 조회, 러닝 도중 GPS 경로 표시, 종료 후 기록 확인 및 사진과 러닝 기록 합성을 확인할 수 있습니다."
@@ -88,7 +92,7 @@
   const panel = document.querySelector("#detail");
   const prev = document.querySelector("#prev");
   const next = document.querySelector("#next");
-  const section = (label,title,html) => '<section class="case-section"><small>'+label+'</small><h3>'+title+'</h3>'+html+'</section>';
+  const section = (label,title,html,id) => '<section class="case-section"'+(id?' id="case-'+id+'"':'')+'><small>'+label+'</small><h3>'+title+'</h3>'+html+'</section>';
   const cards = items => '<div class="case-cards">'+items.map(([title,body])=>'<article><h4>'+title+'</h4><p>'+body+'</p></article>').join('')+'</div>';
   const flow = items => '<ol class="case-flow">'+items.map(([title,body])=>'<li><h4>'+title+'</h4><p>'+body+'</p></li>').join('')+'</ol>';
   function runbuddyMedia() {
@@ -113,32 +117,58 @@
     ];
     return '<div class="runbuddy-media basisi-media"><h4 class="runbuddy-media-heading">서비스 기능 안내 영상</h4><figure class="basisi-demo"><video controls playsinline preload="metadata" poster="/basisi/poster.webp" width="1920" height="1080" aria-label="BASISI 실제 화면 캡처 기반 기능 안내 영상"><source src="/basisi/demo.mp4" type="video/mp4">동영상 재생을 지원하지 않는 브라우저입니다. <a href="/basisi/demo.mp4">영상 열기</a></video><figcaption><h5>부모 · 시터 이용 흐름</h5><p>기존 실제 서비스 화면 캡처를 기반으로 편집한 기능 안내 영상입니다. 부모 프로필과 시터 검색·AI 추천·예약 신청, 시터 프로필 및 역할별 예약 관리 기능을 소개합니다.</p></figcaption></figure><h4 class="runbuddy-media-heading">주요 기능 화면</h4><div class="basisi-screens">'+screens.map((d,i)=>'<figure><a class="basisi-screen-image" href="/basisi/'+d.file+'" target="_blank" rel="noopener" aria-label="'+d.title+' 화면 확대"><img src="/basisi/'+d.file+'" loading="lazy" alt="'+d.title+' 서비스 화면"></a><figcaption><h5><span>0'+(i+1)+'</span> '+d.title+'</h5><p>'+d.description+'</p></figcaption></figure>').join('')+'</div></div>';
   }
+  // Each editable draw.io file and its independently replaceable preview share a file stem.
+  const diagramFiles = {
+    axcellent: [
+      ["axcellent-system", "AXcellent 시스템 아키텍처", "2026.12.01 dev 코드 기반 논리 구성",1330],
+      ["axcellent-orchestration", "총괄 AI와 에이전트 오케스트레이션", "업무 분류·A2A 협업·안전 관문 및 기억의 핵심 흐름",1168]
+    ],
+    basisi: [["basisi-system", "BASISI 검색·추천 시스템 아키텍처", "GitHub main a222fc8 코드 기반 논리 구성",1254]],
+    runbuddy: [["runbuddy-system", "RunBuddy AI 챗봇·GPS 시스템 아키텍처", "README 및 이력서 기반 논리 구성",1024]]
+  };
+  const diagrams = id => diagramFiles[id].map(([file,title,caption,height]) =>
+    '<figure class="diagram-figure"><div class="diagram-heading"><h4>'+title+'</h4><a href="/diagrams/'+file+'.drawio" download>draw.io 원본 다운로드</a></div><a href="/diagrams/'+file+'.png" target="_blank" rel="noopener" aria-label="'+title+' 원본 확대"><img src="/diagrams/'+file+'.png" alt="'+title+' · 주요 구성 요소와 데이터 흐름" width="2240" height="'+height+'" loading="lazy"></a><figcaption>'+caption+' · 이미지를 클릭하여 확대</figcaption></figure>'
+  ).join('');
+  const jump = id => {
+    const target=panel.querySelector('#case-'+id);
+    if(target) dialog.scrollTo({top: target.getBoundingClientRect().top-dialog.getBoundingClientRect().top+dialog.scrollTop-dialog.querySelector('.bar').offsetHeight-16,behavior:"instant"});
+  };
   function renderCase(c, card) {
-    const index=ids.indexOf(card.dataset.id)+1;
+    const id=card.dataset.id;
     const chips='<div class="case-chips">'+c.stack.map(s=>'<span>'+s+'</span>').join('')+'</div>';
-    const meta='<dl class="case-meta">'+[['PERIOD',c.period],['TEAM',c.team],['ROLE',c.role],['GITHUB','<a target="_blank" rel="noopener" href="https://github.com/'+c.repo+'">'+c.repo+' ↗</a>']].map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>';
+    const meta='<dl class="case-meta">'+[['PERIOD',c.period],['TEAM',c.team],['ROLE',c.role]].map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>';
+    const sources='<div class="case-sources"><small>PROJECT SOURCE</small><a href="https://github.com/'+c.repo+'" target="_blank" rel="noopener">GitHub · '+c.repo+' ↗</a>'+(c.live?'<a href="'+c.live+'" target="_blank" rel="noopener">배포 사이트 ↗</a>':'')+'</div>';
     const metrics='<div class="case-metrics">'+c.metrics.map(([value,label])=>'<div><strong>'+value+'</strong><p>'+label+'</p></div>').join('')+'</div>';
     const arch=c.architecture || '<ol class="arch-flow">'+c.archFlow.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
     const issues='<div class="case-issues">'+c.issues.map(([title,problem,solution,result],i)=>'<article><h4><span>'+String(i+1).padStart(2,'0')+'</span> '+title+'</h4><dl>'+[['문제·원인',problem],['해결',solution],['결과',result]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></article>').join('')+'</div>';
-    return '<div class="case-hero"><small>'+c.category+' / TEAM PROJECT</small><h2 id="heading">'+c.name+'</h2><p class="case-tagline">'+c.tagline+'</p>'+chips+meta+'</div>'+
-      section('OVERVIEW','프로젝트 소개','<p>'+c.overview+'</p>'+(card.dataset.id === 'axcellent' ? '<figure class="case-video"><video controls playsinline preload="metadata" width="1920" height="1080" aria-label="AXcellent 캣북스 서비스 시연 영상"><source src="/axcellent-demo.mp4" type="video/mp4">브라우저에서 동영상을 재생할 수 없습니다. <a href="/axcellent-demo.mp4">영상 열기</a></video><figcaption>AXcellent 캣북스 시연</figcaption></figure>' : card.dataset.id === 'runbuddy' ? runbuddyMedia() : card.dataset.id === 'basisi' ? basisiMedia() : card.querySelector('.art').outerHTML))+
-      section('DESIGN','어떻게 설계했는가.',flow(c.flow))+
-      section('EVALUATION',card.dataset.id==='axcellent'?'데이터 성능 평가':'검증 기준 · 확인 결과',metrics+c.evaluation)+
-      section('ARCHITECTURE / DEPLOYMENT','시스템 아키텍처 · 배포',arch+'<p>'+c.deployment+'</p><h4 class="rationale-heading">왜 이 구조를 선택했는가</h4>'+cards(c.rationale)+(c.live?'<a class="case-link" href="'+c.live+'" target="_blank" rel="noopener">배포 사이트 보기 ↗</a>':''))+
+    const media=id==='axcellent'?'<figure class="case-video"><video controls playsinline preload="metadata" width="1920" height="1080" aria-label="AXcellent 캣북스 서비스 시연 영상"><source src="/axcellent-demo.mp4" type="video/mp4">브라우저에서 동영상을 재생할 수 없습니다. <a href="/axcellent-demo.mp4">영상 열기</a></video><figcaption>AXcellent 캣북스 시연</figcaption></figure>':id==='runbuddy'?runbuddyMedia():basisiMedia();
+    const evaluation='<div class="evaluation-summary"><small>평가 결론</small><p>'+c.evalSummary+'</p><p class="evaluation-limit"><strong>평가 범위</strong> '+c.evalLimit+'</p></div>'+metrics+c.evaluation+(c.evaluationSource?'<div class="case-sources evidence-source"><small>EVALUATION SOURCE</small><a href="'+c.evaluationSource+'" target="_blank" rel="noopener">모델·규칙 비교 및 하네스 참고자료 ↗</a></div>':'');
+    const shortcuts='<div class="case-jumps" aria-label="프로젝트 상세 목차">'+[['design','설계'],['evaluation','성능 평가'],['architecture','아키텍처'],['troubleshooting','트러블슈팅'],['media','시연']].map(([id,label])=>'<button type="button" data-jump="'+id+'">'+label+'</button>').join('')+'</div>';
+    return '<div class="case-hero"><small>'+c.category+' / TEAM PROJECT</small><h2 id="heading">'+c.name+'</h2><p class="case-tagline">'+c.tagline+'</p>'+meta+sources+shortcuts+'</div>'+
+      section('OVERVIEW','프로젝트 소개','<p>'+c.overview+'</p>')+
+      section('DESIGN','어떻게 설계했는가',flow(c.flow),'design')+
+      section('EVALUATION',id==='axcellent'?'데이터 성능 평가':'검증 기준 · 확인 결과',evaluation,'evaluation')+
+      section('ARCHITECTURE / DEPLOYMENT','시스템 아키텍처 · 배포','<p>'+c.deployment+'</p>'+diagrams(id)+'<h4 class="rationale-heading">왜 이 구조를 선택했는가</h4>'+cards(c.rationale)+'<details class="evidence-fold"><summary>기존 상세 구조도 및 참고 이미지</summary><div class="fold-body">'+arch+'</div></details>','architecture')+
       section('CONTRIBUTION','담당 업무',cards(c.duties))+
       section('TECH STACK','기술 스택',chips)+
-      section('TROUBLESHOOTING','트러블슈팅',issues)+
-      section('RESULT','성과 및 검증','<p>'+c.result+'</p>');
+      section('TROUBLESHOOTING','트러블슈팅',issues,'troubleshooting')+
+      section('RESULT','성과 및 검증','<p>'+c.result+'</p>')+
+      section('DEMO','시연 및 주요 기능 화면',media,'media');
   }
   let closing = false, closeTimer;
-  function show(id) {
+  function show(id, sectionId) {
     clearTimeout(closeTimer); closing=false; dialog.classList.remove("leaving");
     prev.hidden=next.hidden=false;
     const card = document.querySelector('.project[data-id="' + id + '"]');
     panel.innerHTML=renderCase(cases[id],card);
     const index = ids.indexOf(id);
-    prev.onclick = () => openPanel(ids[(index + 2) % 3], true);
-    next.onclick = () => openPanel(ids[(index + 1) % 3], true);
+    const previousId=ids[(index + ids.length - 1) % ids.length], nextId=ids[(index + 1) % ids.length];
+    prev.textContent="← "+cases[previousId].name;
+    next.textContent=cases[nextId].name+" →";
+    prev.setAttribute("aria-label","이전 프로젝트: "+cases[previousId].name);
+    next.setAttribute("aria-label","다음 프로젝트: "+cases[nextId].name);
+    prev.onclick = () => openPanel(previousId, true);
+    next.onclick = () => openPanel(nextId, true);
     if (!dialog.open) {
       if(!origin) origin={y:sections[1].offsetTop,section:1,focus:null};
       document.documentElement.style.setProperty("--locked-scroll", -origin.y+"px");
@@ -147,19 +177,21 @@
       document.querySelector("#close").focus({preventScroll:true});
     }
     dialog.scrollTop = 0;
+    panel.querySelectorAll("[data-jump]").forEach(button=>button.onclick=()=>jump(button.dataset.jump));
+    if(sectionId) requestAnimationFrame(()=>jump(sectionId));
   }
   const sections = [...document.querySelectorAll("main>section")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   history.scrollRestoration = "manual";
   let origin = null;
-  function openPanel(id, replace = false, trigger = null) {
+  function openPanel(id, replace = false, trigger = null, sectionId = null) {
     if(closing)return;
     if (!dialog.open) origin = { y: scrollY, section: current(), focus: trigger || document.activeElement };
     history[replace ? "replaceState" : "pushState"](
       { panel: true, returnable: replace ? history.state?.returnable : true },
       "", "/projects/" + id + "/"
     );
-    show(id);
+    show(id,sectionId);
   }
   function restore() {
     if (!dialog.open || closing) return;
@@ -204,7 +236,7 @@
     link.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
       e.preventDefault();
-      openPanel(link.dataset.id,false,link);
+      openPanel(link.dataset.id,false,link,link.dataset.section);
     };
   });
   document.querySelector("#close").onclick=closePanel;
@@ -215,26 +247,9 @@
   function current(){
     return sections.findLastIndex(s=>s.getBoundingClientRect().top<=innerHeight*.45);
   }
-  let locked=0,lastWheel=0;
-  window.addEventListener("wheel",e=>{
-    if(dialog.open||e.ctrlKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX)||!e.cancelable) return;
-    const now=performance.now(),gap=now-lastWheel;
-    lastWheel=now;
-    if(now<locked || (locked && gap<125)){
-      e.preventDefault();return;
-    }
-    locked=0;
-    const dir=Math.sign(e.deltaY),i=current(),r=sections[i].getBoundingClientRect();
-    if(dir>0?r.bottom>innerHeight+2:r.top < -2) return;
-    const target=sections[i+dir];
-    if(!target||Math.abs(e.deltaY)<1) return;
-    e.preventDefault();
-    locked=now+(reduced.matches?220:570);
-    target.scrollIntoView({block:dir>0?"start":"end",behavior:reduced.matches?"instant":"smooth"});
-  },{passive:false});
   const entrance = new IntersectionObserver(entries=>{
     for(const entry of entries){
-      const items=entry.target.querySelectorAll(".hero .wrap>*,section>small,section>h2,.project,#about>div:first-child,article,.skillbar,#skills dl>div,.pitch,.bio,.contactTop img,.channels,footer");
+      const items=entry.target.querySelectorAll(".hero .wrap>*,section>small,section>h2,.project,#about>.section-intro,article,.skillbar,#skills dl>div,.pitch,.profile-summary,.channels,footer");
       items.forEach((item,i)=>{
         item.style.setProperty("--delay",Math.min(i,6)*85+"ms");
         item.classList.toggle("arrive",entry.isIntersecting);

@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="AXcellent · 오케스트레이션" id="axcellent-orchestration">
+    <mxGraphModel dx="1120" dy="584" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="584" math="0" shadow="0" background="#F3F6FA">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="AXcellent · 오케스트레이션" style="text;html=1;align=left;verticalAlign=middle;fontSize=25;fontStyle=1;fontColor=#10223A;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="28" y="15" width="1064" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="총괄 AI가 업무를 분류하고 역할별 AI와 안전 관문을 연결하는 핵심 흐름" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#4E657F;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="28" y="52" width="1064" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#5578A2;endArrow=block;endFill=1;fontColor=#496681;fontSize=12;labelBackgroundColor=#F3F6FA;exitX=1.000;exitY=0.500;entryX=0.000;entryY=0.500;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="request" target="chief">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label0" value="의뢰" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#496681;strokeColor=none;fillColor=#F3F6FA;" vertex="1" parent="1">
+          <mxGeometry x="338.0" y="146" width="34.0" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#5578A2;endArrow=block;endFill=1;fontColor=#496681;fontSize=12;labelBackgroundColor=#F3F6FA;exitX=0.500;exitY=1.000;entryX=0.500;entryY=0.000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="chief" target="agent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label1" value="업무 배분" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#496681;strokeColor=none;fillColor=#F3F6FA;" vertex="1" parent="1">
+          <mxGeometry x="580.25" y="225" width="59.5" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#5578A2;endArrow=block;endFill=1;fontColor=#496681;fontSize=12;labelBackgroundColor=#F3F6FA;exitX=1.000;exitY=0.500;entryX=0.000;entryY=0.500;exitDx=0;exitDy=0;entryDx=0;entryDy=0;startArrow=block;startFill=1;" edge="1" parent="1" source="agent" target="safety">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label2" value="쓰기 작업" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#496681;strokeColor=none;fillColor=#F3F6FA;" vertex="1" parent="1">
+          <mxGeometry x="735.25" y="308" width="59.5" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#5578A2;endArrow=block;endFill=1;fontColor=#496681;fontSize=12;labelBackgroundColor=#F3F6FA;exitX=0.500;exitY=0.000;entryX=0.500;entryY=1.000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;startArrow=block;startFill=1;" edge="1" parent="1" source="safety" target="human">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label3" value="승인" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#496681;strokeColor=none;fillColor=#F3F6FA;" vertex="1" parent="1">
+          <mxGeometry x="992.0" y="225" width="34.0" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#5578A2;endArrow=block;endFill=1;fontColor=#496681;fontSize=12;labelBackgroundColor=#F3F6FA;exitX=0.000;exitY=0.500;entryX=0.500;entryY=0.000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;startArrow=block;startFill=1;" edge="1" parent="1" source="agent" target="archive">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="155" y="318" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label4" value="과거 사례 · 기록" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#496681;strokeColor=none;fillColor=#F3F6FA;" vertex="1" parent="1">
+          <mxGeometry x="211.25" y="308" width="93.5" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#5578A2;endArrow=block;endFill=1;fontColor=#496681;fontSize=12;labelBackgroundColor=#F3F6FA;exitX=0.500;exitY=1.000;entryX=0.500;entryY=0.000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="agent" target="result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label5" value="결과" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#496681;strokeColor=none;fillColor=#F3F6FA;" vertex="1" parent="1">
+          <mxGeometry x="589.0" y="404" width="34.0" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#5578A2;endArrow=block;endFill=1;fontColor=#496681;fontSize=12;labelBackgroundColor=#F3F6FA;exitX=1.000;exitY=0.860;entryX=0.000;entryY=0.500;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="agent" target="hr">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="765" y="354" />
+              <mxPoint x="765" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label6" value="작업 시간·재시도" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#496681;strokeColor=none;fillColor=#F3F6FA;" vertex="1" parent="1">
+          <mxGeometry x="715.25" y="404" width="99.5" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#5578A2;endArrow=block;endFill=1;fontColor=#496681;fontSize=12;labelBackgroundColor=#F3F6FA;exitX=1.000;exitY=0.250;entryX=0.500;entryY=0.000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hr" target="chief">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1104" y="485" />
+              <mxPoint x="1104" y="97" />
+              <mxPoint x="560" y="97" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label7" value="반복 지연 보고" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#496681;strokeColor=none;fillColor=#F3F6FA;" vertex="1" parent="1">
+          <mxGeometry x="747.5" y="87" width="85.0" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="request" value="&lt;b&gt;고객 의뢰&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:13px;color:#405874'&gt;입력 · 장애 이벤트&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B6C7DB;strokeWidth=2;fontSize=18;fontColor=#143050;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="110" width="250" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="chief" value="&lt;b&gt;총괄 AI&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:13px;color:#405874'&gt;24개 업무 분류 · A2A 호출&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#528BC7;strokeWidth=2;fontSize=18;fontColor=#143050;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="430" y="110" width="260" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="human" value="&lt;b&gt;사람&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:13px;color:#405874'&gt;위험 조치 승인&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#C88B39;strokeWidth=2;fontSize=18;fontColor=#143050;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="840" y="110" width="250" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="agent" value="&lt;b&gt;역할별 AI&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:13px;color:#405874'&gt;업무 실행 · 결과 전달&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#528BC7;strokeWidth=2;fontSize=18;fontColor=#143050;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="430" y="268" width="260" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="safety" value="&lt;b&gt;안전 관문&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:13px;color:#405874'&gt;승인 상태 재조회 · 검증&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#C88B39;strokeWidth=2;fontSize=18;fontColor=#143050;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="840" y="268" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="archive" value="&lt;b&gt;아카이브 AI&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:13px;color:#405874'&gt;장애 · 결정 카드 RAG&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF5F4;strokeColor=#87AEA8;strokeWidth=2;fontSize=18;fontColor=#143050;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="460" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="result" value="&lt;b&gt;결과 취합&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:13px;color:#405874'&gt;승인 후 작업 재개 · 보고&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#528BC7;strokeWidth=2;fontSize=18;fontColor=#143050;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="430" y="460" width="260" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="hr" value="&lt;b&gt;인사 AI&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:13px;color:#405874'&gt;실행 시간 · 재시도 평가&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF5F4;strokeColor=#87AEA8;strokeWidth=2;fontSize=18;fontColor=#143050;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="840" y="460" width="250" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
