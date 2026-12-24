@@ -170,7 +170,7 @@
     prev.onclick = () => openPanel(previousId, true);
     next.onclick = () => openPanel(nextId, true);
     if (!dialog.open) {
-      if(!origin) origin={y:sections[1].offsetTop,section:1,focus:null};
+      if(!origin) origin={y:workSection.offsetTop,section:sections.indexOf(workSection),focus:null};
       document.documentElement.style.setProperty("--locked-scroll", -origin.y+"px");
       document.documentElement.classList.add("drawer-locked");
       dialog.showModal();
@@ -181,6 +181,7 @@
     if(sectionId) requestAnimationFrame(()=>jump(sectionId));
   }
   const sections = [...document.querySelectorAll("main>section")];
+  const workSection = document.querySelector("#work");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   history.scrollRestoration = "manual";
   let origin = null;
@@ -199,7 +200,7 @@
     panel.querySelectorAll("video").forEach(video=>video.pause());
     const finish = () => {
       const root=document.documentElement;
-      const y=origin?.y ?? sections[1].offsetTop;
+      const y=origin?.y ?? workSection.offsetTop;
       // Keep the background fixed through native focus restoration and URL changes.
       root.classList.add("drawer-restoring");
       dialog.close();
@@ -247,6 +248,32 @@
   function current(){
     return sections.findLastIndex(s=>s.getBoundingClientRect().top<=innerHeight*.45);
   }
+  // One deliberate wheel gesture moves to exactly one adjacent section.
+  // Let overflowing sections scroll naturally (especially on narrow/short screens),
+  // and never intercept the project's independent drawer scrollbar.
+  let wheelLockedUntil=0, wheelLast=0;
+  window.addEventListener("wheel",e=>{
+    if(dialog.open||closing||e.ctrlKey||e.shiftKey||!e.cancelable||Math.abs(e.deltaY)<=Math.abs(e.deltaX)||!e.deltaY) return;
+    const now=performance.now(), gap=now-wheelLast;
+    wheelLast=now;
+    if(wheelLockedUntil && (now<wheelLockedUntil||gap<150)){
+      e.preventDefault(); return;
+    }
+    wheelLockedUntil=0;
+    const dir=Math.sign(e.deltaY);
+    const i=Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<=3));
+    const r=sections[i].getBoundingClientRect();
+    // At the top/bottom of an oversized section, go to the adjacent section;
+    // within its content, keep normal scrolling so nothing becomes inaccessible.
+    if(dir>0 && r.bottom>innerHeight+3) return;
+    if(dir<0 && r.top < -3) return;
+    const target=sections[i+dir];
+    if(!target) return;
+    e.preventDefault();
+    wheelLockedUntil=now+(reduced.matches?230:660);
+    target.scrollIntoView({block:dir>0?"start":"end",behavior:reduced.matches?"instant":"smooth"});
+  },{passive:false});
+
   const entrance = new IntersectionObserver(entries=>{
     for(const entry of entries){
       const items=entry.target.querySelectorAll(".hero .wrap>*,section>small,section>h2,.project,#about>.section-intro,article,.skillbar,#skills dl>div,.pitch,.profile-summary,.channels,footer");

@@ -892,3 +892,74 @@ dialog #detail{padding:0 clamp(16px,4vw,48px) 48px}
  #skills dl{grid-template-columns:1fr}
  .bar button{font-size:11px;padding-inline:5px}
 }
+
+/* Full-page portfolio navigation: keep the original 3.15vw side margins.
+   The section grows if needed, so small screens never lose content. */
+html{scroll-padding:0;scroll-snap-type:y mandatory;scrollbar-gutter:stable}
+nav,.hero .wrap{max-width:none;width:calc(100% - 2 * max(16px,3.15vw))}
+main>section.wrap,main>#work,main>#skills,main>#contact,main>#about,main>#career{
+ width:calc(100% - 2 * max(16px,3.15vw));
+ display:flex;flex-direction:column;justify-content:center;
+ min-height:100svh;padding:calc(var(--head) + 2.2svh) 0 2.8svh;
+ scroll-snap-align:start;scroll-snap-stop:always;
+}
+main>.hero{min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;padding:calc(var(--head) + 3.5svh) 0 4svh}
+main h2{font-size:clamp(34px,min(4.6vw,7.3svh),80px);margin:1.1svh 0 2.8svh}
+#work .project{padding:clamp(19px,4.1svh,55px) 12px}
+#career .background-layout{gap:clamp(20px,2.6vw,46px);grid-template-columns:minmax(180px,clamp(210px,19vw,330px)) minmax(0,1fr)}
+#career .profile-summary{padding:clamp(15px,2.3svh,26px)}
+#career .profile-summary img{max-width:min(100%,23svh,200px)}
+#career .background-group{padding:clamp(10px,1.6svh,19px) 0}
+#career .background-group>small{margin-bottom:clamp(6px,1svh,12px)}
+#career .background-entry+.background-entry{padding-top:clamp(8px,1.1svh,14px);margin-top:clamp(8px,1.1svh,14px)}
+#career .background-entry h4{font-size:clamp(18px,1.5vw,25px)}
+#career .background-entry p{font-size:clamp(13px,1.05vw,16px);line-height:1.6}
+#about .section-intro{max-width:none}
+#about .section-intro p{max-width:75em;font-size:clamp(15px,1.15vw,19px);margin:0 0 clamp(14px,2.4svh,25px)}
+#about .work-cases article{padding:clamp(15px,2.35svh,29px) clamp(17px,1.7vw,30px)}
+#about .work-cases h3{margin:7px 0 6px;font-size:clamp(20px,1.85vw,28px)}
+#about .work-cases article p{font-size:clamp(14px,1.05vw,16px);line-height:1.6;margin:0 0 8px}
+#about .work-cases .work-result{margin-top:auto;padding-top:8px;font-size:clamp(13px,.95vw,15px)}
+#skills .skillbar h2{margin:1.1svh 0 2.8svh}
+#skills dl{gap:clamp(8px,1.2svh,14px)}
+#skills dl>div{padding:clamp(12px,1.9svh,23px) clamp(14px,1.35vw,23px);gap:clamp(6px,1svh,12px)}
+#skills dd span{padding:clamp(3px,.65svh,7px) 0;font-size:clamp(13px,1.02vw,16px);line-height:1.45}
+#contact .pitch h2{font-size:clamp(34px,min(4.4vw,7.5svh),80px)}
+html:has(dialog[open]),html.drawer-locked,html.drawer-restoring{scroll-snap-type:none!important}
+@media(min-width:761px) and (max-height:820px){
+ main h2{margin:7px 0 17px;font-size:clamp(33px,min(4.2vw,7svh),61px)}
+ #career .background-layout{gap:22px}
+ #career .background-categories{column-gap:22px}
+ #career .background-group{padding:9px 0 10px}
+ #career .background-group>small{margin-bottom:5px}
+ #career .background-entry em{margin-bottom:4px;font-size:11px}
+ #career .background-entry h4{font-size:clamp(17px,1.4vw,21px);margin-bottom:3px}
+ #career .background-entry p{font-size:13px;line-height:1.55}
+ #career .profile-summary h3{margin:12px 0 5px}
+ #career .profile-summary p{margin:6px 0 12px}
+ #career .profile-summary>a{margin-top:12px}
+ #about .section-intro p{margin-bottom:13px;font-size:15px}
+ #about .work-cases article{padding:14px 18px}
+ #about .work-cases h3{font-size:clamp(19px,1.65vw,24px)}
+ #about .work-cases article p{font-size:14px;line-height:1.55}
+ #about .work-cases .work-result{font-size:13px;padding-top:7px}
+ #skills .skillbar h2{margin:7px 0 17px}
+ #skills dl>div{padding:11px 14px;gap:6px}
+ #skills dd span{padding:3px 0;font-size:13px}
+}
+@media(max-width:760px){
+ html{scrollbar-gutter:auto}
+ main>section.wrap,main>#work,main>#skills,main>#contact,main>#about,main>#career{
+  width:calc(100% - 2 * max(16px,3.15vw));padding:calc(var(--head) + 18px) 0 24px;
+ }
+ main>.hero{padding:calc(var(--head) + 24px) 0 32px}
+ #career .background-layout{grid-template-columns:1fr;gap:16px}
+ #career .profile-summary img{max-width:94px}
+ #career .background-entry h4{font-size:19px}
+ #career .background-entry p{font-size:14px}
+ #about .work-cases article{padding:16px}
+ #skills dl>div{padding:12px 10px}
+ #skills dd span{font-size:12px;overflow-wrap:anywhere}
+ #work .project{padding:17px 4px}
+ nav div{gap:8px}
+}
