@@ -1055,3 +1055,73 @@ html:has(dialog[open]),html.drawer-locked,html.drawer-restoring{scroll-snap-type
  #career .background-entry p{font-size:15.3333px}
 }
 @media(max-width:360px){.hero h1{font-size:22px}}
+
+/* Distinct project/work cards and compact, square skill chips. */
+#work .projects{display:grid;gap:clamp(8px,1.4svh,15px);border:0}
+#work .project{
+ border:2px solid #659ed5;border-radius:0;
+ padding:clamp(15px,3.1svh,36px) clamp(14px,2vw,30px);
+ background:#0a1526;transition:background .24s ease,border-color .24s ease,box-shadow .24s ease
+}
+#work .project:hover,#work .project:focus-visible{
+ border-color:#96d0ff;background:#0e2035;color:#f1f6ff;
+ box-shadow:0 0 14px #74b7ff55,inset 0 0 10px #74b7ff12
+}
+#work .project:focus-visible{outline:2px solid #b5ddff;outline-offset:3px}
+
+#about .work-cases{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:clamp(8px,1.25svh,14px);border:0
+}
+#about .work-cases article{
+ border:1px solid #344b68;border-radius:0;
+ padding:clamp(14px,2.1svh,26px) clamp(16px,1.65vw,28px);
+ background:#0a1526;min-width:0
+}
+
+#skills dl{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(9px,1.45svh,16px)}
+#skills dl>div{
+ grid-column:span 3;gap:clamp(9px,1.25svh,15px);
+ padding:clamp(13px,2svh,24px) clamp(12px,1.35vw,24px);
+ border:1px solid #344b68;border-radius:0;background:#0a1526
+}
+#skills dl>div:nth-child(n+5){grid-column:span 4}
+#skills dt{font-size:clamp(13px,1.15vw,17px)}
+#skills dd{display:flex;flex-flow:row wrap;align-items:flex-start;align-content:flex-start;gap:6px}
+#skills dd span{
+ display:inline-flex;align-items:center;max-width:100%;min-width:0;
+ border:1px solid #3b6388;border-radius:0;background:#11263e;
+ color:#bcdcff;font-weight:500;font-size:clamp(12px,1.08vw,16px);line-height:1.45;
+ padding:5px 9px;white-space:normal;overflow-wrap:anywhere
+}
+
+#career .profile-fields .profile-location{font-size:clamp(13px,min(1.18vw,2.05svh),17px);line-height:1.4}
+#career .profile-summary{gap:clamp(10px,1.55svh,16px)}
+#career .profile-fields{gap:clamp(9px,1.4svh,14px)}
+#career .profile-fields dt{margin-bottom:4px}
+#career .background-group--awards .background-entry+.background-entry{border:0;padding-top:0;margin-top:clamp(13px,2svh,22px)}
+@media(max-width:1100px){
+ #skills dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #skills dl>div,#skills dl>div:nth-child(n+5){grid-column:auto}
+ #skills dl>div:last-child{grid-column:1/-1}
+}
+@media(min-width:761px) and (max-height:720px){
+ #about .work-cases{gap:8px}
+ #about .work-cases article{padding:11px 15px}
+ #skills dl>div{padding:11px 12px;gap:8px}
+ #skills dd{gap:5px}
+ #skills dd span{padding:4px 7px}
+}
+@media(max-width:760px){
+ #work .project{padding:15px 12px}
+ #about .work-cases{grid-template-columns:1fr;gap:10px}
+ #about .work-cases article{padding:15px}
+ #skills dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #skills dl>div{padding:12px 10px;gap:9px}
+ #skills dd{gap:5px}
+ #skills dd span{font-size:12px;padding:4px 7px}
+ #career .profile-summary{gap:15px}
+ #career .profile-fields .profile-location{font-size:14px}
+}
+@media(max-width:360px){#skills dl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#work .project{transition:none}}
