@@ -1013,3 +1013,45 @@ html:has(dialog[open]),html.drawer-locked,html.drawer-restoring{scroll-snap-type
  #career .background-heading em{font-size:11px}
 }
 @media(max-width:360px){.hero h1{font-size:26px}}
+
+/* Compact profile, tuned to the available viewport height, not just width. */
+.hero h1{font-size:calc(clamp(42px,5.2vw,78px) - 8px)}
+#career .background-entry p{font-size:calc(clamp(13px,1.05vw,16px) + 1.3333px)}
+@media(min-width:761px){
+ main>#career{padding:calc(var(--head) + clamp(8px,1.4svh,16px)) 0 clamp(12px,1.8svh,20px)}
+ #career>h2{font-size:clamp(31px,min(4.6vw,6.6svh),73px);margin:clamp(5px,.9svh,10px) 0 clamp(13px,2.1svh,23px)}
+ #career .profile-summary{gap:clamp(8px,1.3svh,13px);padding:clamp(10px,1.45svh,16px)}
+ #career .profile-fields{gap:clamp(6px,1.05svh,10px)}
+ #career .profile-fields dt{font-size:10px;margin-bottom:3px;line-height:1.35}
+ #career .profile-fields dd,#career .profile-fields h3 span{font-size:clamp(12px,min(1.05vw,1.75svh),15px);line-height:1.4}
+ #career .profile-fields h3{font-size:clamp(21px,min(1.8vw,3svh),27px);line-height:1.12}
+ #career .profile-fields h3 span{margin-top:3px}
+ #career .profile-fields .profile-position{font-size:clamp(13px,min(1.18vw,2.05svh),17px);line-height:1.4}
+}
+@media(min-width:761px) and (max-height:820px){
+ #career .background-entry p{font-size:14.3333px;line-height:1.6}
+ #career .background-group{padding:9px 0 10px}
+ #career .background-heading{margin-bottom:8px}
+}
+@media(min-width:761px) and (max-height:650px){
+ main>#career{padding:calc(var(--head) + 6px) 0 10px}
+ #career>h2{font-size:clamp(29px,6svh,42px);margin:4px 0 11px}
+ #career .profile-summary{gap:7px;padding:9px}
+ #career .profile-fields{gap:5px}
+ #career .profile-fields dt{font-size:9px;margin-bottom:2px}
+ #career .profile-fields dd,#career .profile-fields h3 span{font-size:12px}
+ #career .profile-fields h3{font-size:21px}
+ #career .profile-fields .profile-position{font-size:13px}
+ #career .background-group{padding:7px 0}
+ #career .background-heading{margin-bottom:6px}
+ #career .background-entry h4{margin-bottom:4px}
+ #career .background-entry+.background-entry{padding-top:7px;margin-top:7px}
+}
+@media(max-width:760px){
+ .hero h1{font-size:calc(clamp(33px,7.6vw,52px) - 8px)}
+ #career .profile-fields dd,#career .profile-fields h3 span{font-size:13px}
+ #career .profile-fields h3{font-size:22px}
+ #career .profile-fields .profile-position{font-size:14px}
+ #career .background-entry p{font-size:15.3333px}
+}
+@media(max-width:360px){.hero h1{font-size:22px}}
