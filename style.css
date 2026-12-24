@@ -1125,3 +1125,32 @@ html:has(dialog[open]),html.drawer-locked,html.drawer-restoring{scroll-snap-type
 }
 @media(max-width:360px){#skills dl{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#work .project{transition:none}}
+
+/* Profile categories share the project-card outline and hover glow. */
+#career .background-categories{
+ gap:clamp(8px,1.35svh,14px);align-items:start
+}
+#career .background-group{
+ border:2px solid #659ed5;border-radius:0;background:#0a1526;
+ padding:clamp(10px,1.35svh,16px) clamp(11px,1.25vw,20px);
+ transition:background .24s ease,border-color .24s ease,box-shadow .24s ease
+}
+#career .background-group:hover,#career .background-group:focus-within{
+ border-color:#96d0ff;background:#0e2035;
+ box-shadow:0 0 14px #74b7ff55,inset 0 0 10px #74b7ff12
+}
+@media(min-width:761px){
+ #career .background-group--awards{grid-column:2;grid-row:2/span 2}
+ #career .background-group:last-child{grid-column:1;grid-row:3}
+}
+@media(min-width:761px) and (max-height:720px){
+ #career .background-categories{gap:7px}
+ #career .background-group{padding:8px 10px}
+ #career .background-heading{margin-bottom:6px}
+ #career .background-entry h4{margin-bottom:4px}
+ #career .background-group--awards .background-entry+.background-entry{margin-top:9px}
+}
+@media(max-width:760px){
+ #career .background-group{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){#career .background-group{transition:none}}
