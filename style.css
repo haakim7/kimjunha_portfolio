@@ -973,9 +973,9 @@ html:has(dialog[open]),html.drawer-locked,html.drawer-restoring{scroll-snap-type
 #career .profile-summary img{width:100%;max-width:0;min-width:100%;height:auto;aspect-ratio:425/567;object-fit:contain;grid-row:auto}
 #career .profile-fields{display:grid;gap:clamp(10px,1.6svh,17px);margin:0}
 #career .profile-fields dt{margin:0 0 4px;color:#83bfff;font:normal 11px/1.5 monospace;letter-spacing:1px}
-#career .profile-fields dd{margin:0;color:#c7d4e5;font-size:clamp(14px,1.15vw,17px);line-height:1.55}
+#career .profile-fields dd{display:block;margin:0;color:#c7d4e5;font-size:clamp(14px,1.15vw,17px);line-height:1.55}
 #career .profile-fields h3{margin:0;color:#f1f6ff;font-size:clamp(25px,2vw,32px);line-height:1.2}
-#career .profile-fields h3 span{color:#b5c7dc;font-size:clamp(14px,1.15vw,17px);margin-top:4px}
+#career .profile-fields h3 span{padding:0;border:0;color:#b5c7dc;font-size:clamp(14px,1.15vw,17px);margin-top:4px}
 #career .profile-fields .profile-position{font-size:clamp(17px,1.35vw,20px);white-space:nowrap;color:#c7d4e5}
 #career .profile-fields a{color:#83bfff}
 #career .background-categories{column-gap:clamp(24px,2.1vw,40px)}
