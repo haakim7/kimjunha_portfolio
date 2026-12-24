@@ -963,3 +963,53 @@ html:has(dialog[open]),html.drawer-locked,html.drawer-restoring{scroll-snap-type
  #work .project{padding:17px 4px}
  nav div{gap:8px}
 }
+
+/* Homepage copy and profile hierarchy. Keep the existing fullscreen navigation. */
+.hero h1{font-size:calc(clamp(42px,5.2vw,78px) - 4px);color:#f1f6ff}
+.hero h1 .hero-name{color:#74b7ff}
+.hero .intro{font-size:calc(clamp(15px,1.4vw,19px) - 2.6667px);max-width:none;line-height:1.85;text-wrap:wrap}
+#career .background-layout{grid-template-columns:max-content minmax(0,1fr);gap:clamp(22px,2.5vw,44px)}
+#career .profile-summary{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:clamp(12px,1.8svh,20px);padding:clamp(14px,1.8svh,22px);width:max-content;max-width:100%}
+#career .profile-summary img{width:100%;max-width:0;min-width:100%;height:auto;aspect-ratio:425/567;object-fit:contain;grid-row:auto}
+#career .profile-fields{display:grid;gap:clamp(10px,1.6svh,17px);margin:0}
+#career .profile-fields dt{margin:0 0 4px;color:#83bfff;font:normal 11px/1.5 monospace;letter-spacing:1px}
+#career .profile-fields dd{margin:0;color:#c7d4e5;font-size:clamp(14px,1.15vw,17px);line-height:1.55}
+#career .profile-fields h3{margin:0;color:#f1f6ff;font-size:clamp(25px,2vw,32px);line-height:1.2}
+#career .profile-fields h3 span{color:#b5c7dc;font-size:clamp(14px,1.15vw,17px);margin-top:4px}
+#career .profile-fields .profile-position{font-size:clamp(17px,1.35vw,20px);white-space:nowrap;color:#c7d4e5}
+#career .profile-fields a{color:#83bfff}
+#career .background-categories{column-gap:clamp(24px,2.1vw,40px)}
+#career .background-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 14px;margin-bottom:clamp(10px,1.5svh,16px)}
+#career .background-heading small{color:#83bfff;font-size:12px;line-height:1.5;letter-spacing:1px;font-weight:700;white-space:nowrap}
+#career .background-heading em{color:#acbdd3;font-size:12px;line-height:1.5;letter-spacing:0;text-align:right;white-space:nowrap;margin:0}
+#career .background-heading-extra{justify-content:flex-end;margin-bottom:8px}
+#career .background-entry h4{margin-bottom:clamp(6px,.9svh,10px)}
+#career .background-entry p{line-height:1.7}
+#career .background-entry+.background-entry{margin-top:clamp(12px,1.8svh,20px);padding-top:clamp(11px,1.5svh,17px)}
+@media(min-width:761px) and (max-height:820px){
+ #career .profile-summary{gap:10px;padding:13px}
+ #career .profile-fields{gap:9px}
+ #career .profile-fields .profile-position{font-size:17px}
+ #career .profile-fields dt{margin-bottom:2px}
+ #career .background-heading{margin-bottom:9px}
+ #career .background-entry h4{margin-bottom:5px}
+ #career .background-entry+.background-entry{margin-top:10px;padding-top:9px}
+}
+@media(max-width:1000px) and (min-width:761px){
+ #career .background-layout{gap:22px}
+ #career .background-categories{column-gap:18px}
+ #career .background-heading{gap:5px;flex-wrap:wrap}
+ #career .background-heading em{margin-left:auto}
+}
+@media(max-width:760px){
+ .hero h1{font-size:calc(clamp(33px,7.6vw,52px) - 4px)}
+ .hero .intro{font-size:calc(15px - 2.6667px);max-width:100%}
+ #career .background-layout{grid-template-columns:1fr;gap:20px}
+ #career .profile-summary{width:100%;grid-template-columns:minmax(88px,32%) minmax(0,1fr);align-items:start;gap:15px;padding:16px}
+ #career .profile-summary img{width:100%;min-width:0;max-width:100%}
+ #career .profile-fields .profile-position{white-space:normal;font-size:15px}
+ #career .profile-fields{gap:10px}
+ #career .background-heading{margin-bottom:10px}
+ #career .background-heading em{font-size:11px}
+}
+@media(max-width:360px){.hero h1{font-size:26px}}
