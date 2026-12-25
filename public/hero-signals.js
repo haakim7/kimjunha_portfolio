@@ -40,6 +40,12 @@
     {cube:[799,267,66,56]}
   ];
   const hub=6;
+  // The three smaller illuminated prisms inside the central glass enclosure.
+  const hubCubes=[
+    {cube:[698.5,289,36,28]},
+    {cube:[899,287,36,28]},
+    {cube:[806,337,37,29]}
+  ];
   const paths = [
     [0,6,"M185 270 C290 295 260 313 410 312 Q470 312 502 316"],
     [1,6,"M422 162 C520 201 433 253 565 281"],
@@ -64,13 +70,16 @@
       const point=path.getPointAtLength(Math.min(k*2,length));
       samples.push([point.x,point.y]);
     }
-    return {a,b,samples,length,peer:b!==hub,travel:b===hub?Math.max(.64,length/278):Math.max(.68,length/245),
+    return {a,b,samples,length,peer:b!==hub,travel:b===hub?Math.max(.72,length/240):Math.max(.75,length/220),
       reverse:[0,3,5,8,10,12].includes(i), next:0, lastStart:-100+i*.01};
   });
   const active=[];
   const busyUntil=Array(10).fill(0);
   const hubPortBusy=[0,0];
-  const arrivalPulse=(t,d)=>smooth(t/Math.min(.16,d/4))*smooth((d-t)/Math.min(.46,d*.55));
+  let hubReceiveUntil=0,nextBlueStart=0;
+  const arrivalPulse=(t,d,peer)=>peer
+    ?smooth(t/Math.min(.16,d/4))*smooth((d-t)/Math.min(.46,d*.55))
+    :smooth(t/.53)*smooth((d-t)/.69);
   function schedule(time){
     for(let i=active.length-1;i>=0;i--)if(time>=active[i].end)active.splice(i,1);
     // Prioritize the central agent's blue traffic. Its independent input and
@@ -78,18 +87,23 @@
     const ready=paths.filter(p=>p.next<=time).sort((a,b)=>
       Number(a.peer)-Number(b.peer)||a.lastStart-b.lastStart);
     for(const p of ready){
-      if(active.length>=4)break;
+      if(active.filter(e=>time<e.start+e.p.travel).length>=4)break;
       const from=p.reverse?p.b:p.a, to=p.reverse?p.a:p.b;
       if((from!==hub&&busyUntil[from]>time)||(to!==hub&&busyUntil[to]>time))continue;
+      if(!p.peer&&time<nextBlueStart)continue;
       const port=to===hub?0:1;
       if(!p.peer&&hubPortBusy[port]>time)continue;
-      const receive=to>=nodes.length?0:p.peer?1.05:1.02;
+      // A completed transfer frees its central port while the receiver
+      // continues to glow. Incoming pulses still cannot overlap at the hub.
+      if(to===hub&&time+p.travel<hubReceiveUntil+.07)continue;
+      const receive=to>=nodes.length?0:p.peer?1.05:1.48;
       const end=time+p.travel+receive;
       active.push({p,from,to,reverse:p.reverse,start:time,receive,end});
-      if(from!==hub)busyUntil[from]=end+.25;
-      if(to!==hub)busyUntil[to]=end+.38;
-      if(!p.peer)hubPortBusy[port]=end+.14;
-      p.next=end+(p.peer?.8:.62);
+      if(from!==hub)busyUntil[from]=end+(p.peer?.18:.25);
+      if(to!==hub)busyUntil[to]=end+(p.peer?.25:.38);
+      if(!p.peer){hubPortBusy[port]=time+p.travel+.10;nextBlueStart=time+1;}
+      if(to===hub)hubReceiveUntil=end;
+      p.next=end+(p.peer?.7:.62);
       p.lastStart=time;
       p.reverse=!p.reverse;
     }
@@ -104,8 +118,8 @@
     const d=p.length*(reverse?1-progress:progress);
     const envelope=smooth(progress/.10)*smooth((1-progress)/.10);
     if(envelope<.005)return;
-    const rgb=p.peer?"255,192,53":"65,163,255";
-    const core=p.peer?"255,234,158":"196,237,255";
+    const rgb=p.peer?"255,192,53":"75,187,255";
+    const core=p.peer?"255,234,158":"199,245,255";
     const size=p.peer?.7:1;
     ctx.save();
     ctx.lineCap="round";
@@ -114,13 +128,13 @@
       if(at<0||at>p.length)continue;
       const [x,y]=point(p,at),[x2,y2]=point(p,at-direction*4*size);
       const power=envelope*(1-i/9)**1.5;
-      ctx.shadowColor=p.peer?"#ffbc47":"#48aaff";
-      ctx.shadowBlur=12*scale*ratio;
-      ctx.strokeStyle="rgba("+rgb+","+(power*.69)+")";
-      ctx.lineWidth=6.5*size;
+      ctx.shadowColor=p.peer?"#ffbc47":"#42c6ff";
+      ctx.shadowBlur=(p.peer?12:19)*scale*ratio;
+      ctx.strokeStyle="rgba("+rgb+","+(power*(p.peer?.69:.92))+")";
+      ctx.lineWidth=(p.peer?6.5:8.8)*size;
       ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x,y);ctx.stroke();
-      ctx.shadowBlur=3*scale*ratio;
-      ctx.lineWidth=2.6*size;
+      ctx.shadowBlur=(p.peer?3:5)*scale*ratio;
+      ctx.lineWidth=(p.peer?2.6:3.7)*size;
       ctx.strokeStyle="rgba("+core+","+(power*.98)+")";ctx.stroke();
     }
     ctx.restore();
@@ -206,8 +220,18 @@
         n.flare=exposurePatch(n.texture,i===hub);
         if(i!==hub)n.yellow=ledPatch(board,n.leds);
       });
+      hubCubes.forEach(n=>{
+        n.texture=cubePatch(lit,n.cube);
+        n.flare=exposurePatch(n.texture,true);
+      });
       ready=true;render(0);sync();
     }).catch(()=>{ready=true;sync();});
+  function illuminate(n,intensity,central=false){
+    const [cx,cy,rx,ry]=n.cube;
+    glow(cx,cy,rx*1.8,ry*1.65,intensity*(central?.34:.30),"33,137,255");
+    drawPatch(n.flare,intensity);
+    glow(cx,cy,rx*.95,ry*.91,intensity*(central?.42:.40),"100,209,255");
+  }
   function render(time,animate=true){
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -220,21 +244,20 @@
       const t=time-start;
       if(t<p.travel)packet(p,t/p.travel,reverse);
       else if(to<nodes.length&&receive>0){
-        const amount=arrivalPulse(t-p.travel,receive);
+        const amount=arrivalPulse(t-p.travel,receive,p.peer);
         (p.peer?yellow:blue)[to]=amount;
       }
     }
     for(let i=0;i<nodes.length;i++){
-      const n=nodes[i], [cx,cy,rx,ry]=n.cube;
+      const n=nodes[i];
       // Default: the previous cyan glass. Reception only boosts its existing lighting.
       if(i!==hub)drawPatch(n.texture,.91);
       if(blue[i]>0){
         const intensity=blue[i];
         // A wide, softly decaying reflection plus a brighter exposure of the
         // actual cube. No new geometric shapes or flat opaque blocks.
-        glow(cx,cy,rx*1.8,ry*1.65,intensity*(i===hub?.34:.30),"33,137,255");
-        drawPatch(n.flare,intensity);
-        glow(cx,cy,rx*.95,ry*.91,intensity*(i===hub?.42:.40),"100,209,255");
+        illuminate(n,intensity,i===hub);
+        if(i===hub)hubCubes.forEach(c=>illuminate(c,intensity,true));
       }
       if(yellow[i]>0&&n.yellow){
         drawPatch(n.yellow,yellow[i]);
