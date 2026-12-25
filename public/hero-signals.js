@@ -64,27 +64,32 @@
       const point=path.getPointAtLength(Math.min(k*2,length));
       samples.push([point.x,point.y]);
     }
-    return {a,b,samples,length,peer:b!==hub,travel:Math.max(.68,length/245),
+    return {a,b,samples,length,peer:b!==hub,travel:b===hub?Math.max(.64,length/278):Math.max(.68,length/245),
       reverse:[0,3,5,8,10,12].includes(i), next:0, lastStart:-100+i*.01};
   });
   const active=[];
   const busyUntil=Array(10).fill(0);
-  const arrivalPulse=(t,d)=>smooth(t/Math.min(.18,d/4))*smooth((d-t)/Math.min(.42,d*.55));
+  const hubPortBusy=[0,0];
+  const arrivalPulse=(t,d)=>smooth(t/Math.min(.16,d/4))*smooth((d-t)/Math.min(.46,d*.55));
   function schedule(time){
     for(let i=active.length-1;i>=0;i--)if(time>=active[i].end)active.splice(i,1);
-    // Each cable and both its endpoints are reserved through arrival.
-    // Other, disjoint agents can work concurrently.
-    const ready=paths.filter(p=>p.next<=time).sort((a,b)=>a.lastStart-b.lastStart);
+    // Prioritize the central agent's blue traffic. Its independent input and
+    // output ports may work in parallel, but each cable and satellite remain exclusive.
+    const ready=paths.filter(p=>p.next<=time).sort((a,b)=>
+      Number(a.peer)-Number(b.peer)||a.lastStart-b.lastStart);
     for(const p of ready){
-      if(active.length>=3)break;
-      if(busyUntil[p.a]>time||busyUntil[p.b]>time)continue;
+      if(active.length>=4)break;
       const from=p.reverse?p.b:p.a, to=p.reverse?p.a:p.b;
-      const receive=to>=nodes.length?0:p.peer?1.05:.85;
+      if((from!==hub&&busyUntil[from]>time)||(to!==hub&&busyUntil[to]>time))continue;
+      const port=to===hub?0:1;
+      if(!p.peer&&hubPortBusy[port]>time)continue;
+      const receive=to>=nodes.length?0:p.peer?1.05:1.02;
       const end=time+p.travel+receive;
       active.push({p,from,to,reverse:p.reverse,start:time,receive,end});
-      busyUntil[from]=end+.25;
-      busyUntil[to]=end+.38;
-      p.next=end+.8;
+      if(from!==hub)busyUntil[from]=end+.25;
+      if(to!==hub)busyUntil[to]=end+.38;
+      if(!p.peer)hubPortBusy[port]=end+.14;
+      p.next=end+(p.peer?.8:.62);
       p.lastStart=time;
       p.reverse=!p.reverse;
     }
@@ -143,6 +148,23 @@
     g.fillStyle=mask;g.fillRect(-1,-1,2,2);g.restore();
     return {c,x,y,w,h};
   }
+  function exposurePatch(p,isHub){
+    const c=makeCanvas(p.c.width,p.c.height),g=c.getContext("2d",{willReadFrequently:true});
+    g.drawImage(p.c,0,0);
+    const im=g.getImageData(0,0,c.width,c.height),d=im.data;
+    for(let i=0;i<d.length;i+=4){
+      if(!d[i+3])continue;
+      const r=d[i],gr=d[i+1],b=d[i+2];
+      // Lift the glass's real blue highlights toward ice-white while retaining
+      // fine surface detail and the original feathered boundaries.
+      const lift=smooth((b-22)/150)*(isHub?1:.94);
+      d[i]=Math.min(255,r*(1+lift*.55)+b*lift*.46);
+      d[i+1]=Math.min(255,gr*(1+lift*.47)+b*lift*.22);
+      d[i+2]=Math.min(255,b*(1+lift*.36));
+    }
+    g.putImageData(im,0,0);
+    return {...p,c};
+  }
   function ledPatch(img,[x,y,w,h]){
     const c=makeCanvas(w*2,h*2),g=c.getContext("2d",{willReadFrequently:true});
     const sx=img.naturalWidth/W,sy=img.naturalHeight/H;
@@ -181,6 +203,7 @@
     .then(([lit,board])=>{
       nodes.forEach((n,i)=>{
         n.texture=cubePatch(lit,n.cube);
+        n.flare=exposurePatch(n.texture,i===hub);
         if(i!==hub)n.yellow=ledPatch(board,n.leds);
       });
       ready=true;render(0);sync();
@@ -204,8 +227,15 @@
     for(let i=0;i<nodes.length;i++){
       const n=nodes[i], [cx,cy,rx,ry]=n.cube;
       // Default: the previous cyan glass. Reception only boosts its existing lighting.
-      if(i!==hub)drawPatch(n.texture,.91+.09*blue[i]);
-      glow(cx,cy,rx*1.04,ry*1.02,blue[i]*(i===hub?.22:.29),"65,173,255");
+      if(i!==hub)drawPatch(n.texture,.91);
+      if(blue[i]>0){
+        const intensity=blue[i];
+        // A wide, softly decaying reflection plus a brighter exposure of the
+        // actual cube. No new geometric shapes or flat opaque blocks.
+        glow(cx,cy,rx*1.8,ry*1.65,intensity*(i===hub?.34:.30),"33,137,255");
+        drawPatch(n.flare,intensity);
+        glow(cx,cy,rx*.95,ry*.91,intensity*(i===hub?.42:.40),"100,209,255");
+      }
       if(yellow[i]>0&&n.yellow){
         drawPatch(n.yellow,yellow[i]);
         const [x,y,w,h]=n.leds;
