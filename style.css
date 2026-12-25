@@ -675,7 +675,7 @@ nav{justify-content:space-between}
 nav .site-brand{
  display:inline-flex;align-items:center;flex:none;
  color:#f1f6ff;font-family:Arial,sans-serif;font-size:22.33px;
- font-weight:700;line-height:1;letter-spacing:-.045em;
+ font-weight:700;-webkit-text-stroke:.3px currentColor;line-height:1;letter-spacing:-.045em;
  padding:5px 0;white-space:nowrap;
 }
 nav .site-brand .brand-dot{color:inherit;letter-spacing:0;margin:0 .65px}
@@ -1015,7 +1015,7 @@ html:has(dialog[open]),html.drawer-locked,html.drawer-restoring{scroll-snap-type
 @media(max-width:360px){.hero h1{font-size:26px}}
 
 /* Compact profile, tuned to the available viewport height, not just width. */
-.hero h1{font-size:calc(clamp(42px,5.2vw,78px) - 8px)}
+.hero h1{font-size:calc(clamp(42px,5.2vw,78px) - 9.3333px)}
 #career .background-entry p{font-size:calc(clamp(13px,1.05vw,16px) + 1.3333px)}
 @media(min-width:761px){
  main>#career{padding:calc(var(--head) + clamp(8px,1.4svh,16px)) 0 clamp(12px,1.8svh,20px)}
@@ -1048,13 +1048,13 @@ html:has(dialog[open]),html.drawer-locked,html.drawer-restoring{scroll-snap-type
  #career .background-entry+.background-entry{padding-top:7px;margin-top:7px}
 }
 @media(max-width:760px){
- .hero h1{font-size:calc(clamp(33px,7.6vw,52px) - 8px)}
+ .hero h1{font-size:calc(clamp(33px,7.6vw,52px) - 9.3333px)}
  #career .profile-fields dd,#career .profile-fields h3 span{font-size:13px}
  #career .profile-fields h3{font-size:22px}
  #career .profile-fields .profile-position{font-size:14px}
  #career .background-entry p{font-size:15.3333px}
 }
-@media(max-width:360px){.hero h1{font-size:22px}}
+@media(max-width:360px){.hero h1{font-size:20.6667px}}
 
 /* Distinct work cards and compact, square skill chips. */
 #about .work-cases{
@@ -1130,10 +1130,10 @@ html:has(dialog[open]),html.drawer-locked,html.drawer-restoring{scroll-snap-type
 #skills dt{color:#c7e3ff}
 
 /* Four-sided cards keep their original neutral outlines until hovered. */
-#career .profile-summary,#about .work-cases article,#skills dl>div{
+#about .work-cases article,#skills dl>div{
  transition:background .22s ease,border-color .22s ease,box-shadow .22s ease
 }
-#career .profile-summary:hover,#about .work-cases article:hover,#about .work-cases article:focus-within,#skills dl>div:hover{
+#about .work-cases article:hover,#about .work-cases article:focus-within,#skills dl>div:hover{
  background:#112941;border-color:#82bcff;
  box-shadow:0 0 10px rgba(99,173,255,.24),0 0 22px rgba(99,173,255,.09),inset 0 0 8px rgba(99,173,255,.05)
 }
@@ -1159,7 +1159,7 @@ html:has(dialog[open]),html.drawer-locked,html.drawer-restoring{scroll-snap-type
  #career .award-title em{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){
- #career .profile-summary,#about .work-cases article,#skills dl>div,
+ #about .work-cases article,#skills dl>div,
  #work .project,#career .background-group,
  #work .project::before,#work .project::after,
  #career .background-group::before,#career .background-group::after{transition:none}
