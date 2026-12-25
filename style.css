@@ -1148,6 +1148,8 @@ html:has(dialog[open]),html.drawer-locked,html.drawer-restoring{scroll-snap-type
 }
 #work .project::before,#career .background-group::before{top:-1px}
 #work .project::after,#career .background-group::after{bottom:0}
+/* Align the awards glow to the neighboring DEGREE rule (WORK lower edge). */
+#career .background-group--awards::after{bottom:-1px}
 #work .project:hover,#work .project:focus-visible,
 #career .background-group:hover,#career .background-group:focus-within{z-index:1}
 #career .background-group:hover,#career .background-group:focus-within{background:#0e2035}
@@ -1164,3 +1166,19 @@ html:has(dialog[open]),html.drawer-locked,html.drawer-restoring{scroll-snap-type
  #work .project::before,#work .project::after,
  #career .background-group::before,#career .background-group::after{transition:none}
 }
+
+/* Full-bleed navy shades without changing the existing section widths.
+   The short gradient at the bottom of each section meets the next shade. */
+main>section.wrap{
+ position:relative;isolation:isolate;
+ --section-shade:#060e1c;--next-shade:var(--section-shade)
+}
+main>section.wrap::before{
+ content:"";position:absolute;inset:0 calc(-1 * max(16px,3.15vw));z-index:-1;pointer-events:none;
+ background:linear-gradient(to bottom,var(--section-shade) 0%,var(--section-shade) 84%,var(--next-shade) 100%)
+}
+main>#career{--section-shade:#0d1726;--next-shade:#0a1322}
+main>#work{--section-shade:#0a1322;--next-shade:#060e1c}
+main>#about{--section-shade:#060e1c;--next-shade:#050b16}
+main>#skills{--section-shade:#050b16;--next-shade:#030710}
+main>#contact{--section-shade:#030710}
