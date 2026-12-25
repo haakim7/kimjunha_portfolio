@@ -26,11 +26,20 @@
     const pct=(v, fallback)=>v==="right"||v==="bottom"?1:v==="left"||v==="top"?0:v==="center"?.5:v?.endsWith("%")?parseFloat(v)/100:fallback;
     ox=(w-W*scale)*pct(pos[0],1);
     oy=(h-H*scale)*pct(pos[1],.5);
+    if(ready)render(elapsed,!motion.matches);
   }
-  // Coordinates relative to the circuit board crop, x = 800.
-  const cores = [[132,190,43,42],[377,85,39,38],[115,387,49,46],
-    [323,562,54,51],[791,642,56,54],[683,39,36,36],[799,247,50,36]];
-  const hub = 6;
+  // Match the original artwork, including the glass enclosure and indicator LEDs.
+  // The new board stays intact; sample the previously approved illuminated cube texture.
+  const nodes = [
+    {cube:[132,211,74,59], leds:[59,259,43,27]},
+    {cube:[377,106,69,56], leds:[309,146,45,31]},
+    {cube:[115,410,83,69], leds:[29,468,53,31]},
+    {cube:[323,589,92,76], leds:[232,647,56,36]},
+    {cube:[791,677,98,79], leds:[693,733,65,38]},
+    {cube:[683,56,64,52], leds:[619,101,45,28]},
+    {cube:[799,267,66,56]}
+  ];
+  const hub=6;
   const paths = [
     [0,6,"M185 270 C290 295 260 313 410 312 Q470 312 502 316"],
     [1,6,"M422 162 C520 201 433 253 565 281"],
@@ -43,99 +52,167 @@
     [0,2,"M82 282 Q13 320 53 365"],
     [2,3,"M104 514 C94 555 166 580 231 597"],
     [3,4,"M392 663 C522 735 556 655 669 694"],
-    [null,6,"M1099 176 L986 231"],
-    [null,6,"M1099 524 C1063 500 1075 460 992 429"],
-    [null,6,"M1099 765 C1014 687 814 613 927 541 Q1002 496 955 439"]
-  ].map(([a,b,d])=>{
+    [7,6,"M1099 176 L986 231"],
+    [8,6,"M1099 524 C1063 500 1075 460 992 429"],
+    [9,6,"M1099 765 C1014 687 814 613 927 541 Q1002 496 955 439"]
+  ].map(([a,b,d],i)=>{
     const path=document.createElementNS(NS,"path");
     path.setAttribute("d",d);
     const length=path.getTotalLength();
-    return {a,b,path,length,travel:Math.max(.65,length/235)};
+    const samples=[];
+    for(let k=0;k<=Math.ceil(length/2);k++){
+      const point=path.getPointAtLength(Math.min(k*2,length));
+      samples.push([point.x,point.y]);
+    }
+    return {a,b,samples,length,peer:b!==hub,travel:Math.max(.68,length/245),
+      reverse:[0,3,5,8,10,12].includes(i), next:0, lastStart:-100+i*.01};
   });
-  // One exclusive time slot per transmission, including reception and cooldown.
-  const schedule=[];
-  let period=0;
-  for(const flip of [false,true]){
-    for(const i of [2,6,4,8,1,10,11,9,5,12,0,7,3,13]){
-      const p=paths[i];
-      const reverse=flip!==[2,1,5,12,3].includes(i);
-      const dest=reverse?p.a:p.b;
-      const spin=p.b!==hub;
-      const duration=dest===null?0:spin?1.05:.88;
-      schedule.push({p,reverse,dest,spin,start:period,duration});
-      period+=p.travel+duration+(dest===null?.65:.38);
+  const active=[];
+  const busyUntil=Array(10).fill(0);
+  const arrivalPulse=(t,d)=>smooth(t/Math.min(.18,d/4))*smooth((d-t)/Math.min(.42,d*.55));
+  function schedule(time){
+    for(let i=active.length-1;i>=0;i--)if(time>=active[i].end)active.splice(i,1);
+    // Each cable and both its endpoints are reserved through arrival.
+    // Other, disjoint agents can work concurrently.
+    const ready=paths.filter(p=>p.next<=time).sort((a,b)=>a.lastStart-b.lastStart);
+    for(const p of ready){
+      if(active.length>=3)break;
+      if(busyUntil[p.a]>time||busyUntil[p.b]>time)continue;
+      const from=p.reverse?p.b:p.a, to=p.reverse?p.a:p.b;
+      const receive=to>=nodes.length?0:p.peer?1.05:.85;
+      const end=time+p.travel+receive;
+      active.push({p,from,to,reverse:p.reverse,start:time,receive,end});
+      busyUntil[from]=end+.25;
+      busyUntil[to]=end+.38;
+      p.next=end+.8;
+      p.lastStart=time;
+      p.reverse=!p.reverse;
     }
   }
-  function halo(radius,rgb){
-    const g=ctx.createRadialGradient(0,0,0,0,0,radius);
-    g.addColorStop(0,'rgba('+rgb+',.85)');
-    g.addColorStop(1,'rgba('+rgb+',0)');
-    ctx.fillStyle=g;
-    ctx.fillRect(-radius,-radius,2*radius,2*radius);
+  function point(p,d){
+    const f=Math.max(0,Math.min(p.samples.length-1,d/2));
+    const a=p.samples[Math.floor(f)],b=p.samples[Math.ceil(f)];
+    return [a[0]+(b[0]-a[0])*(f%1),a[1]+(b[1]-a[1])*(f%1)];
   }
-  function receive(index,spin,t){
-    const [x,y,r,h]=cores[index];
+  function packet(p,progress,reverse){
+    const direction=reverse?-1:1;
+    const d=p.length*(reverse?1-progress:progress);
+    const envelope=smooth(progress/.10)*smooth((1-progress)/.10);
+    if(envelope<.005)return;
+    const rgb=p.peer?"255,192,53":"65,163,255";
+    const core=p.peer?"255,234,158":"196,237,255";
+    const size=p.peer?.7:1;
     ctx.save();
-    ctx.translate(x,y);
-    const strength=smooth(t*6)*smooth((1-t)*4);
-    ctx.globalAlpha=strength;
-    if(!spin){
-      ctx.globalCompositeOperation='lighter';
-      halo(r*2,'29,141,251');
+    ctx.lineCap="round";
+    for(let i=8;i>=0;i--){
+      const at=d-direction*i*3*size;
+      if(at<0||at>p.length)continue;
+      const [x,y]=point(p,at),[x2,y2]=point(p,at-direction*4*size);
+      const power=envelope*(1-i/9)**1.5;
+      ctx.shadowColor=p.peer?"#ffbc47":"#48aaff";
+      ctx.shadowBlur=12*scale*ratio;
+      ctx.strokeStyle="rgba("+rgb+","+(power*.69)+")";
+      ctx.lineWidth=6.5*size;
+      ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x,y);ctx.stroke();
+      ctx.shadowBlur=3*scale*ratio;
+      ctx.lineWidth=2.6*size;
+      ctx.strokeStyle="rgba("+core+","+(power*.98)+")";ctx.stroke();
     }
-    function face(points,color){
-      ctx.beginPath();
-      points.forEach(([u,v])=>ctx.lineTo(u,v));
-      ctx.closePath();
-      ctx.fillStyle=color;
-      ctx.fill();
-      ctx.strokeStyle=spin?'#859cb4':'#a7eeff';
-      ctx.lineWidth=1.6;
-      ctx.stroke();
-    }
-    // Project the rotating solid onto the board's isometric plane.
-    const corners=Array.from({length:4},(_,i)=>{
-      const a=i*Math.PI/2+(spin?Math.PI*smooth(t):0);
-      return [r*Math.cos(a),r*.45*Math.sin(a)];
-    });
-    corners.forEach((a,i)=>{
-      const b=corners[(i+1)%4];
-      if(a[1]+b[1]<=0)return;
-      const shade=Math.round(37+23*(a[0]+b[0])/r);
-      face([a,b,[b[0],b[1]+h],[a[0],a[1]+h]],spin?
-        'rgb(9,'+shade+','+(shade+24)+')':'#237ddd');
-    });
-    face(corners,spin?'#182e45':'#52baff');
     ctx.restore();
   }
-  function render(time){
+  const makeCanvas=(w,h)=>{
+    const c=document.createElement("canvas");c.width=w;c.height=h;return c;
+  };
+  function loadImage(src){
+    return new Promise((resolve,reject)=>{
+      const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src;
+    });
+  }
+  // Feather the photographs at their boundaries so the real glass, seams,
+  // reflections and fine details remain visible, including during reception.
+  function cubePatch(img,[cx,cy,rx,ry]){
+    const x=cx-rx,y=cy-ry,w=rx*2,h=ry*2;
+    const c=makeCanvas(w*2,h*2),g=c.getContext("2d");
+    const sx=img.naturalWidth/1099,sy=img.naturalHeight/828;
+    g.drawImage(img,x*sx,y*sy,w*sx,h*sy,0,0,c.width,c.height);
+    g.globalCompositeOperation="destination-in";
+    g.save();g.translate(c.width/2,c.height/2);g.scale(c.width/2,c.height/2);
+    const mask=g.createRadialGradient(0,0,0,0,0,1);
+    mask.addColorStop(0,"rgba(0,0,0,1)");mask.addColorStop(.68,"rgba(0,0,0,1)");
+    mask.addColorStop(1,"rgba(0,0,0,0)");
+    g.fillStyle=mask;g.fillRect(-1,-1,2,2);g.restore();
+    return {c,x,y,w,h};
+  }
+  function ledPatch(img,[x,y,w,h]){
+    const c=makeCanvas(w*2,h*2),g=c.getContext("2d",{willReadFrequently:true});
+    const sx=img.naturalWidth/W,sy=img.naturalHeight/H;
+    g.drawImage(img,(x+800)*sx,y*sy,w*sx,h*sy,0,0,c.width,c.height);
+    const im=g.getImageData(0,0,c.width,c.height),d=im.data;
+    for(let i=0;i<d.length;i+=4){
+      const r=d[i],gr=d[i+1],b=d[i+2];
+      const px=(i/4)%c.width,py=Math.floor(i/4/c.width);
+      const edge=Math.min(1,px/4,py/4,(c.width-1-px)/4,(c.height-1-py)/4);
+      // Recolor only existing saturated blue LED pixels and preserve their shading.
+      const opacity=smooth((b-r-18)/55)*smooth((b-22)/70)*edge;
+      d[i]=Math.min(255,b*1.08+gr*.10);
+      d[i+1]=Math.min(255,b*.7+gr*.25);
+      d[i+2]=Math.min(255,r*.7+gr*.16);
+      d[i+3]=Math.round(255*opacity);
+    }
+    g.putImageData(im,0,0);
+    return {c,x,y,w,h};
+  }
+  function drawPatch(p,alpha){
+    if(!p||alpha<=0)return;
+    ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(p.c,p.x,p.y,p.w,p.h);ctx.restore();
+  }
+  function glow(cx,cy,rx,ry,amount,rgb){
+    if(amount<=0)return;
+    ctx.save();ctx.translate(cx,cy);ctx.scale(rx,ry);
+    ctx.globalCompositeOperation="screen";
+    const gradient=ctx.createRadialGradient(0,0,0,0,0,1);
+    gradient.addColorStop(0,"rgba("+rgb+","+(amount)+")");
+    gradient.addColorStop(.42,"rgba("+rgb+","+(amount*.48)+")");
+    gradient.addColorStop(1,"rgba("+rgb+",0)");
+    ctx.fillStyle=gradient;ctx.fillRect(-1,-1,2,2);ctx.restore();
+  }
+  let ready=false;
+  Promise.all([loadImage("/hero-cube-light.webp"),loadImage("/hero-orchestration.webp")])
+    .then(([lit,board])=>{
+      nodes.forEach((n,i)=>{
+        n.texture=cubePatch(lit,n.cube);
+        if(i!==hub)n.yellow=ledPatch(board,n.leds);
+      });
+      ready=true;render(0);sync();
+    }).catch(()=>{ready=true;sync();});
+  function render(time,animate=true){
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.setTransform(scale*ratio,0,0,scale*ratio,(ox+800*scale)*ratio,oy*ratio);
-    const now=time%period;
-    const {p,reverse,dest,spin,start,duration}=schedule.findLast(s=>s.start<=now);
-    const t=now-start;
-    if(t>=p.travel){
-      if(t<p.travel+duration)receive(dest,spin,(t-p.travel)/duration);
-      return;
+    if(!ready)return;
+    if(animate)schedule(time);
+    const blue=Array(7).fill(0),yellow=Array(7).fill(0);
+    if(animate)for(const event of active){
+      const {p,to,start,receive,reverse}=event;
+      const t=time-start;
+      if(t<p.travel)packet(p,t/p.travel,reverse);
+      else if(to<nodes.length&&receive>0){
+        const amount=arrivalPulse(t-p.travel,receive);
+        (p.peer?yellow:blue)[to]=amount;
+      }
     }
-    const u=t/p.travel;
-    const d=p.length*(reverse?1-u:u);
-    const a=p.path.getPointAtLength(d),b=p.path.getPointAtLength(d+1);
-    ctx.save();
-    ctx.translate(a.x,a.y);
-    ctx.rotate(Math.atan2(b.y-a.y,b.x-a.x));
-    ctx.globalAlpha=Math.min(1,u*14,(1-u)*14);
-    const k=spin?.72:1;
-    ctx.scale(k,k);
-    halo(24,spin?'255,191,16':'33,177,255');
-    ctx.strokeStyle=spin?'#ffe051':'#bfffff';
-    ctx.shadowColor=spin?'#ffae00':'#00cdff';
-    ctx.shadowBlur=9;
-    ctx.lineCap='round';
-    ctx.lineWidth=6;
-    ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(9,0);ctx.stroke();
-    ctx.restore();
+    for(let i=0;i<nodes.length;i++){
+      const n=nodes[i], [cx,cy,rx,ry]=n.cube;
+      // Default: the previous cyan glass. Reception only boosts its existing lighting.
+      if(i!==hub)drawPatch(n.texture,.91+.09*blue[i]);
+      glow(cx,cy,rx*1.04,ry*1.02,blue[i]*(i===hub?.22:.29),"65,173,255");
+      if(yellow[i]>0&&n.yellow){
+        drawPatch(n.yellow,yellow[i]);
+        const [x,y,w,h]=n.leds;
+        // Gold light reflects onto the surrounding dark metal panel.
+        glow(x+w/2,y+h/2,w*.8,h*1.22,yellow[i]*.26,"255,172,28");
+      }
+    }
   }
   function tick(now){
     frame=0;
@@ -149,10 +226,10 @@
     frame=requestAnimationFrame(tick);
   }
   function sync(){
-    const active=visible&&!motion.matches&&!document.hidden;
-    if(active && !frame){last=0;frame=requestAnimationFrame(tick);}
-    if(!active && frame){cancelAnimationFrame(frame);frame=0;last=0;}
-    if(motion.matches){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);}
+    const running=ready&&visible&&!motion.matches&&!document.hidden;
+    if(running && !frame){last=0;frame=requestAnimationFrame(tick);}
+    if(!running && frame){cancelAnimationFrame(frame);frame=0;last=0;}
+    if(motion.matches)render(elapsed,false);
   }
   new ResizeObserver(size).observe(hero);
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.05}).observe(hero);

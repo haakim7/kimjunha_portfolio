@@ -715,7 +715,7 @@ nav .site-brand:focus-visible{outline:2px solid #83bfff;outline-offset:6px}
  pointer-events:none;opacity:.96;display:block;
 }
 @media(max-width:760px){.hero .hero-signals{opacity:.66}}
-@media(prefers-reduced-motion:reduce){.hero .hero-signals{display:none}}
+@media(prefers-reduced-motion:reduce){.hero .hero-signals{display:block}}
 
 /* Equal, centered hero actions; same visual treatment for all nav links. */
 .hero .actions>a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-width:142px;font-size:15.333px;padding-inline:18px}
