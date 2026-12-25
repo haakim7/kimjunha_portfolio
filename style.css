@@ -1112,7 +1112,55 @@ html:has(dialog[open]),html.drawer-locked,html.drawer-restoring{scroll-snap-type
 }
 @media(max-width:360px){#skills dl{grid-template-columns:1fr}}
  
-/* Work cards highlight their own background without adding a neon outline. */
-#about .work-cases article{transition:background .22s ease}
-#about .work-cases article:hover,#about .work-cases article:focus-within{background:#112941}
-@media(prefers-reduced-motion:reduce){#about .work-cases article{transition:none}}
+/* Compact profile rows and a shared, hover-only blue edge glow. */
+#career .background-categories{align-items:stretch;align-content:start}
+#career .background-group--awards .background-entry+.background-entry{border:0;padding-top:0;margin-top:clamp(8px,1.1svh,12px)}
+#career .award-title{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+#career .award-title em{color:#acbdd3;font-size:12px;line-height:1.5;letter-spacing:0;white-space:nowrap;margin:0 0 0 auto}
+
+/* Allow the two intended introduction lines and keep the cards comfortably spaced. */
+#about>div.section-intro p{max-width:none}
+#about .work-cases h3{margin:clamp(8px,1.2svh,12px) 0 clamp(9px,1.25svh,13px)}
+#about .work-cases article p{font-size:clamp(15px,1.13vw,17px);line-height:1.65;margin:0 0 clamp(12px,1.7svh,18px)}
+#about .work-cases article a{font-size:clamp(15px,1.1vw,17px);font-weight:600;margin-top:auto}
+#about .work-cases article small{font-size:clamp(12px,.95vw,14px);line-height:1.5}
+
+/* Improve the readability of the square skill chips without changing the grid. */
+#skills dd span{color:#f0f6ff;background:#152b43;border-color:#426584;font-weight:600}
+#skills dt{color:#c7e3ff}
+
+/* Four-sided cards keep their original neutral outlines until hovered. */
+#career .profile-summary,#about .work-cases article,#skills dl>div{
+ transition:background .22s ease,border-color .22s ease,box-shadow .22s ease
+}
+#career .profile-summary:hover,#about .work-cases article:hover,#about .work-cases article:focus-within,#skills dl>div:hover{
+ background:#112941;border-color:#82bcff;
+ box-shadow:0 0 10px rgba(99,173,255,.24),0 0 22px rgba(99,173,255,.09),inset 0 0 8px rgba(99,173,255,.05)
+}
+
+/* The project list and profile categories retain horizontal rules, not boxes. */
+#work .project,#career .background-group{position:relative;transition:background .22s ease}
+#work .project::before,#work .project::after,
+#career .background-group::before,#career .background-group::after{
+ content:"";position:absolute;left:0;right:0;height:1px;
+ background:#82bcff;box-shadow:0 0 6px 1px rgba(99,173,255,.38),0 0 16px rgba(99,173,255,.21);
+ opacity:0;pointer-events:none;transition:opacity .22s ease
+}
+#work .project::before,#career .background-group::before{top:-1px}
+#work .project::after,#career .background-group::after{bottom:0}
+#work .project:hover,#work .project:focus-visible,
+#career .background-group:hover,#career .background-group:focus-within{z-index:1}
+#career .background-group:hover,#career .background-group:focus-within{background:#0e2035}
+#work .project:is(:hover,:focus-visible)::before,#work .project:is(:hover,:focus-visible)::after,
+#career .background-group:is(:hover,:focus-within)::before,#career .background-group:is(:hover,:focus-within)::after{opacity:1}
+@media(max-width:760px){
+ #about .work-cases article p{font-size:14px;margin-bottom:12px}
+ #about .work-cases article a{font-size:14px}
+ #career .award-title em{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ #career .profile-summary,#about .work-cases article,#skills dl>div,
+ #work .project,#career .background-group,
+ #work .project::before,#work .project::after,
+ #career .background-group::before,#career .background-group::after{transition:none}
+}
