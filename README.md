@@ -69,5 +69,5 @@ kimjunha_portfolio/
 
 ## 📬 Contact
 
-- Email: [junhak07@naver.com](mailto:junhak07@naver.com)
+- Email: [manjo2828@gmail.com](mailto:manjo2828@gmail.com)
 - GitHub: [haakim7](https://github.com/haakim7)
